@@ -1,0 +1,666 @@
+export interface TrainingCategory {
+  id: string;
+  index: string;
+  title: string;
+  focus: string;
+  audience: string;
+  outcomes: string[];
+}
+
+export interface TrainingProgram {
+  slug: string;
+  name: string;
+  category: string;
+  status: "proposed" | "planned";
+  durationFormat: string;
+  summary: string;
+  targetAudience: string;
+  objectives: string[];
+  outcomes: string[];
+}
+
+export interface TrainingMethodStep {
+  step: string;
+  title: string;
+  summary: string;
+  activities: string[];
+  deliverable: string;
+}
+
+export const corporateTrainingData = {
+  divisionName: "EQ14 Corporate Training",
+  divisionNumber: "01",
+  tagline: "Developing People. Strengthening Performance.",
+  shortDescriptor: "People · Skills · Leadership · Performance",
+  route: "/corporate-training",
+  palette: {
+    primary: "#244F91",
+    secondary: "#367DEB",
+    accentOrange: "#F29A38",
+    accentLavender: "#8C78C9",
+    background: "#F7F8FC",
+    text: "#202A39",
+  },
+  hero: {
+    headlineLines: [
+      "Develop People.",
+      "Build Potential.",
+      "Drive Performance.",
+    ],
+    supportingCopy:
+      "Transform workplace capabilities through professional corporate training, leadership development and future-ready learning experiences.",
+    primaryCta: { label: "Explore Training Programs", href: "#training-catalogue" },
+    secondaryCta: { label: "Request Corporate Training", href: "/contact?division=training" },
+  },
+  categories: [
+    {
+      id: "leadership",
+      index: "01",
+      title: "Leadership Development",
+      focus: "Executive judgment, strategic vision, and leading cross-functional change.",
+      audience: "Senior leaders & department heads",
+      outcomes: ["Clearer strategic decision-making", "Stronger executive alignment"],
+    },
+    {
+      id: "management",
+      index: "02",
+      title: "Management Development",
+      focus: "Operational planning, delegation, coaching, and team accountability systems.",
+      audience: "First-time & mid-level managers",
+      outcomes: ["Consistent team cadence", "Structured performance feedback"],
+    },
+    {
+      id: "communication",
+      index: "03",
+      title: "Communication Skills",
+      focus: "Executive storytelling, structured persuasion, and stakeholder clarity.",
+      audience: "Client-facing & internal leads",
+      outcomes: ["Concise boardroom briefings", "Fewer cross-team misunderstandings"],
+    },
+    {
+      id: "soft-skills",
+      index: "04",
+      title: "Soft Skills",
+      focus: "Emotional intelligence, adaptability, active listening, and conflict resolution.",
+      audience: "All corporate staff levels",
+      outcomes: ["Constructive workplace dialogue", "Higher interpersonal trust"],
+    },
+    {
+      id: "technical",
+      index: "05",
+      title: "Technical Training",
+      focus: "Role-specific functional tooling, workflows, and domain mastery.",
+      audience: "Operations & technical teams",
+      outcomes: ["Reduced operational rework", "Faster workflow adoption"],
+    },
+    {
+      id: "sales",
+      index: "06",
+      title: "Sales Excellence",
+      focus: "Consultative B2B selling, value negotiation, and account management discipline.",
+      audience: "Sales teams & business developers",
+      outcomes: ["Disciplined pipeline discovery", "Stronger commercial negotiation"],
+    },
+    {
+      id: "collaboration",
+      index: "07",
+      title: "Team Collaboration",
+      focus: "Cross-departmental alignment, shared ownership, and constructive coordination.",
+      audience: "Project & functional squads",
+      outcomes: ["Faster handoffs across silos", "Shared milestone ownership"],
+    },
+    {
+      id: "productivity",
+      index: "08",
+      title: "Workplace Productivity",
+      focus: "Prioritization frameworks, deep work habits, and meeting efficiency.",
+      audience: "Managers & knowledge workers",
+      outcomes: ["Focused execution blocks", "Cleaner daily task prioritization"],
+    },
+    {
+      id: "employee-dev",
+      index: "09",
+      title: "Employee Development",
+      focus: "Career pathway readiness, personal ownership, and continuous skill growth.",
+      audience: "High-potential & core talent",
+      outcomes: ["Clear individual growth plans", "Stronger talent retention readiness"],
+    },
+    {
+      id: "ai-digital",
+      index: "10",
+      title: "AI and Digital Skills",
+      focus: "Practical AI literacy, prompt workflows, and digital workplace fluency.",
+      audience: "Corporate & innovation teams",
+      outcomes: ["Responsible AI adoption", "Practical workflow acceleration"],
+    },
+    {
+      id: "behavioral",
+      index: "11",
+      title: "Corporate Behavioral Training",
+      focus: "Professional ethics, ownership culture, customer orientation, and accountability.",
+      audience: "Enterprise & industrial workforces",
+      outcomes: ["Consistent workplace standards", "Customer-first responsiveness"],
+    },
+    {
+      id: "industry-readiness",
+      index: "12",
+      title: "Industry Readiness Programs",
+      focus: "Bridging academic foundations with real corporate workplace expectations.",
+      audience: "Young professionals & graduates",
+      outcomes: ["Day-one workplace confidence", "Structured problem-solving habits"],
+    },
+  ] as TrainingCategory[],
+  signaturePrograms: [
+    {
+      slug: "eq14-rise",
+      name: "EQ14 Rise",
+      category: "Leadership",
+      status: "proposed",
+      durationFormat: "Multi-week cohort",
+      summary:
+        "A structured leadership acceleration journey equipping emerging and mid-tier managers for higher-stakes decision-making and team alignment.",
+      targetAudience: "Managers, team leads, and high-potential successors",
+      objectives: [
+        "Transition from individual contributor habits to team leadership",
+        "Practice structured decision-making under competing operational priorities",
+        "Connect people leadership directly to business KPIs",
+      ],
+      outcomes: ["Individual Leadership Action Plan", "Applied Workplace Capstone"],
+    },
+    {
+      slug: "eq14-skillx",
+      name: "EQ14 SkillX",
+      category: "Core Skills",
+      status: "proposed",
+      durationFormat: "Modular sprint labs",
+      summary:
+        "Practice-first capability labs focused on executive communication, presentation clarity, critical thinking, and applied problem solving.",
+      targetAudience: "Early-career professionals, corporate teams, and campus cohorts",
+      objectives: [
+        "Sharpen structured presentation and stakeholder communication",
+        "Build analytical framing for everyday workplace problems",
+      ],
+      outcomes: ["Competency Baseline", "Live Presentation Critique & Playbook"],
+    },
+    {
+      slug: "eq14-futureready",
+      name: "EQ14 FutureReady",
+      category: "AI & Digital",
+      status: "proposed",
+      durationFormat: "Executive & team workshops",
+      summary:
+        "Workforce technology readiness empowering non-technical and technical teams to work effectively alongside modern AI and digital tools.",
+      targetAudience: "Corporate departments, HR leaders, and operations teams",
+      objectives: [
+        "Build practical AI awareness grounded in real daily workflows",
+        "Identify safe, high-leverage productivity improvements across roles",
+      ],
+      outcomes: ["Role-Based Digital Playbook", "Departmental Readiness Snapshot"],
+    },
+    {
+      slug: "eq14-masterclass",
+      name: "EQ14 Masterclass",
+      category: "Executive",
+      status: "proposed",
+      durationFormat: "Focused practitioner sessions",
+      summary:
+        "High-density expert-led sessions addressing commercial negotiation, B2B sales leadership, change management, and organizational behavior.",
+      targetAudience: "Business owners, department heads, and senior specialists",
+      objectives: [
+        "Deliver actionable frameworks in focused executive time blocks",
+        "Translate domain expertise into immediate team practices",
+      ],
+      outcomes: ["Practitioner Toolkit", "Guided Implementation Checklist"],
+    },
+    {
+      slug: "eq14-leadership-academy",
+      name: "EQ14 Leadership Academy",
+      category: "Leadership",
+      status: "planned",
+      durationFormat: "Structured enterprise track",
+      summary:
+        "An end-to-end corporate academy curriculum aligning multi-tier management pipelines with organizational culture and strategic execution.",
+      targetAudience: "Enterprise HR & L&D leadership cohorts",
+      objectives: [
+        "Establish a shared leadership language across management layers",
+        "Reinforce organizational culture during periods of growth or transition",
+      ],
+      outcomes: ["Enterprise Leadership Curriculum", "Cohort Progress Architecture"],
+    },
+    {
+      slug: "eq14-team-excellence",
+      name: "EQ14 Team Excellence",
+      category: "Team & Culture",
+      status: "proposed",
+      durationFormat: "Interactive team intensives",
+      summary:
+        "Experiential workshops designed to strengthen cross-functional trust, collaboration rhythms, accountability, and shared execution.",
+      targetAudience: "Cross-functional project teams & business units",
+      objectives: [
+        "Resolve friction in cross-departmental handoffs",
+        "Align team norms around measurable delivery commitments",
+      ],
+      outcomes: ["Team Collaboration Charter", "90-Day Rhythm Commitments"],
+    },
+  ] as TrainingProgram[],
+  methodology: [
+    {
+      step: "01",
+      title: "Assess",
+      summary:
+        "Map current workforce competencies, role expectations, and operational gaps before designing a single slide.",
+      activities: ["Stakeholder interviews", "Skill-gap diagnostic", "Role context review"],
+      deliverable: "Capability Needs Brief",
+    },
+    {
+      step: "02",
+      title: "Design",
+      summary:
+        "Structure custom curricula, real-world workplace scenarios, and interactive exercises calibrated to participant seniority.",
+      activities: ["Curriculum blueprinting", "Case scenario tailoring", "Pre-work design"],
+      deliverable: "Custom Program Syllabus",
+    },
+    {
+      step: "03",
+      title: "Deliver",
+      summary:
+        "Facilitate engaging, high-participation workshops combining practical frameworks, simulations, and peer dialogue.",
+      activities: ["Facilitated labs", "Live role-play & feedback", "Action planning"],
+      deliverable: "Participant Field Toolkit",
+    },
+    {
+      step: "04",
+      title: "Evaluate",
+      summary:
+        "Review comprehension, behavioral application commitments, and manager observations post-session.",
+      activities: ["Application check-ins", "Cohort feedback synthesis", "Manager review"],
+      deliverable: "Cohort Learning Summary",
+    },
+    {
+      step: "05",
+      title: "Improve",
+      summary:
+        "Refine follow-on modules and workplace reinforcement loops so learning translates into sustained performance.",
+      activities: ["Refresher sprints", "Curriculum iteration", "Next-tier pathway mapping"],
+      deliverable: "Continuous Capability Roadmap",
+    },
+  ] as TrainingMethodStep[],
+};
+
+export interface CanvasFramework {
+  id: string;
+  code: string;
+  name: string;
+  category: "Foundation" | "Growth & Market" | "Organization & AI" | "Execution";
+  purpose: string;
+  description: string;
+  keyComponents: string[];
+  businessApplication: string;
+  deliverables: string[];
+}
+
+export interface IdeaToExecuteStage {
+  step: string;
+  title: string;
+  summary: string;
+  activities: string[];
+  tools: string[];
+  deliverables: string[];
+}
+
+export const corporateCanvasData = {
+  divisionName: "EQ14 Corporate Canvas",
+  divisionNumber: "02",
+  tagline: "Structuring Ideas. Designing Business Futures.",
+  shortDescriptor: "Ideas · Strategy · Innovation · Execution",
+  route: "/corporate-canvas",
+  palette: {
+    primary: "#087F82",
+    secondary: "#12A88A",
+    accentMint: "#A7E4D1",
+    dark: "#142D3D",
+    background: "#F5F8F6",
+    gold: "#C5A66A",
+  },
+  hero: {
+    headlineLines: [
+      "Turn Business Ideas",
+      "Into Executable",
+      "Strategies.",
+    ],
+    supportingCopy:
+      "Explore structured business frameworks, innovation methodologies and strategic tools designed to transform concepts into practical business outcomes.",
+    primaryCta: { label: "Explore Corporate Canvas", href: "#canvas-explorer" },
+    secondaryCta: { label: "Start Your Business Canvas", href: "/contact?division=canvas" },
+  },
+  canvases: [
+    {
+      id: "business-model",
+      code: "01",
+      name: "Business Model Canvas",
+      category: "Foundation",
+      purpose: "Map how an enterprise creates, delivers, and captures sustainable economic value.",
+      description:
+        "A visual nine-block operating blueprint aligning customer segments, value propositions, channels, revenue logic, and cost structures.",
+      keyComponents: [
+        "Customer Segments",
+        "Value Propositions",
+        "Channels",
+        "Customer Relationships",
+        "Revenue Streams",
+        "Key Resources",
+        "Key Activities",
+        "Key Partners",
+        "Cost Structure",
+      ],
+      businessApplication: "Annual strategic alignment, business unit redesign, and expansion planning.",
+      deliverables: ["Validated 9-Block Architecture", "Unit Economics Assumptions", "Priority Action Matrix"],
+    },
+    {
+      id: "value-proposition",
+      code: "02",
+      name: "Value Proposition Canvas",
+      category: "Foundation",
+      purpose: "Verify sharp product-market fit between customer pains and solution design.",
+      description:
+        "Aligns real customer jobs, pains, and desired gains directly against product features, pain relievers, and gain creators.",
+      keyComponents: [
+        "Customer Jobs",
+        "Customer Pains",
+        "Customer Gains",
+        "Products & Services",
+        "Pain Relievers",
+        "Gain Creators",
+      ],
+      businessApplication: "New offering launches, B2B repositioning, and commercial messaging clarity.",
+      deliverables: ["Buyer Pain-Gain Profile", "Differentiated Value Statement", "Fit Validation Notes"],
+    },
+    {
+      id: "startup",
+      code: "03",
+      name: "Startup Canvas",
+      category: "Foundation",
+      purpose: "De-risk early-stage ventures from problem hypothesis to repeatable traction.",
+      description:
+        "Structures founder assumptions across problem severity, early adopters, unfair advantage, solution scope, and key validation metrics.",
+      keyComponents: [
+        "Problem Statement",
+        "Early Adopters",
+        "Unique Value",
+        "Solution MVP",
+        "Distribution Channels",
+        "Key Metrics",
+        "Revenue Model",
+        "Burn & Milestones",
+      ],
+      businessApplication: "Founder incubation, corporate spinouts, and seed-stage readiness.",
+      deliverables: ["Lean Hypothesis Map", "MVP Scope Definition", "90-Day Validation Plan"],
+    },
+    {
+      id: "innovation",
+      code: "04",
+      name: "Innovation Canvas",
+      category: "Growth & Market",
+      purpose: "Move emerging concepts from creative ideation to commercially viable pilots.",
+      description:
+        "Balances desirability, technical feasibility, and commercial viability before committing full R&D or capital budgets.",
+      keyComponents: [
+        "Opportunity Trigger",
+        "Novelty & Edge",
+        "User Desirability",
+        "Technical Feasibility",
+        "Commercial Viability",
+        "Pilot Experiment",
+      ],
+      businessApplication: "Corporate innovation sprints, R&D prioritization, and hackathon follow-through.",
+      deliverables: ["Innovation Feasibility Scorecard", "Pilot Experiment Charter", "Risk Mitigation Plan"],
+    },
+    {
+      id: "product-strategy",
+      code: "05",
+      name: "Product Strategy Canvas",
+      category: "Growth & Market",
+      purpose: "Connect long-term product vision with prioritized roadmap milestones.",
+      description:
+        "Clarifies target personas, differentiation moats, release sequencing, and measurable adoption indicators.",
+      keyComponents: [
+        "Product Vision",
+        "Target Personas",
+        "Core Differentiators",
+        "Capability Pillars",
+        "Release Roadmap",
+        "Adoption KPIs",
+      ],
+      businessApplication: "Product portfolio planning, SaaS/platform roadmapping, and feature rationalization.",
+      deliverables: ["Product Strategy Blueprint", "Phased Release Priorities", "Success Metric Tree"],
+    },
+    {
+      id: "marketing",
+      code: "06",
+      name: "Marketing Canvas",
+      category: "Growth & Market",
+      purpose: "Align brand positioning, audience channels, and demand-generation execution.",
+      description:
+        "Translates strategic positioning into coherent messaging pillars, funnel stages, content engines, and conversion accountability.",
+      keyComponents: [
+        "Audience Segments",
+        "Brand Positioning",
+        "Messaging Pillars",
+        "Acquisition Channels",
+        "Conversion Funnel",
+        "Attribution Metrics",
+      ],
+      businessApplication: "Go-to-market launches, B2B brand refreshes, and campaign governance.",
+      deliverables: ["GTM Channel Matrix", "Messaging Architecture", "Campaign Measurement Plan"],
+    },
+    {
+      id: "customer-experience",
+      code: "07",
+      name: "Customer Experience Canvas",
+      category: "Growth & Market",
+      purpose: "Eliminate friction across every touchpoint from discovery to retention.",
+      description:
+        "Maps customer expectations, emotional friction points, service handoffs, and recovery standards across the lifecycle.",
+      keyComponents: [
+        "Awareness & Onboarding",
+        "Core Usage Moments",
+        "Support & Service",
+        "Friction Hotspots",
+        "Service Standards",
+        "Loyalty Drivers",
+      ],
+      businessApplication: "B2B client retention, service redesign, and customer success standardization.",
+      deliverables: ["Lifecycle Friction Map", "Touchpoint Upgrade Plan", "Service SLA Checklist"],
+    },
+    {
+      id: "leadership",
+      code: "08",
+      name: "Leadership Canvas",
+      category: "Organization & AI",
+      purpose: "Clarify executive alignment, decision rights, and leadership accountability.",
+      description:
+        "Helps leadership teams articulate strategic non-negotiables, cultural behaviors, delegation boundaries, and cadence.",
+      keyComponents: [
+        "Strategic North Star",
+        "Decision Rights",
+        "Cultural Commitments",
+        "Stakeholder Alignment",
+        "Leadership Cadence",
+        "Succession Priorities",
+      ],
+      businessApplication: "Executive offsites, leadership transitions, and departmental alignment.",
+      deliverables: ["Leadership Alignment Charter", "Governance Cadence", "Accountability Matrix"],
+    },
+    {
+      id: "employee-development",
+      code: "09",
+      name: "Employee Development Canvas",
+      category: "Organization & AI",
+      purpose: "Connect workforce skill growth directly to organizational strategy.",
+      description:
+        "Maps critical future roles, competency gaps, learning interventions, mentoring structures, and progression milestones.",
+      keyComponents: [
+        "Future Role Needs",
+        "Skill Gap Baseline",
+        "Learning Pathways",
+        "Coaching & Mentorship",
+        "Stretch Assignments",
+        "Growth Indicators",
+      ],
+      businessApplication: "HR capability architecture, succession planning, and L&D budgeting.",
+      deliverables: ["Role Capability Map", "Learning Intervention Plan", "Progression Framework"],
+    },
+    {
+      id: "ai-transformation",
+      code: "10",
+      name: "AI Transformation Canvas",
+      category: "Organization & AI",
+      purpose: "Prioritize practical, responsible AI use cases anchored in business ROI.",
+      description:
+        "Evaluates high-friction workflows, data readiness, human-in-the-loop governance, tooling choices, and workforce training.",
+      keyComponents: [
+        "Workflow Bottlenecks",
+        "AI Use-Case Candidates",
+        "Data & Privacy Readiness",
+        "Human Governance",
+        "Pilot Architecture",
+        "Adoption & Upskilling",
+      ],
+      businessApplication: "Enterprise AI readiness audits, automation roadmaps, and pilot governance.",
+      deliverables: ["Prioritized AI Use-Case Matrix", "Readiness & Risk Checklist", "Pilot Rollout Plan"],
+    },
+    {
+      id: "project-execution",
+      code: "11",
+      name: "Project Execution Canvas",
+      category: "Execution",
+      purpose: "Convert strategic initiatives into accountable milestones and delivery governance.",
+      description:
+        "Defines scope boundaries, cross-functional owners, dependency paths, risk buffers, and measurable completion gates.",
+      keyComponents: [
+        "Objective & Scope",
+        "Milestone Gates",
+        "Cross-Team Owners",
+        "Resource Allocation",
+        "Dependency Risks",
+        "Outcome Tracking",
+      ],
+      businessApplication: "Transformation PMO launches, strategic projects, and operational rollouts.",
+      deliverables: ["Execution Roadmap", "RACI Ownership Grid", "Milestone Tracking Cadence"],
+    },
+    {
+      id: "event-planning",
+      code: "12",
+      name: "Event Planning Canvas",
+      category: "Execution",
+      purpose: "Architect high-impact corporate summits, hackathons, and executive forums.",
+      description:
+        "Aligns event purpose, audience curation, experiential programming, partner logistics, and post-event pipeline conversion.",
+      keyComponents: [
+        "Strategic Purpose",
+        "Audience Curation",
+        "Program & Speakers",
+        "Experience & Flow",
+        "Partner Operations",
+        "Post-Event Follow-Through",
+      ],
+      businessApplication: "Leadership summits, innovation challenges, corporate workshops, and expos.",
+      deliverables: ["Event Experience Blueprint", "Run-of-Show Structure", "Post-Event Impact Plan"],
+    },
+  ] as CanvasFramework[],
+  ideaToExecute: {
+    programName: "EQ14 Idea to Execute",
+    headline: "From Concept to Business Reality.",
+    status: "proposed" as const,
+    stages: [
+      {
+        step: "01",
+        title: "Ideate",
+        summary: "Surface high-potential opportunities grounded in market shifts and internal bottlenecks.",
+        activities: ["Opportunity framing sprints", "Divergent concept generation", "Initial thesis clustering"],
+        tools: ["Innovation Canvas", "Opportunity Briefs"],
+        deliverables: ["Shortlisted Concept Theses"],
+      },
+      {
+        step: "02",
+        title: "Validate",
+        summary: "Test problem urgency, buyer willingness, and operational feasibility before heavy build.",
+        activities: ["Customer discovery interviews", "Market & competitor sizing", "Assumption stress-testing"],
+        tools: ["Value Proposition Canvas", "Feasibility Matrix"],
+        deliverables: ["Evidence-Backed Validation Brief"],
+      },
+      {
+        step: "03",
+        title: "Design",
+        summary: "Architect the business model, customer journey, and technical/operational blueprint.",
+        activities: ["Operating model design", "Unit economics modeling", "UX & service blueprinting"],
+        tools: ["Business Model Canvas", "Customer Experience Canvas"],
+        deliverables: ["Complete Strategic & Experience Blueprint"],
+      },
+      {
+        step: "04",
+        title: "Develop",
+        summary: "Build testable prototypes, SOPs, and pilot-ready operational workflows.",
+        activities: ["Rapid prototype assembly", "SOP & team alignment", "Pilot readiness checks"],
+        tools: ["Product Strategy Canvas", "AI Transformation Canvas"],
+        deliverables: ["Pilot-Ready Prototype & Operating Kit"],
+      },
+      {
+        step: "05",
+        title: "Execute",
+        summary: "Launch into live environments with structured milestones and cross-team coordination.",
+        activities: ["Phased market/internal rollout", "Team coordination cadences", "Bottleneck resolution"],
+        tools: ["Project Execution Canvas", "Milestone Trackers"],
+        deliverables: ["Live Deployment & Delivery Governance"],
+      },
+      {
+        step: "06",
+        title: "Measure",
+        summary: "Evaluate verified KPIs, capture operational learnings, and scale what works.",
+        activities: ["KPI dashboard reviews", "Outcome evaluation audits", "Iteration planning"],
+        tools: ["Business Intelligence Dashboards", "Outcome Reviews"],
+        deliverables: ["Verified Outcome Report & Scale Roadmap"],
+      },
+    ] as IdeaToExecuteStage[],
+  },
+  offerings: [
+    "Business model development",
+    "Business idea validation",
+    "Business strategy workshops",
+    "Innovation challenges",
+    "Startup development workshops",
+    "Corporate problem-solving programs",
+    "Business execution planning",
+  ],
+};
+
+export const otherEQ14Capabilities = [
+  {
+    index: "01",
+    title: "Business Consulting",
+    summary:
+      "Market research, competitor analysis, feasibility studies, and growth advisory for executive decision-makers.",
+    href: "/corporate-canvas",
+  },
+  {
+    index: "02",
+    title: "Events & Experiences",
+    summary:
+      "Curated corporate conferences, leadership summits, innovation hackathons, and executive roundtables.",
+    href: "/events",
+  },
+  {
+    index: "03",
+    title: "EQ14 FutureLab",
+    summary:
+      "Applied research into emerging technologies, future-of-work shifts, and practical AI readiness.",
+    href: "/innovation",
+  },
+  {
+    index: "04",
+    title: "Business Intelligence",
+    summary:
+      "KPI architectures, executive reporting dashboards, and commercial performance analytics.",
+    href: "/strategy",
+  },
+];

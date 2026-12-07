@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  /* Parent EQ14 Brand Tokens */
+  --eq14-navy: #101B33;
+  --eq14-navy-raised: #172542;
+  --eq14-blue: #243B60;
+  --eq14-cyan: #38BBD0;
+  --eq14-white: #F4F6F9;
+  --eq14-pure-white: #FFFFFF;
+  --eq14-platinum: #D7DEE8;
+  --eq14-gold: #B99A62;
+  --eq14-charcoal: #202A39;
+
+  /* Division 01: EQ14 Corporate Training */
+  --training-primary: #244F91;
+  --training-secondary: #367DEB;
+  --training-orange: #F29A38;
+  --training-lavender: #8C78C9;
+  --training-bg: #F7F8FC;
+
+  /* Division 02: EQ14 Corporate Canvas */
+  --canvas-primary: #087F82;
+  --canvas-secondary: #12A88A;
+  --canvas-mint: #A7E4D1;
+  --canvas-dark: #142D3D;
+  --canvas-bg: #F5F8F6;
+  --canvas-gold: #C5A66A;
+
+  /* Supporting Pillar Accents */
+  --eq14-people: #4169A8;
+  --eq14-strategy: #168A91;
+  --eq14-innovation: #8061B2;
+  --eq14-execution: #C28A43;
+}
+
+@theme inline {
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--eq14-navy);
+  color: var(--eq14-charcoal);
+}
+
+body {
+  background-color: var(--eq14-white);
+  color: var(--eq14-charcoal);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.eq14-hero-title {
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+}
+
+.eq14-section-title {
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+}
+
+.eq14-subheading {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.48;
+  font-weight: 500;
+}
+
+.eq14-metric-num {
+  font-family: var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Division-Specific Textures (never reducing legibility) */
+.texture-training-dots {
+  background-image: radial-gradient(rgba(36, 79, 145, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.texture-canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(8, 127, 130, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 127, 130, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.texture-canvas-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 228, 209, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 228, 209, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--eq14-cyan);
+  outline-offset: 2px;
+}
+
+/* Zero-delay above-the-fold hero rise (keeps opacity: 1 in SSR for instant LCP) */
+@keyframes eq14HeroRise {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.eq14-hero-rise {
+  animation: eq14HeroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
