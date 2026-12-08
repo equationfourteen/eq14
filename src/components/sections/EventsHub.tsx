@@ -101,7 +101,7 @@ export function EventsHub() {
       : EVENT_CONCEPTS.filter((e) => e.category === filter);
 
   return (
-    <div className="bg-[#F4F6F9] pt-28 pb-24 text-[#202A39]">
+    <div className="bg-[#F4F6F9] pt-24 pb-16 text-[#202A39] sm:pt-28 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-[#101B33]/10 pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -123,7 +123,7 @@ export function EventsHub() {
                 type="button"
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  "h-9 rounded-lg border px-3.5 text-xs font-medium transition-colors",
+                  "min-h-[44px] rounded-lg border px-3.5 text-xs font-medium transition-colors sm:min-h-0 sm:h-9",
                   filter === cat
                     ? "border-[#101B33] bg-[#101B33] text-white"
                     : "border-[#101B33]/12 bg-white text-[#435066] hover:border-[#101B33]/35"
@@ -135,38 +135,38 @@ export function EventsHub() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((ev) => (
             <article
               key={ev.id}
-              className="flex flex-col justify-between rounded-xl border border-[#101B33]/10 bg-white p-6"
+              className="flex flex-col justify-between rounded-xl border border-[#101B33]/10 bg-white p-3.5 sm:p-6"
               style={{ borderTopWidth: "2px", borderTopColor: ev.accent }}
             >
               <div>
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-xs">
                   <span className="font-medium text-[#243B60]">{ev.category}</span>
                   <span className="text-[#66748A]">{ev.status}</span>
                 </div>
-                <h2 className="mt-3 font-[family-name:var(--font-sora)] text-lg font-medium text-[#101B33]">
+                <h2 className="mt-2 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-[#101B33] sm:mt-3 sm:text-lg">
                   {ev.title}
                 </h2>
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-[#66748A]">
-                  <Calendar strokeWidth={1.5} className="h-3.5 w-3.5" />
-                  <span>{ev.format}</span>
+                <div className="mt-1 flex items-center gap-1 text-[10px] text-[#66748A] sm:gap-1.5 sm:text-xs">
+                  <Calendar strokeWidth={1.5} className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                  <span className="truncate">{ev.format}</span>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#435066]">
+                <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-[#435066] sm:mt-3 sm:line-clamp-none sm:text-sm">
                   {ev.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#101B33]/8 pt-4 text-xs">
-                <span className="text-[#66748A]">{ev.audience}</span>
+              <div className="mt-4 flex flex-col gap-2 border-t border-[#101B33]/8 pt-3 text-[10px] sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4 sm:text-xs">
+                <span className="truncate text-[#66748A]">{ev.audience}</span>
                 <Link
                   href={`/contact?division=events&scope=${encodeURIComponent(ev.title)}`}
-                  className="inline-flex shrink-0 items-center gap-1 font-medium text-[#101B33] hover:text-[#243B60]"
+                  className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1 rounded-lg border border-[#101B33]/12 px-2.5 text-[11px] font-medium text-[#101B33] hover:text-[#243B60] sm:min-h-0 sm:border-0 sm:px-0 sm:text-xs"
                 >
                   <span>Inquire</span>
-                  <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+                  <ArrowRight strokeWidth={1.5} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </Link>
               </div>
             </article>

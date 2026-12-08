@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/corporate-training",
     "/corporate-canvas",
+    "/programs",
     "/about",
     "/events",
     "/insights",

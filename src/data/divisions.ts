@@ -664,3 +664,205 @@ export const otherEQ14Capabilities = [
     href: "/strategy",
   },
 ];
+
+
+export interface TrainingPracticeTrack {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  pillarsLabel: string;
+  tagline: string;
+  description: string;
+  focusAreas: string[];
+  accent: string;
+}
+
+export const corporateTrainingExtendedData = {
+  heading: "Developing Capabilities. Elevating Performance.",
+  visionStatement:
+    "With a vision to serve organisations across India and international markets, we provide comprehensive corporate training, skill development, capacity-building and professional development solutions.",
+  deliveryAndTna:
+    "We specialise in designing, developing and delivering customised learning experiences through classroom, on-site, virtual, online and blended formats. Through Training Needs Analysis (TNA), we identify skill gaps, assess competency requirements and create targeted development interventions aligned with organisational goals.",
+  deliveryModes: ["Classroom", "On-Site", "Virtual", "Online", "Blended"],
+  tracks: [
+    {
+      id: "cxos-ethos",
+      number: "01",
+      title: "CXOs ETHOS",
+      subtitle: "Executive & C-Suite Development",
+      pillarsLabel: "Leadership · Strategy · Organisational Growth",
+      tagline: "Empowering Leaders. Shaping Business Futures.",
+      description:
+        "We curate specialised learning and development interventions for CXOs, business leaders, senior management and executives, equipping them to navigate business complexities, lead transformation and drive organisational growth.",
+      accent: "#244F91",
+      focusAreas: [
+        "Strategic Leadership & Business Acumen",
+        "Executive Coaching & Mentoring",
+        "Leadership & Management Development",
+        "Strategic Thinking & Decision-Making",
+        "Change Management & Business Transformation",
+        "Corporate Governance & Workplace Ethics",
+        "Emotional Intelligence & Executive Effectiveness",
+        "Innovation, AI & Digital Transformation",
+        "Business Strategy & Future Readiness",
+      ],
+    },
+    {
+      id: "workforce-development",
+      number: "02",
+      title: "Corporate & Workforce Development",
+      subtitle: "Skills · Productivity · Workplace Excellence",
+      pillarsLabel: "Skills · Productivity · Workplace Excellence",
+      tagline: "Building Skills. Strengthening Teams. Enhancing Performance.",
+      description:
+        "We deliver practical, customised training programmes designed to enhance employee capabilities, strengthen team effectiveness and create a more productive, skilled and efficient workforce.",
+      accent: "#F29A38",
+      focusAreas: [
+        "Communication & Interpersonal Skills",
+        "Soft Skills & Behavioural Development",
+        "Team Building & Collaboration",
+        "Customer Service & Service Excellence",
+        "Sales, Negotiation & Business Development",
+        "Time Management & Personal Effectiveness",
+        "Workplace Behaviour & Professional Etiquette",
+        "Productivity & Operational Efficiency",
+        "Problem-Solving & Decision-Making",
+        "AI, Technology & Digital Skills",
+        "Digital Literacy & Technology Adoption",
+        "Workplace Ethics & Professional Conduct",
+      ],
+    },
+  ] as TrainingPracticeTrack[],
+  learningFormats: {
+    title: "Our Learning Formats",
+    description:
+      "From workshops, seminars, boot camps and certification courses to structured learning programmes and customised development interventions, we serve corporates, MSMEs, government bodies, PSUs, institutions, professionals and individuals across India and international markets.",
+    formats: [
+      "Workshops",
+      "Seminars",
+      "Boot Camps",
+      "Certification Courses",
+      "Structured Learning Programmes",
+      "Customised Development Interventions",
+    ],
+    audiences: [
+      "Corporates",
+      "MSMEs",
+      "Government Bodies",
+      "PSUs",
+      "Institutions",
+      "Professionals & Individuals",
+    ],
+  },
+};
+
+export interface CanvasEventPortfolioCategory {
+  id: string;
+  number: string;
+  title: string;
+  items: string[];
+  note?: string;
+}
+
+export const corporateCanvasEventsData = {
+  heading: "Conceptualising Experiences. Creating Connections. Delivering Impact.",
+  intro:
+    "We specialise in conceptualising, planning, organising, managing and executing corporate events, business gatherings and destination experiences across India and international markets.",
+  subIntro:
+    "From the first creative thought to the final execution, we bring together strategy, creativity, planning and seamless coordination to create experiences that engage audiences, facilitate meaningful connections and serve business objectives.",
+  portfolio: [
+    {
+      id: "conferences",
+      number: "01",
+      title: "Corporate Conferences & Business Gatherings",
+      items: [
+        "Corporate Conferences, Conventions & Summits",
+        "Seminars & Business Forums",
+        "Leadership & CXO Meets",
+        "Annual Business Meets",
+        "Dealer & Channel Partner Meets",
+        "Business Networking Events",
+      ],
+    },
+    {
+      id: "retreats-planning",
+      number: "02",
+      title: "Corporate Planning & Leadership Retreats",
+      items: [
+        "Strategic Planning Retreats",
+        "Leadership & Executive Retreats",
+        "Annual Business Planning Meets",
+        "Visioning & Goal-Setting Workshops",
+        "Team Alignment & Strategy Offsites",
+        "Management Retreats",
+      ],
+    },
+    {
+      id: "destination-retreats",
+      number: "03",
+      title: "Destination Retreats & Experiences",
+      items: [
+        "Corporate Destination Retreats",
+        "Leadership & Executive Getaways",
+        "Team-Building Retreats",
+        "Incentive & Recognition Retreats",
+        "Curated Offsite Experiences",
+        "Business & Leisure Retreats",
+      ],
+      note: "We curate and manage destination-based corporate retreats that bring teams and leadership together beyond the conventional workplace. From destination selection and travel coordination to programme planning, accommodation, hospitality and on-ground execution, we create thoughtfully designed experiences that encourage strategic thinking, collaboration, team bonding and rejuvenation.",
+    },
+    {
+      id: "employee-engagement",
+      number: "04",
+      title: "Employee Engagement & Team Experiences",
+      items: [
+        "Employee Engagement Programmes",
+        "Team Building Activities",
+        "Outbound Learning Experiences",
+        "Employee Celebrations & Award Functions",
+        "Recognition & Reward Programmes",
+        "Corporate Celebrations & Special Events",
+      ],
+    },
+    {
+      id: "brand-experiences",
+      number: "05",
+      title: "Brand & Business Experiences",
+      items: [
+        "Product Launches",
+        "Brand Activations & Corporate Showcases",
+        "Partner & Stakeholder Engagements",
+        "Business Networking Experiences",
+        "Industry & Corporate Events",
+      ],
+    },
+  ] as CanvasEventPortfolioCategory[],
+  endToEnd: {
+    heading: "End-to-End Event Management",
+    tagline: "From Concept to Completion. Every Detail Matters.",
+    description:
+      "We manage the complete event lifecycle, bringing together all essential elements under one coordinated approach:",
+    items: [
+      "Event Conceptualisation & Creative Planning",
+      "Destination & Venue Selection",
+      "Event Design, Production & Branding",
+      "Travel, Logistics & Hospitality Management",
+      "Accommodation & Guest Management",
+      "Speaker, Expert & Facilitator Coordination",
+      "Technical & Audio-Visual Management",
+      "On-Ground Event Execution",
+      "Event Coordination & Post-Event Closure",
+    ],
+  },
+  approach: {
+    heading: "Our Approach",
+    paragraphs: [
+      "Every event begins with a purpose. We take the time to understand the objective, audience and desired outcomes before translating the idea into a thoughtfully planned experience.",
+      "Whether it is an intimate leadership interaction, a strategic planning retreat, a destination getaway, a large-scale corporate convention, an employee engagement initiative or a high-impact product launch, we bring the right people, ideas and execution together.",
+    ],
+    closingHeadline: "Every Event Has a Purpose. Every Experience Has an Impact.",
+    closingSubline:
+      "We bring ideas to life and create experiences worth remembering.",
+  },
+};

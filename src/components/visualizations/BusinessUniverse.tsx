@@ -39,9 +39,9 @@ export function BusinessUniverse() {
           </p>
         </div>
 
-        {/* Interactive 2x2 Quadrant Matrix + Editorial Dossier (replaces SVG node map) */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+        {/* Interactive 2x2 Quadrant Matrix + Editorial Dossier */}
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:col-span-7">
             {businessPillars.map((pillar, idx) => {
               const isSelected = selectedId === pillar.id;
               return (
@@ -50,7 +50,7 @@ export function BusinessUniverse() {
                   type="button"
                   onClick={() => setSelectedId(pillar.id)}
                   className={cn(
-                    "group flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors duration-150",
+                    "group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors duration-150 sm:rounded-2xl sm:p-6",
                     isSelected
                       ? "border-white/25 bg-[#172542]"
                       : "border-white/10 bg-[#0B1426] hover:border-white/20 hover:bg-[#13203A]"
@@ -61,31 +61,31 @@ export function BusinessUniverse() {
                   }}
                 >
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between text-[10px] sm:text-xs">
                       <span
-                        className="eq14-metric-num text-xs font-semibold"
+                        className="eq14-metric-num font-semibold"
                         style={{ color: pillar.accentHex }}
                       >
                         0{idx + 1}
                       </span>
-                      <span className="text-xs text-[#7F8FA8]">
-                        {pillar.categories.length} divisions
+                      <span className="text-[#7F8FA8]">
+                        {pillar.categories.length} div.
                       </span>
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-sora)] text-xl font-medium text-white">
+                    <h3 className="mt-2 font-[family-name:var(--font-sora)] text-sm font-medium text-white sm:mt-3 sm:text-xl">
                       {toSentenceName(pillar.name)}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#9FB0CA]">
+                    <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#9FB0CA] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                       {pillar.shortDescription}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-white/8 pt-3.5 text-xs font-medium text-[#D7DEE8]">
-                    <span>{isSelected ? "Active division" : "Inspect division"}</span>
+                  <div className="mt-3.5 flex items-center justify-between border-t border-white/8 pt-2.5 text-[10px] font-medium text-[#D7DEE8] sm:mt-6 sm:pt-3.5 sm:text-xs">
+                    <span>{isSelected ? "Active" : "Inspect"}</span>
                     <ArrowRight
                       strokeWidth={1.5}
                       className={cn(
-                        "h-4 w-4 transition-transform",
+                        "h-3.5 w-3.5 transition-transform sm:h-4 sm:w-4",
                         isSelected ? "translate-x-0.5" : "opacity-60 group-hover:translate-x-0.5"
                       )}
                       style={{ color: pillar.accentHex }}

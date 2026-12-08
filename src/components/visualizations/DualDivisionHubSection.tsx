@@ -111,7 +111,7 @@ export function DualDivisionHubSection() {
   return (
     <section
       id="ecosystem"
-      className="scroll-mt-20 bg-[#101B33] py-20 text-[#F4F6F9] lg:py-28"
+      className="scroll-mt-20 bg-[#101B33] py-14 text-[#F4F6F9] sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -129,7 +129,7 @@ export function DualDivisionHubSection() {
         {/* Interactive Architectural Stack & Live Dossier Console */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left: 3-Tier Interactive Architectural Stack (replaces node map) */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#0B1426] p-5 sm:p-6 lg:col-span-6">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#0B1426] p-4 sm:p-6 lg:col-span-6">
             {/* Unifying Parent Roof */}
             <div className="flex items-center justify-between rounded-xl border border-white/12 bg-[#14223D] px-4 py-3.5">
               <div>
@@ -155,7 +155,7 @@ export function DualDivisionHubSection() {
                     type="button"
                     onClick={() => setActiveId(layer.id)}
                     className={cn(
-                      "group relative flex w-full flex-col gap-3 rounded-xl border p-5 text-left transition-colors duration-150",
+                      "group relative flex w-full flex-col gap-3 rounded-xl border p-4 text-left transition-colors duration-150 sm:p-5",
                       isSelected
                         ? "border-white/25 bg-[#172542]"
                         : "border-white/8 bg-[#101B33]/75 hover:border-white/18 hover:bg-[#14223D]"
@@ -233,47 +233,47 @@ export function DualDivisionHubSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-                className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#172542] p-6 sm:p-8"
+                className="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#172542] p-4 sm:rounded-2xl sm:p-8"
                 style={{ borderTopWidth: "2px", borderTopColor: activeLayer.accent }}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#B4C0D3]">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-[11px] font-medium text-[#B4C0D3] sm:text-xs">
                       <span
                         className="h-2 w-2 rounded-[2px]"
                         style={{ backgroundColor: activeLayer.accent }}
                       />
                       <span>Architecture tier {activeLayer.code}</span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#7F8FA8]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-[#7F8FA8] sm:text-xs">
                       <Sparkles strokeWidth={1.5} className="h-3.5 w-3.5" style={{ color: activeLayer.secondaryAccent }} />
                       <span>Active blueprint</span>
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-[family-name:var(--font-sora)] text-2xl font-medium text-white">
+                  <h3 className="mt-3 font-[family-name:var(--font-sora)] text-lg font-medium text-white sm:mt-4 sm:text-2xl">
                     {activeLayer.label}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#B4C0D3]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#B4C0D3] sm:mt-3 sm:text-sm">
                     {activeLayer.description}
                   </p>
 
-                  {/* Structured 2x2 Capability Preview Grid */}
-                  <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {/* Structured 2x2 Capability Preview Grid — 2-col on mobile */}
+                  <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:gap-3">
                     {activeLayer.items.map((item, idx) => (
                       <div
                         key={item.title}
-                        className="rounded-xl border border-white/10 bg-[#0B1426]/75 p-4"
+                        className="rounded-lg border border-white/10 bg-[#0B1426]/75 p-3 sm:rounded-xl sm:p-4"
                       >
-                        <div className="flex items-center justify-between text-[11px] text-[#7F8FA8]">
+                        <div className="flex items-center justify-between text-[10px] text-[#7F8FA8] sm:text-[11px]">
                           <span className="eq14-metric-num" style={{ color: activeLayer.secondaryAccent }}>
                             0{idx + 1}
                           </span>
                         </div>
-                        <div className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium text-white">
+                        <div className="mt-1 font-[family-name:var(--font-sora)] text-xs font-medium text-white sm:mt-1.5 sm:text-sm">
                           {item.title}
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[#9FB0CA]">
+                        <p className="mt-1 line-clamp-3 text-[10px] leading-snug text-[#9FB0CA] sm:line-clamp-none sm:text-xs sm:leading-relaxed">
                           {item.detail}
                         </p>
                       </div>
@@ -281,17 +281,17 @@ export function DualDivisionHubSection() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+                <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link
                     href={activeLayer.ctaHref}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#F4F6F9] px-4 text-sm font-medium text-[#101B33] transition-colors hover:bg-white"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#F4F6F9] px-4 text-sm font-medium text-[#101B33] transition-colors hover:bg-white sm:min-h-0 sm:h-10 sm:w-auto"
                   >
                     <span>{activeLayer.ctaLabel}</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex h-10 items-center rounded-lg border border-white/15 px-4 text-sm font-medium text-[#B4C0D3] transition-colors hover:border-white/30 hover:text-white"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/15 px-4 text-sm font-medium text-[#B4C0D3] transition-colors hover:border-white/30 hover:text-white sm:min-h-0 sm:h-10 sm:w-auto"
                   >
                     Inquire
                   </Link>

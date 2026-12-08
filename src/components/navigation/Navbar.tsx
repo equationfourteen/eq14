@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { primaryNavigation } from "@/data/navigation";
 import { useIsScrolled } from "@/hooks/useIsScrolled";
 import { EQ14_EASE } from "@/lib/animations";
@@ -15,6 +15,8 @@ export function Navbar() {
   const pathname = usePathname();
   const isScrolled = useIsScrolled(32);
   const isHome = pathname === "/";
+  const isArchitecture = pathname.startsWith("/architecture");
+  const isPrograms = pathname.startsWith("/programs");
   const isCanvas = pathname.startsWith("/corporate-canvas");
   const isTraining = pathname.startsWith("/corporate-training");
 
@@ -22,7 +24,16 @@ export function Navbar() {
   const mobileOpen = mobilePath === pathname;
   const setMobileOpen = (open: boolean) => setMobilePath(open ? pathname : null);
 
-  const useDarkNav = !isScrolled && (isHome || isCanvas);
+  const useDarkNav = !isScrolled && (isHome || isCanvas || isArchitecture || isPrograms);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobilePath(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header
@@ -35,34 +46,14 @@ export function Navbar() {
           : "border-[#101B33]/10 bg-white/95 backdrop-blur-md"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            aria-label="EQ14 Home"
-            className="transition-opacity duration-150 hover:opacity-85"
-          >
-            <EQ14Logo variant={useDarkNav ? "light" : "dark"} />
-          </Link>
-
-          {isTraining && (
-            <span className="hidden rounded-md border border-[#244F91]/25 bg-[#244F91]/8 px-2.5 py-0.5 text-xs font-medium text-[#244F91] sm:inline-block">
-              Corporate Training
-            </span>
-          )}
-          {isCanvas && (
-            <span
-              className={cn(
-                "hidden rounded-md px-2.5 py-0.5 text-xs font-medium sm:inline-block",
-                useDarkNav
-                  ? "border border-[#A7E4D1]/30 bg-[#087F82]/30 text-[#A7E4D1]"
-                  : "border border-[#087F82]/25 bg-[#087F82]/10 text-[#087F82]"
-              )}
-            >
-              Corporate Canvas
-            </span>
-          )}
-        </div>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
+        <Link
+          href="/"
+          aria-label="EQ14 Home"
+          className="transition-opacity duration-150 hover:opacity-85"
+        >
+          <EQ14Logo variant={useDarkNav ? "light" : "dark"} />
+        </Link>
 
         {/* Desktop Navigation */}
         <nav
@@ -103,8 +94,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Contact Action + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Contact Action + 44x44 Mobile Menu Button */}
+        <div className="flex items-center gap-2.5">
           <Link
             href="/contact"
             className={cn(
@@ -127,9 +118,9 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
             className={cn(
-              "inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors lg:hidden",
+              "inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors lg:hidden",
               useDarkNav
-                ? "border-white/15 text-[#F4F6F9] hover:bg-white/10"
+                ? "border-white/18 text-[#F4F6F9] hover:bg-white/10"
                 : "border-[#101B33]/15 text-[#101B33] hover:bg-[#F4F6F9]"
             )}
           >
@@ -142,61 +133,81 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with Backdrop & 48px Touch Rows */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-            className="overflow-hidden border-t border-[#101B33]/10 bg-white lg:hidden"
-          >
-            <nav
-              aria-label="Mobile Navigation"
-              className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4"
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-x-0 top-16 bottom-0 z-40 bg-[#101B33]/45 backdrop-blur-[2px] lg:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: EQ14_EASE.executive }}
+              className="relative z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-[#101B33]/10 bg-white shadow-xl lg:hidden"
             >
-              {primaryNavigation.map((item) => {
-                const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      "flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#101B33] hover:bg-[#F4F6F9]",
-                      isActive && "bg-[#F4F6F9]"
-                    )}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      {item.accentHex && (
-                        <span
-                          className="h-2 w-2 rounded-[2px]"
-                          style={{ backgroundColor: item.accentHex }}
-                        />
+              <nav
+                aria-label="Mobile Navigation"
+                className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-4 sm:px-8"
+              >
+                {primaryNavigation.map((item) => {
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "flex min-h-[48px] items-center justify-between rounded-xl border px-4 py-2.5 text-[15px] font-medium transition-colors",
+                        isActive
+                          ? "border-[#101B33]/15 bg-[#F4F6F9] text-[#101B33]"
+                          : "border-transparent text-[#202A39] hover:bg-[#F4F6F9]"
                       )}
-                      <span>{item.label}</span>
-                    </span>
-                    {item.divisionTag && (
-                      <span className="text-xs text-[#66748A]">
-                        {item.divisionTag}
+                    >
+                      <span className="flex items-center gap-3">
+                        {item.accentHex ? (
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                            style={{ backgroundColor: item.accentHex }}
+                          />
+                        ) : (
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#66748A]/50" />
+                        )}
+                        <span>{item.label}</span>
                       </span>
-                    )}
+                      {item.divisionTag ? (
+                        <span className="text-xs font-normal text-[#66748A]">
+                          {item.divisionTag}
+                        </span>
+                      ) : (
+                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-[#66748A]/60" />
+                      )}
+                    </Link>
+                  );
+                })}
+                <div className="mt-2 border-t border-[#101B33]/10 pt-3">
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#101B33] text-sm font-medium text-white transition-colors hover:bg-[#243B60]"
+                  >
+                    <span>Contact EQ14</span>
+                    <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                   </Link>
-                );
-              })}
-              <div className="mt-2 border-t border-[#101B33]/10 pt-3">
-                <Link
-                  href="/contact"
-                  className="flex h-10 w-full items-center justify-center rounded-lg bg-[#101B33] text-sm font-medium text-white"
-                >
-                  Contact
-                </Link>
-              </div>
-            </nav>
-          </motion.div>
+                </div>
+              </nav>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

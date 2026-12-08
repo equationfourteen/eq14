@@ -67,7 +67,7 @@ export function InsightsHub() {
   });
 
   return (
-    <div className="bg-[#F4F6F9] pt-28 pb-24 text-[#202A39]">
+    <div className="bg-[#F4F6F9] pt-24 pb-16 text-[#202A39] sm:pt-28 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="border-b border-[#101B33]/10 pb-8">
           <p className="text-[13px] font-medium text-[#243B60]">
@@ -81,7 +81,7 @@ export function InsightsHub() {
           </p>
 
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative max-w-xs flex-1">
+            <div className="relative w-full sm:max-w-xs sm:flex-1">
               <Search
                 strokeWidth={1.5}
                 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#66748A]"
@@ -92,7 +92,7 @@ export function InsightsHub() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search insights"
                 aria-label="Search insights"
-                className="h-9 w-full rounded-lg border border-[#101B33]/15 bg-white pr-3 pl-9 text-sm text-[#101B33] placeholder:text-[#7F8FA8] focus:border-[#38BBD0] focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-[#101B33]/15 bg-white pr-3 pl-9 text-sm text-[#101B33] placeholder:text-[#7F8FA8] focus:border-[#38BBD0] focus:outline-none sm:min-h-0 sm:h-9"
               />
             </div>
 
@@ -103,7 +103,7 @@ export function InsightsHub() {
                   type="button"
                   onClick={() => setCategory(cat)}
                   className={cn(
-                    "h-9 rounded-lg border px-3 text-xs font-medium transition-colors",
+                    "min-h-[44px] rounded-lg border px-3 text-xs font-medium transition-colors sm:min-h-0 sm:h-9",
                     category === cat
                       ? "border-[#101B33] bg-[#101B33] text-white"
                       : "border-[#101B33]/12 bg-white text-[#435066] hover:border-[#101B33]/35"
@@ -116,37 +116,37 @@ export function InsightsHub() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-6 md:grid-cols-2">
           {filtered.map((item) => (
             <article
               key={item.slug}
               onClick={() => setActiveArticle(item)}
-              className="group flex cursor-pointer flex-col justify-between rounded-xl border border-[#101B33]/10 bg-white p-6 transition-colors hover:border-[#101B33]/30"
+              className="group flex cursor-pointer flex-col justify-between rounded-xl border border-[#101B33]/10 bg-white p-3.5 transition-colors hover:border-[#101B33]/30 sm:p-6"
               style={{ borderTopWidth: "2px", borderTopColor: item.accent }}
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-[#66748A]">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-[#66748A] sm:text-xs">
                   <span className="font-medium" style={{ color: item.accent }}>
                     {item.category}
                   </span>
                   <span>{item.statusLabel}</span>
                 </div>
-                <h2 className="mt-3 font-[family-name:var(--font-sora)] text-xl font-medium text-[#101B33]">
+                <h2 className="mt-2 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-[#101B33] sm:mt-3 sm:text-xl">
                   {item.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#435066]">
+                <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-[#435066] sm:mt-2.5 sm:line-clamp-none sm:text-sm">
                   {item.excerpt}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#101B33]/8 pt-4 text-xs font-medium text-[#101B33]">
-                <span className="inline-flex items-center gap-1.5 text-[#66748A]">
-                  <BookOpen strokeWidth={1.5} className="h-3.5 w-3.5" />
+              <div className="mt-4 flex items-center justify-between border-t border-[#101B33]/8 pt-2.5 text-[10px] font-medium text-[#101B33] sm:mt-6 sm:pt-4 sm:text-xs">
+                <span className="inline-flex items-center gap-1 text-[#66748A] sm:gap-1.5">
+                  <BookOpen strokeWidth={1.5} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   {item.readingTime}
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <span>Read brief</span>
-                  <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight strokeWidth={1.5} className="h-3 w-3 transition-transform group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
                 </span>
               </div>
             </article>
@@ -164,14 +164,14 @@ export function InsightsHub() {
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#101B33]/15 bg-white p-6 shadow-xl sm:p-8"
+            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#101B33]/15 bg-white p-5 shadow-xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#101B33]/10 pb-4">
               <div>
                 <div className="text-xs font-medium text-[#243B60]">
                   {activeArticle.category} · {activeArticle.readingTime}
                 </div>
-                <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-2xl font-medium text-[#101B33]">
+                <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-xl font-medium text-[#101B33] sm:text-2xl">
                   {activeArticle.title}
                 </h3>
               </div>
@@ -179,7 +179,7 @@ export function InsightsHub() {
                 type="button"
                 onClick={() => setActiveArticle(null)}
                 aria-label="Close article"
-                className="rounded-lg border border-[#101B33]/15 p-2 text-[#101B33] hover:bg-[#F4F6F9]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-[#101B33]/15 text-[#101B33] hover:bg-[#F4F6F9] sm:min-h-0 sm:min-w-0 sm:p-2"
               >
                 <X strokeWidth={1.5} className="h-4 w-4" />
               </button>
@@ -195,7 +195,7 @@ export function InsightsHub() {
             <div className="mt-7 flex justify-end border-t border-[#101B33]/10 pt-4">
               <Link
                 href="/contact"
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#101B33] px-4 text-xs font-medium text-white hover:bg-[#243B60]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#101B33] px-4 text-xs font-medium text-white hover:bg-[#243B60] sm:min-h-0 sm:h-10 sm:w-auto"
               >
                 <span>Discuss this topic with EQ14</span>
                 <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

@@ -13,7 +13,7 @@ export function ApproachTimelineSection() {
   return (
     <section
       id="approach"
-      className="scroll-mt-20 bg-white py-20 text-[#202A39] lg:py-28"
+      className="scroll-mt-20 bg-[#F4F6F9] py-14 text-[#202A39] sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -78,7 +78,7 @@ export function ApproachTimelineSection() {
         <div className="mt-10 divide-y divide-[#101B33]/10 border-y border-[#101B33]/10 lg:hidden">
           {approachStages.map((stage) => (
             <div key={stage.step} className="py-5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
                   <span className="eq14-metric-num text-xs font-medium text-[#66748A]">
                     {stage.step}
@@ -87,7 +87,9 @@ export function ApproachTimelineSection() {
                     {stage.title}
                   </h3>
                 </div>
-                <span className="text-xs text-[#66748A]">{stage.focus}</span>
+                <span className="text-xs font-medium text-[#243B60] sm:font-normal sm:text-[#66748A]">
+                  {stage.focus}
+                </span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[#435066]">
                 {stage.summary}

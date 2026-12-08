@@ -12,12 +12,12 @@ export const EQ14_DURATION = {
   micro: 0.15,
   button: 0.16,
   card: 0.22,
-  text: 0.45,
-  section: 0.45,
+  text: 0.4,
+  section: 0.4,
   storytelling: 0.5,
 };
 
 export const EQ14_VIEWPORT = {
   once: true,
-  margin: "-64px" as const,
+  amount: "some" as const,
 };

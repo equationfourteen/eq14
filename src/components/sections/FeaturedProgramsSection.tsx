@@ -37,10 +37,10 @@ export function FeaturedProgramsSection() {
   return (
     <section
       id="programs"
-      className="scroll-mt-20 bg-[#F4F6F9] py-20 text-[#202A39] lg:py-28"
+      className="scroll-mt-20 bg-white py-12 text-[#202A39] sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
           <SectionHeader
             eyebrow="Flagship programs"
             title="Signature EQ14 experiences"
@@ -49,7 +49,7 @@ export function FeaturedProgramsSection() {
           <button
             type="button"
             onClick={() => setShowAll((v) => !v)}
-            className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-lg border border-[#101B33]/15 bg-white px-4 text-xs font-medium text-[#101B33] transition-colors duration-150 hover:border-[#101B33]/35 md:self-auto"
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-lg border border-[#101B33]/15 bg-white px-3.5 text-xs font-medium text-[#101B33] transition-colors duration-150 hover:border-[#101B33]/35 sm:min-h-0 sm:h-10 sm:px-4 md:self-auto"
           >
             {showAll
               ? "Show featured (6)"
@@ -57,43 +57,43 @@ export function FeaturedProgramsSection() {
           </button>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {displayedPrograms.map((program, idx) => {
             const pillar = getPillarMeta(program.pillar);
             return (
               <ScrollReveal key={program.slug} delay={(idx % 3) * 0.04}>
                 <InteractiveCard
                   onClick={() => setSelectedProgram(program)}
-                  className="flex h-full flex-col justify-between p-6"
+                  className="flex h-full flex-col justify-between p-3.5 sm:p-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center gap-2 font-medium text-[#435066]">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:gap-2 sm:text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[#435066] sm:gap-2">
                         <span
-                          className="h-2 w-2 rounded-[2px]"
+                          className="h-1.5 w-1.5 rounded-[2px] sm:h-2 sm:w-2"
                           style={{ backgroundColor: pillar.accentHex }}
                         />
                         {toSentenceName(pillar.name)}
                       </span>
                       <span className="text-[#66748A]">
-                        {program.status === "proposed" ? "Proposed program" : "Planned"}
+                        {program.status === "proposed" ? "Proposed" : "Planned"}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-[family-name:var(--font-sora)] text-lg font-medium text-[#101B33]">
+                    <h3 className="mt-2 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-[#101B33] sm:mt-4 sm:text-lg">
                       {program.name}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#243B60]">
+                    <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#243B60] sm:mt-1 sm:text-xs">
                       {program.tagline}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#435066]">
+                    <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-[#435066] sm:mt-3 sm:line-clamp-none sm:text-sm">
                       {program.overview}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#101B33]/8 pt-4 text-xs font-medium text-[#101B33]">
+                  <div className="mt-3 flex items-center justify-between border-t border-[#101B33]/8 pt-2.5 text-[11px] font-medium text-[#101B33] sm:mt-6 sm:pt-4 sm:text-xs">
                     <span>Inspect brief</span>
-                    <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-[#66748A]" />
+                    <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 text-[#66748A] sm:h-4 sm:w-4" />
                   </div>
                 </InteractiveCard>
               </ScrollReveal>
@@ -122,7 +122,7 @@ export function FeaturedProgramsSection() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="program-modal-title"
-              className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#101B33]/12 bg-white p-6 shadow-[0_24px_48px_-12px_rgba(16,27,51,0.22)] sm:p-8"
+              className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#101B33]/12 bg-white p-5 shadow-[0_24px_48px_-12px_rgba(16,27,51,0.22)] sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[#101B33]/10 pb-5">
                 <div>
@@ -152,7 +152,7 @@ export function FeaturedProgramsSection() {
                   type="button"
                   onClick={() => setSelectedProgram(null)}
                   aria-label="Close program brief"
-                  className="rounded-lg border border-[#101B33]/15 p-2 text-[#101B33] transition-colors hover:bg-[#F4F6F9]"
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-[#101B33]/15 text-[#101B33] transition-colors hover:bg-[#F4F6F9] sm:min-h-0 sm:min-w-0 sm:p-2"
                 >
                   <X strokeWidth={1.5} className="h-4 w-4" />
                 </button>
@@ -221,7 +221,7 @@ export function FeaturedProgramsSection() {
                 </span>
                 <Link
                   href="/contact"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#101B33] px-4 text-xs font-medium text-white transition-colors hover:bg-[#243B60]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#101B33] px-4 text-xs font-medium text-white transition-colors hover:bg-[#243B60] sm:min-h-0 sm:h-10 sm:w-auto"
                 >
                   <span>Request consultation</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

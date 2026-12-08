@@ -18,7 +18,9 @@ export function ContactForm() {
       ? "Corporate Training"
       : division === "canvas"
         ? "Corporate Canvas"
-        : "General Inquiry";
+        : division === "events"
+          ? "Events and Partnerships"
+          : "General Inquiry";
 
   const [submittedData, setSubmittedData] = useState<ContactInquiryValues | null>(
     null
@@ -73,10 +75,10 @@ export function ContactForm() {
           <strong className="text-[#101B33]">{submittedData.company}</strong> has been validated and structured.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${siteConfig.contact.emailPlaceholder}?subject=${mailtoSubject}&body=${mailtoBody}`}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#101B33] px-4 text-sm font-medium text-white transition-colors hover:bg-[#243B60]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#101B33] px-4 text-sm font-medium text-white transition-colors hover:bg-[#243B60] sm:h-10"
           >
             <Mail strokeWidth={1.5} className="h-4 w-4" />
             <span>Open in Email Client</span>
@@ -87,7 +89,7 @@ export function ContactForm() {
               setSubmittedData(null);
               reset({ category: defaultCategory });
             }}
-            className="inline-flex h-10 items-center rounded-lg border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] hover:bg-[#F4F6F9]"
+            className="inline-flex h-12 items-center justify-center rounded-lg border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] hover:bg-[#F4F6F9] sm:h-10"
           >
             Submit another inquiry
           </button>
@@ -98,7 +100,7 @@ export function ContactForm() {
 
   const inputClass = (hasError: boolean) =>
     cn(
-      "mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#202A39] transition-colors placeholder:text-[#7F8FA8] focus:border-[#38BBD0] focus:outline-none",
+      "mt-1.5 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#202A39] transition-colors placeholder:text-[#7F8FA8] focus:border-[#38BBD0] focus:outline-none sm:min-h-0",
       hasError ? "border-[#B83A3A]" : "border-[#D7DEE8]"
     );
 
@@ -239,14 +241,14 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#101B33]/10 pt-5">
+      <div className="mt-7 flex flex-col items-stretch justify-between gap-4 border-t border-[#101B33]/10 pt-5 sm:flex-row sm:items-center">
         <p className="text-xs text-[#66748A]">
           Static-compatible executive inquiry workflow
         </p>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#101B33] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60] disabled:opacity-50"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#101B33] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60] disabled:opacity-50 sm:h-11 sm:w-auto"
         >
           <Send strokeWidth={1.5} className="h-4 w-4" />
           <span>{isSubmitting ? "Preparing..." : "Submit inquiry"}</span>

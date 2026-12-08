@@ -17,7 +17,7 @@ export default function ExecutionPage() {
       description={pillar.overview}
       accentColor={pillar.accentHex}
       badgeLabel="Idea-to-Execute Architecture"
-      primaryHref="/corporate-canvas#idea-to-execute"
+      primaryHref="/programs#idea-to-execute"
       primaryLabel="Explore Idea to Execute"
       highlights={pillar.categories.map((c) => ({
         title: `${c.code}. ${c.title}`,

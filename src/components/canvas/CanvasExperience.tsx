@@ -9,6 +9,7 @@ import { corporateCanvasData } from "@/data/divisions";
 import { EQ14_EASE } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
+import { CanvasEventsSections } from "./CanvasEventsSections";
 import { cn } from "@/lib/utils";
 
 const BLOCK_GUIDING_PROMPTS: Record<string, string> = {
@@ -76,7 +77,6 @@ export function CanvasExperience() {
     corporateCanvasData.canvases[0].id
   );
   const [selectedBlockIdx, setSelectedBlockIdx] = useState<number>(0);
-  const [activeStageIdx, setActiveStageIdx] = useState<number>(0);
   const reducedMotion = useReducedMotion();
 
   const filteredCanvases =
@@ -88,8 +88,6 @@ export function CanvasExperience() {
     corporateCanvasData.canvases.find((c) => c.id === selectedCanvasId) ??
     corporateCanvasData.canvases[0];
 
-  const activeStage = corporateCanvasData.ideaToExecute.stages[activeStageIdx];
-
   const handleSelectCanvas = (id: string) => {
     setSelectedCanvasId(id);
     setSelectedBlockIdx(0);
@@ -98,7 +96,7 @@ export function CanvasExperience() {
   return (
     <div className="bg-[#F5F8F6] text-[#202A39]">
       {/* 1. Strategic Deep-Teal Hero */}
-      <section className="texture-canvas-dark-grid relative overflow-hidden bg-[#142D3D] pt-28 pb-20 text-[#F5F8F6] lg:pt-36 lg:pb-28">
+      <section className="texture-canvas-dark-grid relative overflow-hidden bg-[#142D3D] pt-20 pb-12 text-[#F5F8F6] sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28">
         <div className="pointer-events-none absolute inset-0">
           <Image
             src="/images/canvas-strategy.webp"
@@ -119,10 +117,10 @@ export function CanvasExperience() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-[#A7E4D1]/25 bg-[#087F82]/30 px-3 py-1.5 text-xs font-medium text-[#A7E4D1]">
-              <span className="h-2 w-2 rounded-[2px] bg-[#C5A66A]" />
+            <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#A7E4D1]/25 bg-[#087F82]/30 px-2.5 py-1 text-[11px] font-medium text-[#A7E4D1] sm:mb-4 sm:px-3 sm:py-1.5 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-[2px] bg-[#C5A66A] sm:h-2 sm:w-2" />
               <span>Division 02 · EQ14 Corporate Canvas</span>
             </div>
 
@@ -133,44 +131,44 @@ export function CanvasExperience() {
               className="eq14-hero-title text-white"
             />
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A7E4D1]/90 sm:text-lg">
+            <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-[#A7E4D1]/90 sm:mt-5 sm:text-lg">
               {corporateCanvasData.hero.supportingCopy}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href={corporateCanvasData.hero.primaryCta.href}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#12A88A] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#087F82]"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[#12A88A] px-3 text-[11px] font-medium text-white transition-colors duration-150 hover:bg-[#087F82] sm:px-5 sm:text-sm"
               >
-                <span>{corporateCanvasData.hero.primaryCta.label}</span>
-                <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                <span className="truncate">{corporateCanvasData.hero.primaryCta.label}</span>
+                <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </Link>
               <Link
                 href={corporateCanvasData.hero.secondaryCta.href}
-                className="inline-flex h-11 items-center rounded-lg border border-[#A7E4D1]/30 bg-[#142D3D]/70 px-5 text-sm font-medium text-[#F5F8F6] transition-colors hover:border-[#A7E4D1]"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#A7E4D1]/30 bg-[#142D3D]/70 px-3 text-[11px] font-medium text-[#F5F8F6] transition-colors hover:border-[#A7E4D1] sm:px-5 sm:text-sm"
               >
-                {corporateCanvasData.hero.secondaryCta.label}
+                <span className="truncate">{corporateCanvasData.hero.secondaryCta.label}</span>
               </Link>
             </div>
 
-            <div className="mt-10 grid max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6">
-              <div className="pr-4">
-                <div className="eq14-metric-num text-xl font-semibold text-[#A7E4D1]">
+            <div className="mt-6 grid max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-4 sm:mt-10 sm:pt-6">
+              <div className="pr-3 sm:pr-4">
+                <div className="eq14-metric-num text-base font-semibold text-[#A7E4D1] sm:text-xl">
                   12
                 </div>
-                <div className="mt-0.5 text-xs text-white/75">Canvases</div>
+                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Canvases</div>
               </div>
-              <div className="px-4">
-                <div className="eq14-metric-num text-xl font-semibold text-[#C5A66A]">
+              <div className="px-3 sm:px-4">
+                <div className="eq14-metric-num text-base font-semibold text-[#C5A66A] sm:text-xl">
                   06
                 </div>
-                <div className="mt-0.5 text-xs text-white/75">Execution gates</div>
+                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Execution gates</div>
               </div>
-              <div className="pl-4">
-                <div className="eq14-metric-num text-xl font-semibold text-white">
+              <div className="pl-3 sm:pl-4">
+                <div className="eq14-metric-num text-base font-semibold text-white sm:text-xl">
                   07
                 </div>
-                <div className="mt-0.5 text-xs text-white/75">Advisory tracks</div>
+                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Advisory tracks</div>
               </div>
             </div>
           </div>
@@ -178,8 +176,8 @@ export function CanvasExperience() {
       </section>
 
       {/* 2. Interactive 12-Framework Corporate Canvas Explorer */}
-      <section id="canvas-explorer" className="scroll-mt-20 texture-canvas-grid py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section id="canvas-explorer" className="scroll-mt-20 texture-canvas-grid py-12 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="text-[13px] font-medium text-[#087F82]">
@@ -200,7 +198,7 @@ export function CanvasExperience() {
                   type="button"
                   onClick={() => setCatFilter(cat)}
                   className={cn(
-                    "h-9 rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150",
+                    "min-h-[44px] rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150 sm:min-h-0 sm:h-9",
                     catFilter === cat
                       ? "border-[#087F82] bg-[#087F82] text-white"
                       : "border-[#142D3D]/15 bg-white text-[#435066] hover:border-[#087F82]/45"
@@ -212,9 +210,39 @@ export function CanvasExperience() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Left Canvas Directory */}
-            <div className="divide-y divide-[#142D3D]/10 overflow-hidden rounded-2xl border border-[#142D3D]/12 bg-white lg:col-span-4">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 lg:grid-cols-12">
+            {/* Mobile Compact Canvas Selector Bar */}
+            <div className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 lg:hidden">
+              {filteredCanvases.map((canvas) => {
+                const active = canvas.id === selectedCanvas.id;
+                return (
+                  <button
+                    key={canvas.id}
+                    type="button"
+                    onClick={() => handleSelectCanvas(canvas.id)}
+                    className={cn(
+                      "inline-flex min-h-[44px] shrink-0 snap-start items-center gap-2 rounded-xl border px-3.5 text-left text-xs font-medium transition-colors duration-150",
+                      active
+                        ? "border-[#142D3D] bg-[#142D3D] text-white"
+                        : "border-[#142D3D]/15 bg-white text-[#202A39]"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "eq14-metric-num font-semibold",
+                        active ? "text-[#A7E4D1]" : "text-[#087F82]"
+                      )}
+                    >
+                      {canvas.code}
+                    </span>
+                    <span className="whitespace-nowrap">{canvas.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Left Canvas Directory (Desktop) */}
+            <div className="hidden divide-y divide-[#142D3D]/10 overflow-hidden rounded-2xl border border-[#142D3D]/12 bg-white lg:col-span-4 lg:block">
               {filteredCanvases.map((canvas) => {
                 const active = canvas.id === selectedCanvas.id;
                 return (
@@ -271,48 +299,48 @@ export function CanvasExperience() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: EQ14_EASE.executive }}
-                  className="rounded-2xl border border-[#087F82]/20 bg-white p-6 sm:p-8"
+                  className="rounded-xl border border-[#087F82]/20 bg-white p-4 sm:rounded-2xl sm:p-8"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#142D3D]/10 pb-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#142D3D]/10 pb-4 sm:gap-4 sm:pb-5">
                     <div>
-                      <div className="flex items-center gap-2 text-xs font-medium text-[#087F82]">
+                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#087F82] sm:gap-2 sm:text-xs">
                         <Layers strokeWidth={1.5} className="h-3.5 w-3.5" />
                         <span>
                           Framework {selectedCanvas.code} · {selectedCanvas.category}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-[family-name:var(--font-sora)] text-2xl font-medium text-[#142D3D]">
+                      <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-lg font-medium text-[#142D3D] sm:mt-2 sm:text-2xl">
                         {selectedCanvas.name}
                       </h3>
-                      <p className="mt-1.5 text-sm font-medium text-[#087F82]">
+                      <p className="mt-1 text-xs font-medium text-[#087F82] sm:mt-1.5 sm:text-sm">
                         {selectedCanvas.purpose}
                       </p>
                     </div>
                     <Link
                       href="/contact?division=canvas"
-                      className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#087F82] px-4 text-xs font-medium text-white transition-colors hover:bg-[#12A88A]"
+                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg bg-[#087F82] px-4 text-xs font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-10 sm:w-auto"
                     >
                       <span>Apply this canvas</span>
                       <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
                     </Link>
                   </div>
 
-                  <p className="mt-5 text-sm leading-relaxed text-[#435066]">
+                  <p className="mt-3.5 text-xs leading-relaxed text-[#435066] sm:mt-5 sm:text-sm">
                     {selectedCanvas.description}
                   </p>
 
                   {/* Animated Modular Canvas Block Grid */}
-                  <div className="mt-6 rounded-xl border border-[#087F82]/15 bg-[#F5F8F6] p-4">
-                    <div className="mb-3 flex items-center justify-between text-xs text-[#435066]">
+                  <div className="mt-4 rounded-xl border border-[#087F82]/15 bg-[#F5F8F6] p-3 sm:mt-6 sm:p-4">
+                    <div className="mb-2.5 flex items-center justify-between text-[11px] text-[#435066] sm:mb-3 sm:text-xs">
                       <span className="font-medium text-[#142D3D]">
                         Interactive canvas architecture
                       </span>
                       <span className="eq14-metric-num">
-                        {selectedCanvas.keyComponents.length} modular blocks
+                        {selectedCanvas.keyComponents.length} blocks
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
                       {selectedCanvas.keyComponents.map((comp, idx) => {
                         const isBlockActive = selectedBlockIdx === idx;
                         return (
@@ -328,7 +356,7 @@ export function CanvasExperience() {
                               ease: EQ14_EASE.executive,
                             }}
                             className={cn(
-                              "flex flex-col justify-between rounded-lg border p-3.5 text-left transition-colors duration-150",
+                              "flex flex-col justify-between rounded-lg border p-2.5 text-left transition-colors duration-150 sm:p-3.5",
                               isBlockActive
                                 ? "border-[#087F82] bg-[#142D3D] text-white"
                                 : "border-[#142D3D]/10 bg-white text-[#142D3D] hover:border-[#087F82]/45"
@@ -336,13 +364,13 @@ export function CanvasExperience() {
                           >
                             <span
                               className={cn(
-                                "eq14-metric-num text-[11px]",
+                                "eq14-metric-num text-[10px] sm:text-[11px]",
                                 isBlockActive ? "text-[#A7E4D1]" : "text-[#087F82]"
                               )}
                             >
                               0{idx + 1}
                             </span>
-                            <span className="mt-2 text-xs font-medium leading-snug">
+                            <span className="mt-1.5 text-[11px] font-medium leading-snug sm:mt-2 sm:text-xs">
                               {comp}
                             </span>
                           </motion.button>
@@ -350,12 +378,13 @@ export function CanvasExperience() {
                       })}
                     </div>
 
-                    {/* Guiding Executive Question for Active Block */}
-                    <div className="mt-3 rounded-lg border border-[#087F82]/20 bg-white px-4 py-3">
-                      <div className="text-[11px] font-medium text-[#087F82]">
-                        Guiding inquiry · {selectedCanvas.keyComponents[selectedBlockIdx] ?? selectedCanvas.keyComponents[0]}
+                    <div className="mt-2.5 rounded-lg border border-[#087F82]/20 bg-white px-3 py-2.5 sm:mt-3 sm:px-4 sm:py-3">
+                      <div className="text-[10px] font-medium text-[#087F82] sm:text-[11px]">
+                        Guiding inquiry ·{" "}
+                        {selectedCanvas.keyComponents[selectedBlockIdx] ??
+                          selectedCanvas.keyComponents[0]}
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#142D3D]">
+                      <p className="mt-1 text-[11px] leading-relaxed text-[#142D3D] sm:text-xs">
                         {getBlockPrompt(
                           selectedCanvas.keyComponents[selectedBlockIdx] ??
                             selectedCanvas.keyComponents[0]
@@ -364,24 +393,24 @@ export function CanvasExperience() {
                     </div>
                   </div>
 
-                  {/* Business Application & Deliverables */}
-                  <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6]/60 p-4">
-                      <div className="text-xs font-medium text-[#087F82]">
+                  {/* Business Application & Deliverables — 2-col on mobile */}
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-5">
+                    <div className="rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6]/60 p-3 sm:p-4">
+                      <div className="text-[11px] font-medium text-[#087F82] sm:text-xs">
                         Business application
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#435066]">
+                      <p className="mt-1 text-[11px] leading-snug text-[#435066] sm:mt-1.5 sm:text-xs sm:leading-relaxed">
                         {selectedCanvas.businessApplication}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6]/60 p-4">
-                      <div className="text-xs font-medium text-[#C5A66A]">
+                    <div className="rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6]/60 p-3 sm:p-4">
+                      <div className="text-[11px] font-medium text-[#C5A66A] sm:text-xs">
                         Expected deliverables
                       </div>
-                      <ul className="mt-1.5 space-y-1 text-xs text-[#142D3D]">
+                      <ul className="mt-1 space-y-1 text-[10px] text-[#142D3D] sm:mt-1.5 sm:text-xs">
                         {selectedCanvas.deliverables.map((del) => (
-                          <li key={del} className="flex items-center gap-2">
-                            <Check strokeWidth={1.5} className="h-3.5 w-3.5 text-[#12A88A]" />
+                          <li key={del} className="flex items-start gap-1.5 sm:items-center sm:gap-2">
+                            <Check strokeWidth={1.5} className="mt-0.5 h-3 w-3 shrink-0 text-[#12A88A] sm:mt-0 sm:h-3.5 sm:w-3.5" />
                             <span>{del}</span>
                           </li>
                         ))}
@@ -392,164 +421,28 @@ export function CanvasExperience() {
               </AnimatePresence>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 3. Signature Program: EQ14 IDEA TO EXECUTE */}
-      <section
-        id="idea-to-execute"
-        className="scroll-mt-20 bg-[#142D3D] py-20 text-white lg:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#087F82]/20 bg-white px-6 py-7 sm:flex-row sm:items-center">
             <div>
-              <p className="text-[13px] font-medium text-[#A7E4D1]">
-                Signature program · Proposed framework
+              <h3 className="font-[family-name:var(--font-sora)] text-lg font-medium text-[#142D3D]">
+                Explore the 6-stage Idea-to-Execute pipeline &amp; advisory offerings
+              </h3>
+              <p className="mt-1 text-sm text-[#435066]">
+                See how concepts move from Ideate and Validate through Execute and Measure in Programs.
               </p>
-              <h2 className="eq14-section-title mt-2 text-white">
-                {corporateCanvasData.ideaToExecute.programName}:{" "}
-                {corporateCanvasData.ideaToExecute.headline}
-              </h2>
             </div>
-            <span className="text-xs text-[#C5A66A]">
-              Ideate → Validate → Design → Develop → Execute → Measure
-            </span>
-          </div>
-
-          {/* Interactive 6-Stage Milestone Selector */}
-          <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-            {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
-              const active = idx === activeStageIdx;
-              const completed = idx <= activeStageIdx;
-              return (
-                <button
-                  key={stage.step}
-                  type="button"
-                  onClick={() => setActiveStageIdx(idx)}
-                  className={cn(
-                    "relative flex flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150",
-                    active
-                      ? "border-[#A7E4D1] bg-[#087F82] text-white"
-                      : completed
-                        ? "border-[#12A88A]/45 bg-[#19384B] text-white"
-                        : "border-white/12 bg-[#102431] text-[#A7E4D1]/75 hover:border-white/25"
-                  )}
-                >
-                  <span className="eq14-metric-num text-xs font-semibold text-[#C5A66A]">
-                    {stage.step}
-                  </span>
-                  <span className="mt-1.5 font-[family-name:var(--font-sora)] text-base font-medium">
-                    {stage.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Connected Stage Detail View */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStage.step}
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-              className="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-white/15 bg-[#102431] p-6 sm:p-8 lg:grid-cols-12"
+            <Link
+              href="/programs#idea-to-execute"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-[#087F82] px-4 text-sm font-medium text-white transition-colors hover:bg-[#12A88A]"
             >
-              <div className="lg:col-span-5">
-                <div className="text-xs font-medium text-[#C5A66A]">
-                  Stage {activeStage.step} · {activeStage.title}
-                </div>
-                <p className="mt-3 text-lg leading-relaxed text-white">
-                  {activeStage.summary}
-                </p>
-              </div>
-              <div className="lg:col-span-3">
-                <div className="text-xs font-medium text-[#A7E4D1]">
-                  Key activities
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {activeStage.activities.map((a) => (
-                    <li key={a} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#12A88A]" />
-                      <span>{a}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                <div className="text-xs font-medium text-[#A7E4D1]">
-                  Strategic tools
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {activeStage.tools.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                <div className="text-xs font-medium text-[#C5A66A]">
-                  Deliverables
-                </div>
-                <ul className="mt-3 space-y-2 text-sm font-medium text-white">
-                  {activeStage.deliverables.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      {/* 4. Corporate Canvas Advisory & Workshop Offerings */}
-      <section className="bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-[13px] font-medium text-[#087F82]">
-                Advisory &amp; facilitation
-              </p>
-              <h2 className="eq14-section-title mt-2 text-[#142D3D]">
-                Corporate Canvas offerings
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#435066]">
-                Structured workshops and advisory engagements—clearly scoped around practical business design and execution readiness.
-              </p>
-              <div className="mt-7">
-                <Link
-                  href="/contact?division=canvas"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#087F82] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A]"
-                >
-                  <span>Start your business canvas</span>
-                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="divide-y divide-[#142D3D]/10 border-y border-[#142D3D]/10 lg:col-span-7">
-              {corporateCanvasData.offerings.map((offering, idx) => (
-                <div
-                  key={offering}
-                  className="flex items-center justify-between gap-4 py-4"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="eq14-metric-num text-xs font-medium text-[#087F82]">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-[family-name:var(--font-sora)] text-base font-medium text-[#142D3D]">
-                      {offering}
-                    </span>
-                  </div>
-                  <span className="text-xs text-[#66748A]">
-                    Facilitated framework
-                  </span>
-                </div>
-              ))}
-            </div>
+              <span>Open Idea to Execute</span>
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
+
+      <CanvasEventsSections />
     </div>
   );
 }

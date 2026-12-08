@@ -1,9 +1,8 @@
 import React from "react";
 import { HeroSection } from "@/components/hero/HeroSection";
-import { DualDivisionHubSection } from "@/components/visualizations/DualDivisionHubSection";
+import { DivisionsStripSection } from "@/components/sections/DivisionsStripSection";
 import { BrandIntroSection } from "@/components/sections/BrandIntroSection";
-import { ApproachTimelineSection } from "@/components/sections/ApproachTimelineSection";
-import { IndustrySolutionsSection } from "@/components/sections/IndustrySolutionsSection";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { FeaturedProgramsSection } from "@/components/sections/FeaturedProgramsSection";
 import { FeaturedInsightsSection } from "@/components/sections/FeaturedInsightsSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
@@ -12,10 +11,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <DualDivisionHubSection />
+      <DivisionsStripSection />
       <BrandIntroSection />
-      <ApproachTimelineSection />
-      <IndustrySolutionsSection />
+      <AboutSection />
       <FeaturedProgramsSection />
       <FeaturedInsightsSection />
       <FinalCTASection />

@@ -57,23 +57,23 @@ body {
 
 .eq14-hero-title {
   font-family: var(--font-sora), sans-serif;
-  font-size: clamp(2.25rem, 4.4vw, 4rem);
-  line-height: 1.07;
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  line-height: 1.08;
   letter-spacing: -0.028em;
   font-weight: 500;
 }
 
 .eq14-section-title {
   font-family: var(--font-sora), sans-serif;
-  font-size: clamp(1.75rem, 3vw, 2.6rem);
-  line-height: 1.14;
+  font-size: clamp(1.375rem, 3vw, 2.6rem);
+  line-height: 1.16;
   letter-spacing: -0.022em;
   font-weight: 500;
 }
 
 .eq14-subheading {
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-size: clamp(0.9375rem, 1.35vw, 1.25rem);
   line-height: 1.48;
   font-weight: 500;
 }

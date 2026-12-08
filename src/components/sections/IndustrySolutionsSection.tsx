@@ -15,7 +15,10 @@ export function IndustrySolutionsSection() {
     industrySolutions.find((s) => s.id === activeId) ?? industrySolutions[0];
 
   return (
-    <section className="bg-white py-20 text-[#202A39] lg:py-28">
+    <section
+      id="industry-solutions"
+      className="scroll-mt-20 bg-white py-14 text-[#202A39] sm:py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           eyebrow="Industry solutions"
@@ -34,7 +37,7 @@ export function IndustrySolutionsSection() {
                   type="button"
                   onClick={() => setActiveId(sol.id)}
                   className={cn(
-                    "relative flex w-full items-center justify-between gap-4 py-4 pr-3 pl-4 text-left transition-colors duration-150",
+                    "relative flex min-h-[48px] w-full items-center justify-between gap-4 py-4 pr-3 pl-4 text-left transition-colors duration-150",
                     selected
                       ? "bg-[#F4F6F9] text-[#101B33]"
                       : "bg-white text-[#435066] hover:bg-[#F4F6F9]/60"
@@ -72,31 +75,31 @@ export function IndustrySolutionsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-                className="flex h-full flex-col justify-between rounded-2xl border border-[#101B33]/10 bg-[#F4F6F9] p-6 sm:p-8"
+                className="flex h-full flex-col justify-between rounded-xl border border-[#101B33]/10 bg-[#F4F6F9] p-4 sm:rounded-2xl sm:p-8"
               >
                 <div>
-                  <div className="text-xs font-medium text-[#66748A]">
+                  <div className="text-[11px] font-medium text-[#66748A] sm:text-xs">
                     {current.audiences}
                   </div>
-                  <h3 className="mt-2 font-[family-name:var(--font-sora)] text-2xl font-medium text-[#101B33]">
+                  <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-lg font-medium text-[#101B33] sm:mt-2 sm:text-2xl">
                     {current.sector}
                   </h3>
 
-                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#101B33]/8 bg-white p-5">
-                      <div className="text-xs font-medium text-[#66748A]">
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4">
+                    <div className="rounded-xl border border-[#101B33]/8 bg-white p-3 sm:p-5">
+                      <div className="text-[11px] font-medium text-[#66748A] sm:text-xs">
                         Business challenge
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#435066]">
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#435066] sm:mt-2 sm:text-sm">
                         {current.challenge}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#101B33]/8 bg-white p-5">
-                      <div className="text-xs font-medium text-[#168A91]">
+                    <div className="rounded-xl border border-[#101B33]/8 bg-white p-3 sm:p-5">
+                      <div className="text-[11px] font-medium text-[#168A91] sm:text-xs">
                         EQ14 response
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#435066]">
+                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#435066] sm:mt-2 sm:text-sm">
                         {current.eq14Response}
                       </p>
                     </div>

@@ -35,7 +35,7 @@ export function SectionHeader({
     >
       <p
         className={cn(
-          "mb-3 text-[13px] font-medium",
+          "mb-2 text-xs font-medium sm:mb-3 sm:text-[13px]",
           dark ? "text-[#7F8FA8]" : "text-[#66748A]"
         )}
       >
@@ -53,7 +53,7 @@ export function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            "mt-4 text-base leading-relaxed",
+            "mt-2.5 text-xs leading-relaxed sm:mt-4 sm:text-base",
             dark ? "text-[#B4C0D3]" : "text-[#435066]"
           )}
         >

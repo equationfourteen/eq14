@@ -8,30 +8,30 @@ import { EQ14Logo } from "./EQ14Logo";
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#101B33] text-[#F4F6F9]">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <EQ14Logo variant="light" showTagline />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#B4C0D3]">
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#B4C0D3] sm:mt-5 sm:text-sm">
               {siteConfig.brandStatement}
             </p>
-            <p className="mt-6 text-xs font-medium text-[#B99A62]">
+            <p className="mt-4 text-xs font-medium text-[#B99A62] sm:mt-6">
               From ideas to impact
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:col-span-8">
             {footerColumns.map((col) => (
               <div key={col.title}>
-                <h3 className="font-[family-name:var(--font-manrope)] text-xs font-semibold text-[#7F8FA8]">
+                <h3 className="font-[family-name:var(--font-manrope)] text-[11px] font-semibold text-[#7F8FA8] sm:text-xs">
                   {col.title}
                 </h3>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="group inline-flex items-center gap-1.5 text-sm text-[#B4C0D3] transition-colors duration-150 hover:text-[#F4F6F9]"
+                        className="group inline-flex items-center gap-1.5 text-xs text-[#B4C0D3] transition-colors duration-150 hover:text-[#F4F6F9] sm:text-sm"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight

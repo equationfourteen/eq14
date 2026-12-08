@@ -27,27 +27,24 @@ export function SplitTextReveal({
 }: SplitTextRevealProps) {
   const reducedMotion = useReducedMotion();
 
-  // For immediate hero headings, keep opacity: 1 in SSR HTML so LCP text paints immediately
-  // without waiting for JS hydration or opacity transitions.
   if (immediate || reducedMotion) {
     return (
       <Tag className={className}>
         {lines.map((line, idx) => (
-          <span key={idx} className="block overflow-hidden">
-            <span
-              className={cn(
-                "block",
-                immediate && !reducedMotion && "eq14-hero-rise",
-                lineClassName
-              )}
-              style={
-                immediate && !reducedMotion
-                  ? { animationDelay: `${Math.round((delay + idx * stagger) * 1000)}ms` }
-                  : undefined
-              }
-            >
-              {line}
-            </span>
+          <span
+            key={idx}
+            className={cn(
+              "block",
+              immediate && !reducedMotion && "eq14-hero-rise",
+              lineClassName
+            )}
+            style={
+              immediate && !reducedMotion
+                ? { animationDelay: `${Math.round((delay + idx * stagger) * 1000)}ms` }
+                : undefined
+            }
+          >
+            {line}
           </span>
         ))}
       </Tag>
@@ -57,21 +54,20 @@ export function SplitTextReveal({
   return (
     <Tag className={className}>
       {lines.map((line, idx) => (
-        <span key={idx} className="block overflow-hidden">
-          <m.span
-            className={cn("block will-change-transform", lineClassName)}
-            initial={{ y: "100%", opacity: 0 }}
-            whileInView={{ y: "0%", opacity: 1 }}
-            viewport={EQ14_VIEWPORT}
-            transition={{
-              duration: EQ14_DURATION.text,
-              delay: delay + idx * stagger,
-              ease: EQ14_EASE.executive,
-            }}
-          >
-            {line}
-          </m.span>
-        </span>
+        <m.span
+          key={idx}
+          className={cn("block", lineClassName)}
+          initial={{ y: 8 }}
+          whileInView={{ y: 0 }}
+          viewport={EQ14_VIEWPORT}
+          transition={{
+            duration: EQ14_DURATION.text,
+            delay: delay + idx * stagger,
+            ease: EQ14_EASE.executive,
+          }}
+        >
+          {line}
+        </m.span>
       ))}
     </Tag>
   );
