@@ -10,7 +10,7 @@ import { MagneticButton } from "../animations/MagneticButton";
 
 const QUICK_ROUTES = [
   { label: "Upskill teams & leaders", target: "Corporate Training", href: "/corporate-training", accent: "#367DEB" },
-  { label: "Design strategy & AI", target: "Corporate Canvas", href: "/corporate-canvas", accent: "#12A88A" },
+  { label: "Curate events & experiences", target: "Corporate Canvas", href: "/corporate-canvas", accent: "#12A88A" },
   { label: "Host summits & hackathons", target: "Events", href: "/events", accent: "#C28A43" },
   { label: "Explore EQ14 advisory", target: "About EQ14", href: "/#about", accent: "#B99A62" },
 ];

@@ -4,7 +4,7 @@ import { CanvasExperience } from "@/components/canvas/CanvasExperience";
 export const metadata: Metadata = {
   title: "EQ14 Corporate Canvas",
   description:
-    "Turn Business Ideas Into Executable Strategies. Interactive Corporate Canvas Explorer and EQ14 Idea-to-Execute strategic pipeline.",
+    "Conceptualising Experiences. Creating Connections. Delivering Impact. Corporate conferences, leadership retreats, destination experiences, brand showcases, and strategic event planning.",
 };
 
 export default function CorporateCanvasPage() {

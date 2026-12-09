@@ -83,8 +83,8 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <Image
-                src="/images/canvas-strategy.webp"
-                alt="Modular architectural strategy framework"
+                src="/images/canvas-events-hero.jpg"
+                alt="Contemporary corporate summit and executive retreat pavilion at dusk"
                 fill
                 loading="eager"
                 sizes="(max-width: 639px) 50vw, 220px"
@@ -96,13 +96,13 @@ export function DivisionsStripSection() {
               <div>
                 <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#A7E4D1] sm:gap-2 sm:text-xs">
                   <Compass strokeWidth={1.5} className="h-3 w-3 shrink-0 text-[#C5A66A] sm:h-3.5 sm:w-3.5" />
-                  <span className="truncate">Division 02 · Strategy</span>
+                  <span className="truncate">Division 02 · Events</span>
                 </div>
                 <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-white sm:mt-2.5 sm:text-2xl">
                   EQ14 Corporate Canvas
                 </h3>
                 <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#B4C0D3] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
-                  12 interactive business canvases, AI transformation design, and Idea-to-Execute roadmaps.
+                  Corporate conferences, leadership &amp; destination retreats, brand experiences, and structured event planning.
                 </p>
               </div>
 

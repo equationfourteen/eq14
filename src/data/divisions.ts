@@ -311,8 +311,8 @@ export interface IdeaToExecuteStage {
 export const corporateCanvasData = {
   divisionName: "EQ14 Corporate Canvas",
   divisionNumber: "02",
-  tagline: "Structuring Ideas. Designing Business Futures.",
-  shortDescriptor: "Ideas · Strategy · Innovation · Execution",
+  tagline: "Conceptualising Experiences. Creating Connections. Delivering Impact.",
+  shortDescriptor: "Conferences · Retreats · Brand Experiences · Strategy Canvases",
   route: "/corporate-canvas",
   palette: {
     primary: "#087F82",
@@ -324,14 +324,14 @@ export const corporateCanvasData = {
   },
   hero: {
     headlineLines: [
-      "Turn Business Ideas",
-      "Into Executable",
-      "Strategies.",
+      "Corporate Events,",
+      "Leadership Retreats",
+      "& Experiences",
     ],
     supportingCopy:
-      "Explore structured business frameworks, innovation methodologies and strategic tools designed to transform concepts into practical business outcomes.",
-    primaryCta: { label: "Explore Corporate Canvas", href: "#canvas-explorer" },
-    secondaryCta: { label: "Start Your Business Canvas", href: "/contact?division=canvas" },
+      "Curated corporate conferences, executive retreats, destination gatherings, and brand experiences delivered across India and international markets.",
+    primaryCta: { label: "Explore Event Portfolio", href: "#events-portfolio" },
+    secondaryCta: { label: "Plan Your Event", href: "/contact?division=events" },
   },
   canvases: [
     {
@@ -770,7 +770,7 @@ export const corporateCanvasEventsData = {
   intro:
     "We specialise in conceptualising, planning, organising, managing and executing corporate events, business gatherings and destination experiences across India and international markets.",
   subIntro:
-    "From the first creative thought to the final execution, we bring together strategy, creativity, planning and seamless coordination to create experiences that engage audiences, facilitate meaningful connections and serve business objectives.",
+    "From the first creative concept to post-event closure, we align strategy, venue curation, production, hospitality, and on-ground direction so every gathering meets clear business goals.",
   portfolio: [
     {
       id: "conferences",

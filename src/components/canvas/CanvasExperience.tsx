@@ -95,33 +95,40 @@ export function CanvasExperience() {
 
   return (
     <div className="bg-[#F5F8F6] text-[#202A39]">
-      {/* 1. Strategic Deep-Teal Hero */}
-      <section className="texture-canvas-dark-grid relative overflow-hidden bg-[#142D3D] pt-20 pb-12 text-[#F5F8F6] sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28">
+      {/* 1. Architectural Dusk Event Scene Hero */}
+      <section className="relative overflow-hidden bg-[#142D3D] pt-22 pb-12 text-[#F5F8F6] sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
         <div className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/canvas-strategy.webp"
-            alt="Frosted teal and brass modular strategy blocks"
+            src="/images/canvas-events-hero.jpg"
+            alt="Contemporary waterfront corporate summit and executive retreat pavilion at dusk"
             fill
             preload
             fetchPriority="high"
             decoding="sync"
             sizes="100vw"
-            className="object-cover object-right opacity-85"
+            className="object-cover object-[75%_center] sm:object-right"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, #142D3D 0%, #142D3D 38%, rgba(20,45,61,0.78) 60%, rgba(20,45,61,0.28) 85%, rgba(20,45,61,0.45) 100%)",
+                "linear-gradient(90deg, #142D3D 0%, rgba(20,45,61,0.92) 34%, rgba(20,45,61,0.58) 58%, rgba(20,45,61,0.14) 84%, rgba(20,45,61,0.32) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(20,45,61,0.45) 0%, rgba(20,45,61,0) 24%, rgba(20,45,61,0.28) 78%, rgba(20,45,61,0.88) 100%)",
             }}
           />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#A7E4D1]/25 bg-[#087F82]/30 px-2.5 py-1 text-[11px] font-medium text-[#A7E4D1] sm:mb-4 sm:px-3 sm:py-1.5 sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-[2px] bg-[#C5A66A] sm:h-2 sm:w-2" />
-              <span>Division 02 · EQ14 Corporate Canvas</span>
+          <div className="max-w-3xl">
+            <div className="mb-3 flex items-center gap-2.5 text-[11px] font-medium text-[#A7E4D1] sm:mb-5 sm:text-xs">
+              <span className="h-[1px] w-5 bg-[#C5A66A]" />
+              <span>EQ14 Corporate Canvas · India &amp; International</span>
             </div>
 
             <SplitTextReveal
@@ -131,52 +138,54 @@ export function CanvasExperience() {
               className="eq14-hero-title text-white"
             />
 
-            <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-[#A7E4D1]/90 sm:mt-5 sm:text-lg">
+            <p className="mt-4 max-w-xl text-xs leading-relaxed text-[#D7E6E2] sm:mt-6 sm:text-lg">
               {corporateCanvasData.hero.supportingCopy}
             </p>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href={corporateCanvasData.hero.primaryCta.href}
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[#12A88A] px-3 text-[11px] font-medium text-white transition-colors duration-150 hover:bg-[#087F82] sm:px-5 sm:text-sm"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[#F5F8F6] px-3 text-[11px] font-medium text-[#142D3D] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-colors duration-150 hover:bg-white sm:px-5 sm:text-sm"
               >
                 <span className="truncate">{corporateCanvasData.hero.primaryCta.label}</span>
                 <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </Link>
               <Link
                 href={corporateCanvasData.hero.secondaryCta.href}
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#A7E4D1]/30 bg-[#142D3D]/70 px-3 text-[11px] font-medium text-[#F5F8F6] transition-colors hover:border-[#A7E4D1] sm:px-5 sm:text-sm"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-white/20 bg-[#142D3D]/65 px-3 text-[11px] font-medium text-[#F5F8F6] backdrop-blur-xs transition-colors hover:border-[#C5A66A]/60 hover:bg-[#142D3D]/85 sm:px-5 sm:text-sm"
               >
                 <span className="truncate">{corporateCanvasData.hero.secondaryCta.label}</span>
               </Link>
             </div>
 
-            <div className="mt-6 grid max-w-md grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-4 sm:mt-10 sm:pt-6">
-              <div className="pr-3 sm:pr-4">
+            <div className="mt-8 grid max-w-lg grid-cols-3 divide-x divide-white/12 border-t border-white/12 pt-5 sm:mt-12 sm:pt-6">
+              <div className="pr-3 sm:pr-5">
+                <div className="eq14-metric-num text-base font-semibold text-[#C5A66A] sm:text-xl">
+                  05
+                </div>
+                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Event verticals</div>
+              </div>
+              <div className="px-3 sm:px-5">
                 <div className="eq14-metric-num text-base font-semibold text-[#A7E4D1] sm:text-xl">
+                  09
+                </div>
+                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Delivery phases</div>
+              </div>
+              <div className="pl-3 sm:pl-5">
+                <div className="eq14-metric-num text-base font-semibold text-white sm:text-xl">
                   12
                 </div>
-                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Canvases</div>
-              </div>
-              <div className="px-3 sm:px-4">
-                <div className="eq14-metric-num text-base font-semibold text-[#C5A66A] sm:text-xl">
-                  06
-                </div>
-                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Execution gates</div>
-              </div>
-              <div className="pl-3 sm:pl-4">
-                <div className="eq14-metric-num text-base font-semibold text-white sm:text-xl">
-                  07
-                </div>
-                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Advisory tracks</div>
+                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Strategy canvases</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <CanvasEventsSections />
+
       {/* 2. Interactive 12-Framework Corporate Canvas Explorer */}
-      <section id="canvas-explorer" className="scroll-mt-20 texture-canvas-grid py-12 sm:py-20 lg:py-28">
+      <section id="canvas-explorer" className="scroll-mt-20 border-t border-[#142D3D]/8 bg-[#F5F8F6] py-12 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -441,8 +450,6 @@ export function CanvasExperience() {
           </div>
         </div>
       </section>
-
-      <CanvasEventsSections />
     </div>
   );
 }
