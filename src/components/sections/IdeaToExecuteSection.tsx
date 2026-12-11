@@ -1,0 +1,186 @@
+"use client";
+
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { corporateCanvasData } from "@/data/divisions";
+import { EQ14_EASE } from "@/lib/animations";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/utils";
+
+type IdeaToExecuteTone = "canvas" | "training";
+
+const TONE_STYLES = {
+  canvas: {
+    section: "bg-[#142D3D]",
+    eyebrow: "text-[#A7E4D1]",
+    sequence: "text-[#C5A66A]",
+    stageActive: "border-[#A7E4D1] bg-[#087F82] text-white",
+    stageCompleted: "border-[#12A88A]/45 bg-[#19384B] text-white",
+    stageIdle:
+      "border-white/12 bg-[#102431] text-[#A7E4D1]/75 hover:border-white/25",
+    stageNumber: "text-[#C5A66A]",
+    detail: "border-white/15 bg-[#102431]",
+    stageLabel: "text-[#C5A66A]",
+    activitiesLabel: "text-[#A7E4D1]",
+    bullet: "bg-[#12A88A]",
+    deliverablesLabel: "text-[#C5A66A]",
+  },
+  training: {
+    section: "bg-[#101B33]",
+    eyebrow: "text-[#F29A38]",
+    sequence: "text-[#93C5FD]",
+    stageActive: "border-[#F29A38] bg-[#244F91] text-white",
+    stageCompleted: "border-[#367DEB]/45 bg-[#172542] text-white",
+    stageIdle:
+      "border-white/12 bg-[#0C1526] text-[#93C5FD]/75 hover:border-white/25",
+    stageNumber: "text-[#F29A38]",
+    detail: "border-white/15 bg-[#0C1526]",
+    stageLabel: "text-[#F29A38]",
+    activitiesLabel: "text-[#93C5FD]",
+    bullet: "bg-[#367DEB]",
+    deliverablesLabel: "text-[#F29A38]",
+  },
+} as const;
+
+interface IdeaToExecuteSectionProps {
+  id?: string;
+  tone?: IdeaToExecuteTone;
+}
+
+export function IdeaToExecuteSection({
+  id = "idea-to-execute",
+  tone = "canvas",
+}: IdeaToExecuteSectionProps) {
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const reducedMotion = useReducedMotion();
+  const styles = TONE_STYLES[tone];
+  const activeStage = corporateCanvasData.ideaToExecute.stages[activeStageIdx];
+
+  return (
+    <section
+      id={id}
+      className={cn(
+        "scroll-mt-20 py-14 text-white sm:py-20 lg:py-24",
+        styles.section
+      )}
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className={cn("text-[13px] font-medium", styles.eyebrow)}>
+              Signature program · Proposed framework
+            </p>
+            <h2 className="eq14-section-title mt-2 text-white">
+              {corporateCanvasData.ideaToExecute.programName}:{" "}
+              {corporateCanvasData.ideaToExecute.headline}
+            </h2>
+          </div>
+          <span className={cn("text-xs", styles.sequence)}>
+            Ideate → Validate → Design → Develop → Execute → Measure
+          </span>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
+            const active = idx === activeStageIdx;
+            const completed = idx <= activeStageIdx;
+            return (
+              <button
+                key={stage.step}
+                type="button"
+                onClick={() => setActiveStageIdx(idx)}
+                className={cn(
+                  "relative flex flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150",
+                  active
+                    ? styles.stageActive
+                    : completed
+                      ? styles.stageCompleted
+                      : styles.stageIdle
+                )}
+              >
+                <span
+                  className={cn(
+                    "eq14-metric-num text-xs font-semibold",
+                    styles.stageNumber
+                  )}
+                >
+                  {stage.step}
+                </span>
+                <span className="mt-1.5 font-[family-name:var(--font-sora)] text-base font-medium">
+                  {stage.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStage.step}
+            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
+            className={cn(
+              "mt-6 grid grid-cols-1 gap-6 rounded-2xl border p-6 sm:p-8 lg:grid-cols-12",
+              styles.detail
+            )}
+          >
+            <div className="lg:col-span-5">
+              <div className={cn("text-xs font-medium", styles.stageLabel)}>
+                Stage {activeStage.step} · {activeStage.title}
+              </div>
+              <p className="mt-3 text-lg leading-relaxed text-white">
+                {activeStage.summary}
+              </p>
+            </div>
+            <div className="lg:col-span-3">
+              <div
+                className={cn("text-xs font-medium", styles.activitiesLabel)}
+              >
+                Key activities
+              </div>
+              <ul className="mt-3 space-y-2 text-sm text-white/90">
+                {activeStage.activities.map((a) => (
+                  <li key={a} className="flex items-center gap-2">
+                    <span
+                      className={cn("h-1.5 w-1.5 rounded-full", styles.bullet)}
+                    />
+                    <span>{a}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-2">
+              <div
+                className={cn("text-xs font-medium", styles.activitiesLabel)}
+              >
+                Strategic tools
+              </div>
+              <ul className="mt-3 space-y-2 text-sm text-white/90">
+                {activeStage.tools.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-2">
+              <div
+                className={cn(
+                  "text-xs font-medium",
+                  styles.deliverablesLabel
+                )}
+              >
+                Deliverables
+              </div>
+              <ul className="mt-3 space-y-2 text-sm font-medium text-white">
+                {activeStage.deliverables.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}

@@ -1,100 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { corporateTrainingExtendedData } from "@/data/divisions";
-import { ScrollReveal } from "../animations/ScrollReveal";
-import { cn } from "@/lib/utils";
 
-export function TrainingSolutionsSections() {
-  const [activeTrackId, setActiveTrackId] = useState<string>(
-    corporateTrainingExtendedData.tracks[0].id
-  );
+interface TrainingSolutionsSectionsProps {
+  activeTrackId: string;
+}
 
+export function TrainingSolutionsSections({
+  activeTrackId,
+}: TrainingSolutionsSectionsProps) {
   const activeTrack =
     corporateTrainingExtendedData.tracks.find((t) => t.id === activeTrackId) ??
     corporateTrainingExtendedData.tracks[0];
 
   return (
     <>
-      {/* New Section 1: Capabilities, TNA & Delivery Formats */}
-      <section className="texture-training-dots bg-[#F7F8FC] py-12 text-[#202A39] sm:py-20 lg:py-24">
+      {/* CXOs ETHOS & Corporate Workforce Development */}
+      <section
+        id="practice-tracks"
+        className="scroll-mt-20 bg-white py-12 text-[#202A39] sm:py-20 lg:py-28"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-medium text-[#244F91] sm:text-[13px]">
-                India &amp; international markets
-              </p>
-              <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-                {corporateTrainingExtendedData.heading}
-              </h2>
-              <p className="mt-3 text-xs leading-relaxed text-[#435066] sm:mt-4 sm:text-base">
-                {corporateTrainingExtendedData.visionStatement}
-              </p>
-              <p className="mt-3 text-xs leading-relaxed text-[#435066] sm:mt-4 sm:text-[15px]">
-                {corporateTrainingExtendedData.deliveryAndTna}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#244F91]/15 bg-white p-4 sm:rounded-2xl sm:p-7 lg:col-span-5">
-              <div className="text-[11px] font-medium text-[#244F91] sm:text-xs">
-                Customised delivery formats
-              </div>
-              <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-base font-medium text-[#202A39] sm:mt-2 sm:text-lg">
-                Training Needs Analysis (TNA) &amp; multi-modal delivery
-              </h3>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-[#435066] sm:mt-2 sm:text-xs">
-                Every intervention begins with identifying skill gaps and competency requirements aligned with organisational goals.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
-                {corporateTrainingExtendedData.deliveryModes.map((mode) => (
-                  <span
-                    key={mode}
-                    className="rounded-lg border border-[#244F91]/15 bg-[#F7F8FC] px-2.5 py-1 text-[11px] font-medium text-[#244F91] sm:px-3 sm:py-1.5 sm:text-xs"
-                  >
-                    {mode}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* New Section 2: CXOs ETHOS & Corporate Workforce Development */}
-      <section className="bg-white py-12 text-[#202A39] sm:py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium text-[#367DEB] sm:text-[13px]">
-                Specialised practice tracks
-              </p>
-              <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-                Executive leadership and workforce excellence
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
-              {corporateTrainingExtendedData.tracks.map((track) => (
-                <button
-                  key={track.id}
-                  type="button"
-                  onClick={() => setActiveTrackId(track.id)}
-                  className={cn(
-                    "min-h-[42px] rounded-lg border px-2.5 text-[11px] font-medium transition-colors sm:min-h-0 sm:h-10 sm:px-4 sm:text-xs",
-                    activeTrackId === track.id
-                      ? "border-[#244F91] bg-[#244F91] text-white"
-                      : "border-[#101B33]/12 bg-[#F7F8FC] text-[#435066] hover:border-[#244F91]/40"
-                  )}
-                >
-                  {track.number}. {track.title}
-                </button>
-              ))}
-            </div>
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-[#367DEB] sm:text-[13px]">
+              Specialised practice tracks
+            </p>
+            <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
+              Executive leadership and workforce excellence
+            </h2>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-8 lg:grid-cols-12">
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:gap-8 lg:grid-cols-12">
             {/* Active Practice Overview */}
             <div
               className="flex flex-col justify-between rounded-xl border border-[#101B33]/10 bg-[#F7F8FC] p-4 sm:rounded-2xl sm:p-7 lg:col-span-5"
@@ -163,61 +102,6 @@ export function TrainingSolutionsSections() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* New Section 3: Our Learning Formats & Markets Served */}
-      <section className="bg-[#244F91] py-12 text-white sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <ScrollReveal>
-            <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-medium text-[#F29A38] sm:text-[13px]">
-                  Delivery scale
-                </p>
-                <h2 className="eq14-section-title mt-1.5 text-white sm:mt-2">
-                  {corporateTrainingExtendedData.learningFormats.title}
-                </h2>
-                <p className="mt-3 text-xs leading-relaxed text-white/85 sm:mt-4 sm:text-base">
-                  {corporateTrainingExtendedData.learningFormats.description}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:col-span-6">
-                <div className="rounded-xl border border-white/15 bg-[#1B3C70] p-3.5 sm:rounded-2xl sm:p-6">
-                  <div className="text-[11px] font-medium text-[#F29A38] sm:text-xs">
-                    Learning formats
-                  </div>
-                  <ul className="mt-2.5 space-y-1.5 text-[11px] text-white/90 sm:mt-4 sm:space-y-2 sm:text-sm">
-                    {corporateTrainingExtendedData.learningFormats.formats.map(
-                      (fmt) => (
-                        <li key={fmt} className="flex items-start gap-1.5 sm:items-center sm:gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F29A38] sm:mt-0" />
-                          <span>{fmt}</span>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                </div>
-
-                <div className="rounded-xl border border-white/15 bg-[#1B3C70] p-3.5 sm:rounded-2xl sm:p-6">
-                  <div className="text-[11px] font-medium text-[#93C5FD] sm:text-xs">
-                    Organisations served
-                  </div>
-                  <ul className="mt-2.5 space-y-1.5 text-[11px] text-white/90 sm:mt-4 sm:space-y-2 sm:text-sm">
-                    {corporateTrainingExtendedData.learningFormats.audiences.map(
-                      (aud) => (
-                        <li key={aud} className="flex items-start gap-1.5 sm:items-center sm:gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#367DEB] sm:mt-0" />
-                          <span>{aud}</span>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
     </>

@@ -4,27 +4,15 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowRight, Check } from "lucide-react";
-import { corporateTrainingData } from "@/data/divisions";
+import { ArrowRight } from "lucide-react";
+import { corporateTrainingData, corporateTrainingExtendedData } from "@/data/divisions";
 import { EQ14_EASE } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
+import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
 import { cn } from "@/lib/utils";
-
-const CATEGORY_FILTERS = [
-  { id: "all", label: "All 12 capabilities" },
-  { id: "leadership", label: "Leadership & management" },
-  { id: "people", label: "People & communication" },
-  { id: "commercial", label: "Commercial, technical & AI" },
-] as const;
-
-const FILTER_MAP: Record<string, string[]> = {
-  leadership: ["leadership", "management", "productivity", "employee-dev"],
-  people: ["communication", "soft-skills", "collaboration", "behavioral"],
-  commercial: ["technical", "sales", "ai-digital", "industry-readiness"],
-};
 
 const SKILL_RINGS = [
   { label: "Leadership", accent: "#244F91", pct: 88 },
@@ -33,15 +21,18 @@ const SKILL_RINGS = [
 ];
 
 export function TrainingExperience() {
-  const [catFilter, setCatFilter] = useState<string>("all");
+  const [activeTrackId, setActiveTrackId] = useState<string>(
+    corporateTrainingExtendedData.tracks[0].id
+  );
   const reducedMotion = useReducedMotion();
 
-  const filteredCategories =
-    catFilter === "all"
-      ? corporateTrainingData.categories
-      : corporateTrainingData.categories.filter((c) =>
-          FILTER_MAP[catFilter]?.includes(c.id)
-        );
+  const handleSelectTrack = (id: string) => {
+    setActiveTrackId(id);
+    document.getElementById("practice-tracks")?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
 
   return (
     <div className="bg-[#F7F8FC] text-[#202A39]">
@@ -76,23 +67,7 @@ export function TrainingExperience() {
               {corporateTrainingData.hero.supportingCopy}
             </p>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-              <Link
-                href="/programs#training-catalogue"
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[#244F91] px-3 text-[11px] font-medium text-white transition-colors duration-150 hover:bg-[#367DEB] sm:px-5 sm:text-sm"
-              >
-                <span className="truncate">Explore Programs</span>
-                <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-              </Link>
-              <Link
-                href={corporateTrainingData.hero.secondaryCta.href}
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#244F91]/25 bg-white px-3 text-[11px] font-medium text-[#244F91] transition-colors hover:border-[#244F91] sm:px-5 sm:text-sm"
-              >
-                <span className="truncate">{corporateTrainingData.hero.secondaryCta.label}</span>
-              </Link>
-            </div>
-
-            <div className="mt-6 grid grid-cols-3 gap-2 border-t border-[#244F91]/12 pt-5 sm:mt-10 sm:gap-4 sm:pt-7">
+            <div className="mt-5 grid grid-cols-3 gap-2 border-t border-[#244F91]/12 pt-5 sm:mt-8 sm:gap-4 sm:pt-6">
               {SKILL_RINGS.map((ring, idx) => (
                 <div key={ring.label} className="flex items-center gap-2 sm:gap-3">
                   <svg viewBox="0 0 44 44" className="h-8 w-8 shrink-0 -rotate-90 sm:h-11 sm:w-11">
@@ -126,6 +101,29 @@ export function TrainingExperience() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              {corporateTrainingExtendedData.tracks.map((track) => {
+                const active = track.id === activeTrackId;
+                return (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => handleSelectTrack(track.id)}
+                    className={cn(
+                      "inline-flex h-11 items-center justify-center rounded-lg border px-3 text-[11px] font-medium transition-colors sm:px-5 sm:text-sm",
+                      active
+                        ? "border-[#244F91] bg-[#244F91] text-white"
+                        : "border-[#244F91]/25 bg-white text-[#244F91] hover:border-[#244F91]"
+                    )}
+                  >
+                    <span className="truncate">
+                      {track.number}. {track.title}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -168,74 +166,61 @@ export function TrainingExperience() {
         </div>
       </section>
 
+      <TrainingSolutionsSections activeTrackId={activeTrackId} />
+
       {/* 2. 12 Training Service Categories — 2-col grid on mobile */}
       <section className="bg-white py-12 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-medium text-[#244F91] sm:text-[13px]">
-                Training capability directory
-              </p>
-              <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-                Twelve specialized corporate training domains
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {CATEGORY_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setCatFilter(f.id)}
-                  className={cn(
-                    "min-h-[38px] rounded-lg border px-2.5 text-[11px] font-medium transition-colors duration-150 sm:min-h-0 sm:h-9 sm:px-3.5 sm:text-xs",
-                    catFilter === f.id
-                      ? "border-[#244F91] bg-[#244F91] text-white"
-                      : "border-[#101B33]/12 bg-[#F7F8FC] text-[#435066] hover:border-[#244F91]/40"
-                  )}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+          <div>
+            <p className="text-xs font-medium text-[#244F91] sm:text-[13px]">
+              Training capability directory
+            </p>
+            <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
+              Twelve specialized corporate training domains
+            </h2>
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {filteredCategories.map((cat, idx) => {
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-4">
+            {corporateTrainingData.categories.map((cat, idx) => {
               const accents = ["#244F91", "#367DEB", "#F29A38", "#8C78C9"];
               const accent = accents[idx % accents.length];
+              const pct = 76 + ((idx * 7) % 20);
               return (
-                <ScrollReveal key={cat.id} delay={(idx % 3) * 0.03}>
-                  <div
-                    className="flex h-full flex-col justify-between rounded-xl border border-[#101B33]/10 bg-[#F7F8FC]/65 p-3.5 transition-colors duration-150 hover:border-[#244F91]/35 hover:bg-white sm:p-6"
-                    style={{ borderTopWidth: "2px", borderTopColor: accent }}
-                  >
-                    <div>
-                      <div className="flex flex-col items-start gap-0.5 text-[10px] sm:flex-row sm:items-center sm:justify-between sm:text-xs">
-                        <span
-                          className="eq14-metric-num font-semibold"
-                          style={{ color: accent }}
-                        >
-                          {cat.index}
-                        </span>
-                        <span className="truncate text-[#66748A] max-w-full">{cat.audience}</span>
-                      </div>
-                      <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-[#202A39] sm:mt-3 sm:text-lg">
+                <ScrollReveal key={cat.id} delay={(idx % 4) * 0.03}>
+                  <div className="group flex items-center gap-2.5 sm:gap-3">
+                    <svg
+                      viewBox="0 0 44 44"
+                      className="h-9 w-9 shrink-0 -rotate-90 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="22"
+                        cy="22"
+                        r="17"
+                        fill="none"
+                        stroke="#E2E8F0"
+                        strokeWidth="3.5"
+                      />
+                      <circle
+                        cx="22"
+                        cy="22"
+                        r="17"
+                        fill="none"
+                        stroke={accent}
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        strokeDasharray={106.8}
+                        strokeDashoffset={106.8 * (1 - pct / 100)}
+                      />
+                    </svg>
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold leading-snug text-[#202A39] sm:text-sm">
                         {cat.title}
-                      </h3>
-                      <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#435066] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
-                        {cat.focus}
-                      </p>
+                      </div>
+                      <div className="mt-0.5 text-[10px] text-[#66748A] sm:text-[11px]">
+                        {cat.index} · Core track
+                      </div>
                     </div>
-
-                    <ul className="mt-3 space-y-1 border-t border-[#101B33]/8 pt-2.5 text-[10px] text-[#202A39] sm:mt-5 sm:space-y-1.5 sm:pt-4 sm:text-xs">
-                      {cat.outcomes.map((out) => (
-                        <li key={out} className="flex items-start gap-1.5 sm:items-center sm:gap-2">
-                          <Check strokeWidth={1.5} className="mt-0.5 h-3 w-3 shrink-0 sm:mt-0 sm:h-3.5 sm:w-3.5" style={{ color: accent }} />
-                          <span className="leading-snug">{out}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </ScrollReveal>
               );
@@ -262,7 +247,8 @@ export function TrainingExperience() {
         </div>
       </section>
 
-      <TrainingSolutionsSections />
+      {/* EQ14 Idea to Execute: From Concept to Business Reality. */}
+      <IdeaToExecuteSection tone="training" />
     </div>
   );
 }

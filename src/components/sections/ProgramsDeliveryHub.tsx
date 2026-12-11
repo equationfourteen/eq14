@@ -9,9 +9,15 @@ import {
   corporateTrainingData,
   TrainingProgram,
 } from "@/data/divisions";
-import { EQ14_EASE } from "@/lib/animations";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { DualDivisionHubSection } from "../visualizations/DualDivisionHubSection";
+import { BrandIntroSection } from "./BrandIntroSection";
+import { TrainingCapabilitiesSection } from "./TrainingCapabilitiesSection";
+import { LearningFormatsSection } from "./LearningFormatsSection";
+import { FeaturedProgramsSection } from "./FeaturedProgramsSection";
+import { FeaturedInsightsSection } from "./FeaturedInsightsSection";
+import { EventsHub } from "./EventsHub";
+import { DeliveryMethodologySection } from "./DeliveryMethodologySection";
+import { IdeaToExecuteSection } from "./IdeaToExecuteSection";
 import { ApproachTimelineSection } from "./ApproachTimelineSection";
 import { IndustrySolutionsSection } from "./IndustrySolutionsSection";
 import { FinalCTASection } from "./FinalCTASection";
@@ -19,15 +25,12 @@ import { cn } from "@/lib/utils";
 
 export function ProgramsDeliveryHub() {
   const [programFilter, setProgramFilter] = useState<string>("All");
-  const [activeMethodIdx, setActiveMethodIdx] = useState(0);
   const [selectedProgram, setSelectedProgram] = useState<TrainingProgram | null>(null);
   const [selectedTracks, setSelectedTracks] = useState<string[]>([
     "Leadership Development",
     "Communication Skills",
   ]);
   const [cohortAudience, setCohortAudience] = useState<string>("Managers & Team Leads");
-  const [activeStageIdx, setActiveStageIdx] = useState<number>(0);
-  const reducedMotion = useReducedMotion();
 
   const toggleTrack = (title: string) => {
     setSelectedTracks((prev) =>
@@ -57,9 +60,6 @@ export function ProgramsDeliveryHub() {
           (p) => p.category === programFilter
         );
 
-  const activeMethod = corporateTrainingData.methodology[activeMethodIdx];
-  const activeStage = corporateCanvasData.ideaToExecute.stages[activeStageIdx];
-
   return (
     <div>
       {/* Page Intro Header */}
@@ -77,14 +77,20 @@ export function ProgramsDeliveryHub() {
 
           <div className="-mx-5 mt-6 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {[
+              { label: "Capabilities overview", href: "#capabilities" },
+              { label: "Learning formats", href: "#learning-formats" },
+              { label: "Signature experiences", href: "#programs" },
+              { label: "Positioning", href: "#intro" },
               { label: "Brand architecture", href: "#ecosystem" },
               { label: "Flagship programs", href: "#training-catalogue" },
               { label: "Training methodology", href: "#training-methodology" },
-              { label: "Custom scope builder", href: "#scope-builder" },
               { label: "Idea to Execute", href: "#idea-to-execute" },
               { label: "Canvas offerings", href: "#canvas-offerings" },
               { label: "Six-stage approach", href: "#approach" },
               { label: "Industry solutions", href: "#industry-solutions" },
+              { label: "Knowledge hub", href: "#insights" },
+              { label: "Events & experiences", href: "#events" },
+              { label: "Custom scope builder", href: "#scope-builder" },
             ].map((item) => (
               <a
                 key={item.href}
@@ -97,6 +103,18 @@ export function ProgramsDeliveryHub() {
           </div>
         </div>
       </section>
+
+      {/* Developing Capabilities. Elevating Performance. */}
+      <TrainingCapabilitiesSection />
+
+      {/* Our Learning Formats */}
+      <LearningFormatsSection />
+
+      {/* Signature EQ14 experiences */}
+      <FeaturedProgramsSection />
+
+      {/* Positioning: More Than Learning. More Than Consulting. */}
+      <BrandIntroSection />
 
       {/* Brand Architecture & Division Console */}
       <DualDivisionHubSection />
@@ -180,98 +198,71 @@ export function ProgramsDeliveryHub() {
       </section>
 
       {/* 2. Assess. Design. Deliver. Evaluate. Improve. */}
+      <DeliveryMethodologySection />
+
+      {/* 3. EQ14 Idea to Execute: From Concept to Business Reality. */}
+      <IdeaToExecuteSection />
+
+      {/* 4. Corporate Canvas offerings */}
       <section
-        id="training-methodology"
-        className="scroll-mt-20 bg-[#244F91] py-14 text-white sm:py-20 lg:py-24"
+        id="canvas-offerings"
+        className="scroll-mt-20 bg-white py-14 text-[#202A39] sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-[#F29A38]">
-              Learning methodology
-            </p>
-            <h2 className="eq14-section-title mt-2 text-white">
-              Assess. Design. Deliver. Evaluate. Improve.
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-white/80">
-              Select any stage in the training cycle to inspect how EQ14 ensures classroom learning converts into workplace performance.
-            </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-5">
-            {corporateTrainingData.methodology.map((m, idx) => {
-              const active = idx === activeMethodIdx;
-              return (
-                <button
-                  key={m.step}
-                  type="button"
-                  onClick={() => setActiveMethodIdx(idx)}
-                  className={cn(
-                    "flex min-h-[60px] flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150 last:col-span-2 sm:last:col-span-1",
-                    active
-                      ? "border-[#F29A38] bg-white text-[#202A39]"
-                      : "border-white/15 bg-white/6 text-white hover:bg-white/12"
-                  )}
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-[13px] font-medium text-[#087F82]">
+                Advisory &amp; facilitation
+              </p>
+              <h2 className="eq14-section-title mt-2 text-[#142D3D]">
+                Corporate Canvas offerings
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#435066]">
+                Structured workshops and advisory engagements—clearly scoped around practical business design and execution readiness.
+              </p>
+              <div className="mt-7">
+                <Link
+                  href="/contact?division=canvas"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#087F82] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-11 sm:w-auto"
                 >
-                  <span
-                    className={cn(
-                      "eq14-metric-num text-xs font-semibold",
-                      active ? "text-[#F29A38]" : "text-white/70"
-                    )}
-                  >
-                    {m.step}
-                  </span>
-                  <span className="mt-1 font-[family-name:var(--font-sora)] text-base font-medium">
-                    {m.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  <span>Start your business canvas</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeMethod.step}
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-              className="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-white/15 bg-[#1B3C70] p-6 sm:p-8 lg:grid-cols-12"
-            >
-              <div className="lg:col-span-6">
-                <div className="text-xs font-medium text-[#F29A38]">
-                  Stage {activeMethod.step} · {activeMethod.title}
+            <div className="divide-y divide-[#142D3D]/10 border-y border-[#142D3D]/10 lg:col-span-7">
+              {corporateCanvasData.offerings.map((offering, idx) => (
+                <div
+                  key={offering}
+                  className="flex flex-col items-start justify-between gap-1.5 py-4 sm:flex-row sm:items-center sm:gap-4"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="eq14-metric-num text-xs font-medium text-[#087F82]">
+                      0{idx + 1}
+                    </span>
+                    <span className="font-[family-name:var(--font-sora)] text-base font-medium text-[#142D3D]">
+                      {offering}
+                    </span>
+                  </div>
+                  <span className="text-xs text-[#66748A]">
+                    Facilitated framework
+                  </span>
                 </div>
-                <p className="mt-3 text-lg leading-relaxed text-white">
-                  {activeMethod.summary}
-                </p>
-              </div>
-              <div className="lg:col-span-3">
-                <div className="text-xs font-medium text-white/70">
-                  Core activities
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {activeMethod.activities.map((act) => (
-                    <li key={act} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#F29A38]" />
-                      <span>{act}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-3">
-                <div className="text-xs font-medium text-white/70">
-                  Primary output
-                </div>
-                <div className="mt-3 rounded-xl border border-white/15 bg-white/10 p-4 text-sm font-medium text-white">
-                  {activeMethod.deliverable}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Design a training track around your team's goals */}
+      {/* 5. Six-stage Approach & 6. Industry Solutions */}
+      <ApproachTimelineSection />
+      <IndustrySolutionsSection />
+      <FeaturedInsightsSection />
+      <EventsHub embedded />
+      <FinalCTASection />
+
+      {/* 7. Design a training track around your team's goals */}
       <section
         id="scope-builder"
         className="scroll-mt-20 bg-white px-5 py-14 text-[#202A39] sm:px-8 sm:py-20 lg:py-24"
@@ -368,168 +359,6 @@ export function ProgramsDeliveryHub() {
           </div>
         </div>
       </section>
-
-      {/* 4. EQ14 Idea to Execute: From Concept to Business Reality. */}
-      <section
-        id="idea-to-execute"
-        className="scroll-mt-20 bg-[#142D3D] py-14 text-white sm:py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[13px] font-medium text-[#A7E4D1]">
-                Signature program · Proposed framework
-              </p>
-              <h2 className="eq14-section-title mt-2 text-white">
-                {corporateCanvasData.ideaToExecute.programName}:{" "}
-                {corporateCanvasData.ideaToExecute.headline}
-              </h2>
-            </div>
-            <span className="text-xs text-[#C5A66A]">
-              Ideate → Validate → Design → Develop → Execute → Measure
-            </span>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-            {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
-              const active = idx === activeStageIdx;
-              const completed = idx <= activeStageIdx;
-              return (
-                <button
-                  key={stage.step}
-                  type="button"
-                  onClick={() => setActiveStageIdx(idx)}
-                  className={cn(
-                    "relative flex flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150",
-                    active
-                      ? "border-[#A7E4D1] bg-[#087F82] text-white"
-                      : completed
-                        ? "border-[#12A88A]/45 bg-[#19384B] text-white"
-                        : "border-white/12 bg-[#102431] text-[#A7E4D1]/75 hover:border-white/25"
-                  )}
-                >
-                  <span className="eq14-metric-num text-xs font-semibold text-[#C5A66A]">
-                    {stage.step}
-                  </span>
-                  <span className="mt-1.5 font-[family-name:var(--font-sora)] text-base font-medium">
-                    {stage.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStage.step}
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-              className="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-white/15 bg-[#102431] p-6 sm:p-8 lg:grid-cols-12"
-            >
-              <div className="lg:col-span-5">
-                <div className="text-xs font-medium text-[#C5A66A]">
-                  Stage {activeStage.step} · {activeStage.title}
-                </div>
-                <p className="mt-3 text-lg leading-relaxed text-white">
-                  {activeStage.summary}
-                </p>
-              </div>
-              <div className="lg:col-span-3">
-                <div className="text-xs font-medium text-[#A7E4D1]">
-                  Key activities
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {activeStage.activities.map((a) => (
-                    <li key={a} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#12A88A]" />
-                      <span>{a}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                <div className="text-xs font-medium text-[#A7E4D1]">
-                  Strategic tools
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {activeStage.tools.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                <div className="text-xs font-medium text-[#C5A66A]">
-                  Deliverables
-                </div>
-                <ul className="mt-3 space-y-2 text-sm font-medium text-white">
-                  {activeStage.deliverables.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      {/* 5. Corporate Canvas offerings */}
-      <section
-        id="canvas-offerings"
-        className="scroll-mt-20 bg-white py-14 text-[#202A39] sm:py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-[13px] font-medium text-[#087F82]">
-                Advisory &amp; facilitation
-              </p>
-              <h2 className="eq14-section-title mt-2 text-[#142D3D]">
-                Corporate Canvas offerings
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#435066]">
-                Structured workshops and advisory engagements—clearly scoped around practical business design and execution readiness.
-              </p>
-              <div className="mt-7">
-                <Link
-                  href="/contact?division=canvas"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#087F82] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-11 sm:w-auto"
-                >
-                  <span>Start your business canvas</span>
-                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="divide-y divide-[#142D3D]/10 border-y border-[#142D3D]/10 lg:col-span-7">
-              {corporateCanvasData.offerings.map((offering, idx) => (
-                <div
-                  key={offering}
-                  className="flex flex-col items-start justify-between gap-1.5 py-4 sm:flex-row sm:items-center sm:gap-4"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="eq14-metric-num text-xs font-medium text-[#087F82]">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-[family-name:var(--font-sora)] text-base font-medium text-[#142D3D]">
-                      {offering}
-                    </span>
-                  </div>
-                  <span className="text-xs text-[#66748A]">
-                    Facilitated framework
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Six-stage Approach & 7. Industry Solutions */}
-      <ApproachTimelineSection />
-      <IndustrySolutionsSection />
-      <FinalCTASection />
 
       {/* Program Syllabus Modal */}
       <AnimatePresence>

@@ -10,6 +10,7 @@ import { EQ14_EASE } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { CanvasEventsSections } from "./CanvasEventsSections";
+import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { cn } from "@/lib/utils";
 
 const BLOCK_GUIDING_PROMPTS: Record<string, string> = {
@@ -156,27 +157,6 @@ export function CanvasExperience() {
               >
                 <span className="truncate">{corporateCanvasData.hero.secondaryCta.label}</span>
               </Link>
-            </div>
-
-            <div className="mt-8 grid max-w-lg grid-cols-3 divide-x divide-white/12 border-t border-white/12 pt-5 sm:mt-12 sm:pt-6">
-              <div className="pr-3 sm:pr-5">
-                <div className="eq14-metric-num text-base font-semibold text-[#C5A66A] sm:text-xl">
-                  05
-                </div>
-                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Event verticals</div>
-              </div>
-              <div className="px-3 sm:px-5">
-                <div className="eq14-metric-num text-base font-semibold text-[#A7E4D1] sm:text-xl">
-                  09
-                </div>
-                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Delivery phases</div>
-              </div>
-              <div className="pl-3 sm:pl-5">
-                <div className="eq14-metric-num text-base font-semibold text-white sm:text-xl">
-                  12
-                </div>
-                <div className="mt-0.5 text-[10px] text-white/75 sm:text-xs">Strategy canvases</div>
-              </div>
             </div>
           </div>
         </div>
@@ -450,6 +430,14 @@ export function CanvasExperience() {
           </div>
         </div>
       </section>
+
+      {/* 3. Assess. Design. Deliver. Evaluate. Improve. */}
+      <DeliveryMethodologySection
+        id="delivery-methodology"
+        tone="canvas"
+        eyebrow="Engagement methodology"
+        description="Select any stage to see how EQ14 moves canvas engagements from diagnostic assessment through sustained improvement."
+      />
     </div>
   );
 }

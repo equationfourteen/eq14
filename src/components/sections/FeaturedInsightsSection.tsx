@@ -9,7 +9,10 @@ import { ScrollReveal } from "../animations/ScrollReveal";
 
 export function FeaturedInsightsSection() {
   return (
-    <section className="bg-[#F4F6F9] py-12 text-[#202A39] sm:py-20 lg:py-28">
+    <section
+      id="insights"
+      className="scroll-mt-20 bg-[#F4F6F9] py-12 text-[#202A39] sm:py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
           <SectionHeader

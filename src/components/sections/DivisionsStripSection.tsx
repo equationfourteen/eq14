@@ -62,7 +62,7 @@ export function DivisionsStripSection() {
                   <span className="truncate">Division 01 · People</span>
                 </div>
                 <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-white sm:mt-2.5 sm:text-2xl">
-                  EQ14 Corporate Training
+                  Corporate Training
                 </h3>
                 <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#B4C0D3] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                   Human-centric workforce learning, leadership cohorts, communication mastery, and AI skills.
@@ -99,7 +99,7 @@ export function DivisionsStripSection() {
                   <span className="truncate">Division 02 · Events</span>
                 </div>
                 <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-white sm:mt-2.5 sm:text-2xl">
-                  EQ14 Corporate Canvas
+                  Corporate Canvas
                 </h3>
                 <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#B4C0D3] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                   Corporate conferences, leadership &amp; destination retreats, brand experiences, and structured event planning.

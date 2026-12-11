@@ -15,7 +15,7 @@ export default function ContactPage() {
     <div className="bg-[#F4F6F9] pt-28 pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <p className="text-[13px] font-medium text-[#243B60]">
               Executive inquiry desk
             </p>
@@ -66,7 +66,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <Suspense
               fallback={
                 <div className="rounded-2xl border border-[#101B33]/10 bg-white p-8 text-sm text-[#66748A]">

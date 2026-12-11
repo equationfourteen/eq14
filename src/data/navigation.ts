@@ -26,14 +26,6 @@ export const primaryNavigation: NavItem[] = [
     label: "Programs",
     href: "/programs",
   },
-  {
-    label: "Events & Experiences",
-    href: "/events",
-  },
-  {
-    label: "Insights",
-    href: "/insights",
-  },
 ];
 
 export const footerColumns = [

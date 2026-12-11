@@ -42,31 +42,57 @@ export function CanvasEventsSections() {
                 {corporateCanvasEventsData.subIntro}
               </p>
 
-              <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[#142D3D]/10 pt-5 sm:gap-6">
-                <div>
-                  <div className="eq14-metric-num text-base font-semibold text-[#142D3D] sm:text-xl">
-                    India &amp; Global
+              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#142D3D]/10 pt-5 sm:gap-6">
+                {[
+                  {
+                    label: "India & Global",
+                    detail: "Delivery footprint",
+                    accent: "#087F82",
+                  },
+                  {
+                    label: "End-to-End",
+                    detail: "Full accountability",
+                    accent: "#C5A66A",
+                  },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex items-center gap-2 sm:gap-3"
+                  >
+                    <svg
+                      viewBox="0 0 44 44"
+                      className="h-8 w-8 shrink-0 -rotate-90 sm:h-11 sm:w-11"
+                    >
+                      <circle
+                        cx="22"
+                        cy="22"
+                        r="17"
+                        fill="none"
+                        stroke="#DDE5E3"
+                        strokeWidth="3.5"
+                      />
+                      <circle
+                        cx="22"
+                        cy="22"
+                        r="17"
+                        fill="none"
+                        stroke={stat.accent}
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        strokeDasharray="106.8"
+                        strokeDashoffset="10"
+                      />
+                    </svg>
+                    <div className="min-w-0">
+                      <div className="truncate text-[11px] font-semibold text-[#142D3D] sm:text-xs">
+                        {stat.label}
+                      </div>
+                      <div className="text-[10px] text-[#66748A] sm:text-[11px]">
+                        {stat.detail}
+                      </div>
+                    </div>
                   </div>
-                  <div className="mt-0.5 text-[10px] text-[#66748A] sm:text-xs">
-                    Delivery footprint
-                  </div>
-                </div>
-                <div>
-                  <div className="eq14-metric-num text-base font-semibold text-[#087F82] sm:text-xl">
-                    05
-                  </div>
-                  <div className="mt-0.5 text-[10px] text-[#66748A] sm:text-xs">
-                    Practice verticals
-                  </div>
-                </div>
-                <div>
-                  <div className="eq14-metric-num text-base font-semibold text-[#C5A66A] sm:text-xl">
-                    End-to-End
-                  </div>
-                  <div className="mt-0.5 text-[10px] text-[#66748A] sm:text-xs">
-                    Full accountability
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 

@@ -92,7 +92,7 @@ const CATEGORIES = [
   "Workshops & Training",
 ] as const;
 
-export function EventsHub() {
+export function EventsHub({ embedded = false }: { embedded?: boolean }) {
   const [filter, setFilter] = useState<string>("All");
 
   const items =
@@ -100,17 +100,27 @@ export function EventsHub() {
       ? EVENT_CONCEPTS
       : EVENT_CONCEPTS.filter((e) => e.category === filter);
 
+  const Heading = embedded ? "h2" : "h1";
+
   return (
-    <div className="bg-[#F4F6F9] pt-24 pb-16 text-[#202A39] sm:pt-28 sm:pb-24">
+    <section
+      id="events"
+      className={cn(
+        "bg-[#F4F6F9] text-[#202A39]",
+        embedded
+          ? "scroll-mt-20 py-12 sm:py-16 lg:py-20"
+          : "pt-24 pb-16 sm:pt-28 sm:pb-24"
+      )}
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-[#101B33]/10 pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-[13px] font-medium text-[#C28A43]">
               Events &amp; experiences
             </p>
-            <h1 className="eq14-section-title mt-2 text-[#101B33]">
+            <Heading className="eq14-section-title mt-2 text-[#101B33]">
               Corporate summits, hackathons, and executive workshops
-            </h1>
+            </Heading>
             <p className="mt-3 text-sm leading-relaxed text-[#435066]">
               Planned and conceptual event formats designed for enterprise networking, leadership dialogue, and hands-on innovation. Upcoming initiatives are explicitly labeled as proposed or planned.
             </p>
@@ -173,6 +183,6 @@ export function EventsHub() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

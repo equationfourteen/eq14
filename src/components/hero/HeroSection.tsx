@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { heroContent } from "@/data/home";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
@@ -18,18 +17,20 @@ const QUICK_ROUTES = [
 export function HeroSection() {
   return (
     <section className="relative flex min-h-[500px] flex-col justify-between overflow-hidden bg-[#101B33] pt-18 text-[#F4F6F9] sm:min-h-[680px] sm:pt-24 lg:min-h-[780px]">
-      {/* Architectural Navy Hero Scene — Preloaded + High Fetch Priority */}
+      {/* Cinematic Video Hero Backdrop — Right-aligned, autoplay muted loop */}
       <div className="pointer-events-none absolute inset-0">
-        <Image
-          src="/images/hero-architecture.webp"
-          alt="Minimalist navy anodized architectural sculpture"
-          fill
-          preload
-          fetchPriority="high"
-          decoding="sync"
-          sizes="100vw"
-          className="object-cover object-[80%_center] opacity-55 sm:object-right sm:opacity-95"
-        />
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-right opacity-55 sm:opacity-95"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0"
           style={{
