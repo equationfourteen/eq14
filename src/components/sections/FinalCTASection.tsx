@@ -32,7 +32,7 @@ export function FinalCTASection() {
     <section className="bg-[#101B33] py-12 text-[#F4F6F9] sm:py-20 lg:py-28">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-8">
         <ScrollReveal>
-          <p className="text-xs font-medium text-[#B99A62] sm:text-sm">
+          <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">
             From ideas to impact
           </p>
         </ScrollReveal>

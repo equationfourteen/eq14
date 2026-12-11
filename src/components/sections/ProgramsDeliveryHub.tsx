@@ -65,8 +65,12 @@ export function ProgramsDeliveryHub() {
       {/* Page Intro Header */}
       <section className="bg-[#101B33] pt-24 pb-12 text-[#F4F6F9] sm:pt-28 sm:pb-14">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-[13px] font-medium text-[#38BBD0]">
-            Programs, architecture &amp; delivery pipelines
+          <p className="flex items-center gap-2 text-[13px] font-medium text-[#38BBD0]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+            />
+            <span>Programs, architecture &amp; delivery pipelines</span>
           </p>
           <h1 className="eq14-section-title mt-2 text-white">
             Architecture, flagship cohorts &amp; execution pathways
@@ -211,8 +215,12 @@ export function ProgramsDeliveryHub() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-[13px] font-medium text-[#087F82]">
-                Advisory &amp; facilitation
+              <p className="flex items-center gap-2 text-[13px] font-medium text-[#087F82]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                />
+                <span>Advisory &amp; facilitation</span>
               </p>
               <h2 className="eq14-section-title mt-2 text-[#142D3D]">
                 Corporate Canvas offerings

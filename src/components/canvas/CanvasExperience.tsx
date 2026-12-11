@@ -128,7 +128,7 @@ export function CanvasExperience() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-3xl">
             <div className="mb-3 flex items-center gap-2.5 text-[11px] font-medium text-[#A7E4D1] sm:mb-5 sm:text-xs">
-              <span className="h-[1px] w-5 bg-[#C5A66A]" />
+              <span className="h-[1px] w-5 bg-[#FFCA20]" />
               <span>EQ14 Corporate Canvas · India &amp; International</span>
             </div>
 
@@ -169,8 +169,12 @@ export function CanvasExperience() {
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[13px] font-medium text-[#087F82]">
-                Interactive framework explorer
+              <p className="flex items-center gap-2 text-[13px] font-medium text-[#087F82]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                />
+                <span>Interactive framework explorer</span>
               </p>
               <h2 className="eq14-section-title mt-2 text-[#142D3D]">
                 Twelve strategic corporate canvases

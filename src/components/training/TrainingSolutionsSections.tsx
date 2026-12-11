@@ -25,8 +25,12 @@ export function TrainingSolutionsSections({
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#367DEB] sm:text-[13px]">
-              Specialised practice tracks
+            <p className="flex items-center gap-2 text-xs font-medium text-[#367DEB] sm:text-[13px]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              />
+              <span>Specialised practice tracks</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
               Executive leadership and workforce excellence

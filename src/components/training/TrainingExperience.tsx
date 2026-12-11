@@ -52,7 +52,7 @@ export function TrainingExperience() {
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#244F91]/20 bg-white px-2.5 py-1 text-[11px] font-medium text-[#244F91] sm:mb-4 sm:px-3 sm:py-1.5 sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F29A38] sm:h-2 sm:w-2" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFCA20] sm:h-2 sm:w-2" />
               <span>Division 01 · EQ14 Corporate Training</span>
             </div>
 

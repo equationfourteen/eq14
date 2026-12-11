@@ -29,7 +29,7 @@ export function CanvasEventsSections() {
           <div className="grid grid-cols-1 items-center gap-8 border-b border-[#142D3D]/10 pb-10 sm:gap-12 sm:pb-14 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="flex items-center gap-2 text-xs font-medium text-[#087F82] sm:text-[13px]">
-                <span className="h-[1px] w-4 bg-[#C5A66A]" />
+                <span className="h-[1px] w-4 bg-[#FFCA20]" />
                 <span>Corporate Canvas · Experiences &amp; Gatherings</span>
               </div>
               <h2 className="eq14-section-title mt-2.5 text-[#142D3D] sm:mt-3">
@@ -52,7 +52,7 @@ export function CanvasEventsSections() {
                   {
                     label: "End-to-End",
                     detail: "Full accountability",
-                    accent: "#C5A66A",
+                    accent: "#FFCA20",
                   },
                 ].map((stat) => (
                   <div
@@ -266,7 +266,7 @@ export function CanvasEventsSections() {
             {/* End-to-End 9-Stage 3x3 Run-of-Show Grid */}
             <div className="lg:col-span-7">
               <div className="flex items-center gap-2 text-xs font-medium text-[#C5A66A] sm:text-[13px]">
-                <span className="h-[1px] w-4 bg-[#C5A66A]" />
+                <span className="h-[1px] w-4 bg-[#FFCA20]" />
                 <span>{corporateCanvasEventsData.endToEnd.heading}</span>
               </div>
               <h2 className="eq14-section-title mt-2 text-white">
@@ -300,7 +300,7 @@ export function CanvasEventsSections() {
             <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#0F222E] p-5 sm:rounded-2xl sm:p-8 lg:col-span-5">
               <div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#C5A66A] sm:text-[13px]">
-                  <span className="h-[1px] w-4 bg-[#C5A66A]" />
+                  <span className="h-[1px] w-4 bg-[#FFCA20]" />
                   <span>{corporateCanvasEventsData.approach.heading}</span>
                 </div>
                 <div className="mt-4 space-y-3.5 text-xs leading-relaxed text-[#D7E6E2] sm:mt-5 sm:space-y-4 sm:text-sm">

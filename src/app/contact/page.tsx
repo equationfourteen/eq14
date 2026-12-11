@@ -32,7 +32,7 @@ export default function ContactPage() {
                 className="block rounded-xl border border-[#244F91]/20 bg-white p-4 transition-colors hover:border-[#244F91]"
               >
                 <div className="flex items-center gap-2 text-xs font-medium text-[#244F91]">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#F29A38]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#FFCA20]" />
                   <span>Division 01</span>
                 </div>
                 <div className="mt-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">
@@ -48,7 +48,7 @@ export default function ContactPage() {
                 className="block rounded-xl border border-[#087F82]/20 bg-white p-4 transition-colors hover:border-[#087F82]"
               >
                 <div className="flex items-center gap-2 text-xs font-medium text-[#087F82]">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#C5A66A]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#FFCA20]" />
                   <span>Division 02</span>
                 </div>
                 <div className="mt-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">

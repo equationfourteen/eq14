@@ -12,8 +12,12 @@ export function LearningFormatsSection() {
         <ScrollReveal>
           <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <p className="text-xs font-medium text-[#F29A38] sm:text-[13px]">
-                Delivery scale
+              <p className="flex items-center gap-2 text-xs font-medium text-[#FFCA20] sm:text-[13px]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                />
+                <span>Delivery scale</span>
               </p>
               <h2 className="eq14-section-title mt-1.5 text-white sm:mt-2">
                 {corporateTrainingExtendedData.learningFormats.title}

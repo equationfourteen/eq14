@@ -89,6 +89,12 @@ export function Navbar() {
                   />
                 )}
                 <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3.5 -bottom-px h-0.5 rounded-full bg-[#FFCA20]"
+                  />
+                )}
               </Link>
             );
           })}
@@ -190,7 +196,13 @@ export function Navbar() {
                           {item.divisionTag}
                         </span>
                       ) : (
-                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-[#66748A]/60" />
+                        <ArrowRight
+                          strokeWidth={1.5}
+                          className={cn(
+                            "h-4 w-4",
+                            isActive ? "text-[#FFCA20]" : "text-[#66748A]/60"
+                          )}
+                        />
                       )}
                     </Link>
                   );

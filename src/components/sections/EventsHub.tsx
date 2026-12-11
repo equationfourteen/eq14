@@ -81,7 +81,7 @@ const EVENT_CONCEPTS: EventConcept[] = [
     description:
       "Interactive capability clinics focused on communication, structured problem solving, and digital workplace fluency.",
     status: "Planned format",
-    accent: "#F29A38",
+    accent: "#FFCA20",
   },
 ];
 
@@ -115,8 +115,12 @@ export function EventsHub({ embedded = false }: { embedded?: boolean }) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-[#101B33]/10 pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-[#C28A43]">
-              Events &amp; experiences
+            <p className="flex items-center gap-2 text-[13px] font-medium text-[#C28A43]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              />
+              <span>Events &amp; experiences</span>
             </p>
             <Heading className="eq14-section-title mt-2 text-[#101B33]">
               Corporate summits, hackathons, and executive workshops

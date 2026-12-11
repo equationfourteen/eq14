@@ -159,8 +159,12 @@ export function ResourcePersonForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className={formCardClass}>
       <div className="mb-6 border-b border-[#101B33]/10 pb-5">
-        <p className="text-[11px] font-medium tracking-[0.14em] text-[#168A91] uppercase">
-          Expert Registration
+        <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-[#168A91] uppercase">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+          />
+          <span>Expert Registration</span>
         </p>
         <h2 className="mt-1.5 font-[family-name:var(--font-sora)] text-xl font-medium text-[#101B33] sm:text-2xl">
           Apply as Resource Person

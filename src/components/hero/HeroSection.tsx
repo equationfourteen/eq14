@@ -10,7 +10,7 @@ import { MagneticButton } from "../animations/MagneticButton";
 const QUICK_ROUTES = [
   { label: "Upskill teams & leaders", target: "Corporate Training", href: "/corporate-training", accent: "#367DEB" },
   { label: "Curate events & experiences", target: "Corporate Canvas", href: "/corporate-canvas", accent: "#12A88A" },
-  { label: "Host summits & hackathons", target: "Events", href: "/events", accent: "#C28A43" },
+  { label: "Host summits & hackathons", target: "Events", href: "/events", accent: "#FFCA20" },
   { label: "Explore EQ14 advisory", target: "About EQ14", href: "/#about", accent: "#B99A62" },
 ];
 
@@ -50,8 +50,12 @@ export function HeroSection() {
       {/* Main Editorial Content — Compact proportional sizing for mobile */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-9 sm:px-8 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
-          <p className="mb-2.5 text-[11px] font-medium text-[#B4C0D3] sm:mb-4 sm:text-sm">
-            EQ14 · Corporate Growth &amp; Innovation · Empower. Evolve. Execute.
+          <p className="mb-2.5 flex items-center gap-2 text-[11px] font-medium text-[#B4C0D3] sm:mb-4 sm:text-sm">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+            />
+            <span>EQ14 · Corporate Growth &amp; Innovation · Empower. Evolve. Execute.</span>
           </p>
 
           <SplitTextReveal

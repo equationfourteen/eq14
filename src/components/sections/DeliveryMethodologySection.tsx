@@ -64,8 +64,12 @@ export function DeliveryMethodologySection({
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className={cn("text-[13px] font-medium", styles.eyebrow)}>
-            {eyebrow}
+          <p className={cn("flex items-center gap-2 text-[13px] font-medium", styles.eyebrow)}>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+            />
+            <span>{eyebrow}</span>
           </p>
           <h2 className="eq14-section-title mt-2 text-white">
             Assess. Design. Deliver. Evaluate. Improve.

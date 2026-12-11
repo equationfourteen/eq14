@@ -15,8 +15,12 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#B4C0D3] sm:mt-5 sm:text-sm">
               {siteConfig.brandStatement}
             </p>
-            <p className="mt-4 text-xs font-medium text-[#B99A62] sm:mt-6">
-              From ideas to impact
+            <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#FFCA20] sm:mt-6">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              />
+              <span>From ideas to impact</span>
             </p>
           </div>
 
@@ -36,7 +40,7 @@ export function Footer() {
                         <span>{link.label}</span>
                         <ArrowUpRight
                           strokeWidth={1.5}
-                          className="h-3.5 w-3.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                          className="h-3.5 w-3.5 opacity-0 transition-all duration-150 group-hover:text-[#FFCA20] group-hover:opacity-100"
                         />
                       </Link>
                     </li>

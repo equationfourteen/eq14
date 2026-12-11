@@ -113,7 +113,7 @@ export function AboutSection() {
               {CORE_VALUES.map((val) => (
                 <div
                   key={val.code}
-                  className="border-t-2 border-[#101B33]/15 pt-3 sm:pt-4"
+                  className="border-t-2 border-[#FFCA20] pt-3 sm:pt-4"
                 >
                   <span className="eq14-metric-num text-[11px] font-medium text-[#66748A] sm:text-xs">
                     {val.code}

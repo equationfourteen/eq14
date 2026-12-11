@@ -70,8 +70,12 @@ export function InsightsHub() {
     <div className="bg-[#F4F6F9] pt-24 pb-16 text-[#202A39] sm:pt-28 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="border-b border-[#101B33]/10 pb-8">
-          <p className="text-[13px] font-medium text-[#243B60]">
-            Insights &amp; research
+          <p className="flex items-center gap-2 text-[13px] font-medium text-[#243B60]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+            />
+            <span>Insights &amp; research</span>
           </p>
           <h1 className="eq14-section-title mt-2 text-[#101B33]">
             Strategic knowledge hub

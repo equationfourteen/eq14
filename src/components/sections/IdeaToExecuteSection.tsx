@@ -67,8 +67,12 @@ export function IdeaToExecuteSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className={cn("text-[13px] font-medium", styles.eyebrow)}>
-              Signature program · Proposed framework
+            <p className={cn("flex items-center gap-2 text-[13px] font-medium", styles.eyebrow)}>
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              />
+              <span>Signature program · Proposed framework</span>
             </p>
             <h2 className="eq14-section-title mt-2 text-white">
               {corporateCanvasData.ideaToExecute.programName}:{" "}

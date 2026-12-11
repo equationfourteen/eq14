@@ -35,11 +35,16 @@ export function SectionHeader({
     >
       <p
         className={cn(
-          "mb-2 text-xs font-medium sm:mb-3 sm:text-[13px]",
-          dark ? "text-[#7F8FA8]" : "text-[#66748A]"
+          "mb-2 flex items-center gap-2 text-xs font-medium sm:mb-3 sm:text-[13px]",
+          dark ? "text-[#7F8FA8]" : "text-[#66748A]",
+          isCentered && "justify-center"
         )}
       >
-        {eyebrow}
+        <span
+          aria-hidden="true"
+          className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#FFCA20]"
+        />
+        <span>{eyebrow}</span>
       </p>
 
       <SplitTextReveal

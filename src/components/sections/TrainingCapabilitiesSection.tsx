@@ -10,8 +10,12 @@ export function TrainingCapabilitiesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium text-[#244F91] sm:text-[13px]">
-              India &amp; international markets
+            <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              />
+              <span>India &amp; international markets</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
               {corporateTrainingExtendedData.heading}
