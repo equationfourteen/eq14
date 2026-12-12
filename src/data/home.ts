@@ -1,11 +1,11 @@
 export const heroContent = {
   eyebrow: "CORPORATE GROWTH & INNOVATION",
   headlineLines: [
-    "People Build Possibilities.",
-    "Ideas Build Businesses.",
+    "Developing People.",
+    "Enabling Growth.",
   ],
   supportingCopy:
-    "EQ14 brings together corporate learning and business innovation to develop stronger people, smarter strategies and better business outcomes.",
+    "With a vision to serve organisation across india and globally, we deliver comprehensive corporate training, skill devlopment and professional development  solutions.",
   primaryCta: {
     label: "Explore Corporate Training",
     href: "/corporate-training",

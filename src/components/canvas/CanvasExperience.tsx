@@ -177,7 +177,7 @@ export function CanvasExperience() {
                 <span>Interactive framework explorer</span>
               </p>
               <h2 className="eq14-section-title mt-2 text-[#142D3D]">
-                Twelve strategic corporate canvases
+                Strategic corporate canvas explorer
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#435066]">
                 Select any framework to inspect its modular structure, strategic purpose, business application, and deliverables.

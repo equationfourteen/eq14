@@ -226,7 +226,7 @@ export function ProgramsDeliveryHub() {
                 Corporate Canvas offerings
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#435066]">
-                Structured workshops and advisory engagements—clearly scoped around practical business design and execution readiness.
+                Twelve strategic corporate canvases &mdash; structured workshops and advisory engagements clearly scoped around practical business design and execution readiness.
               </p>
               <div className="mt-7">
                 <Link
