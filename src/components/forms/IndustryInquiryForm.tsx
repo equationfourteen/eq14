@@ -133,7 +133,7 @@ export function IndustryInquiryForm() {
           <span>Corporate Training</span>
         </p>
         <h2 className="mt-1.5 font-[family-name:var(--font-sora)] text-xl font-medium text-[#101B33] sm:text-2xl">
-          Inquiry for Industry
+          Share your Training requirements
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-[#66748A] sm:text-sm">
           Share your training requirements and our team will design a program

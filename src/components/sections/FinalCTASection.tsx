@@ -8,7 +8,7 @@ import { SplitTextReveal } from "../animations/SplitTextReveal";
 
 const ENGAGEMENT_ROUTES = [
   {
-    label: "Inquiry for Industry",
+    label: "Share your Training requirements",
     description: "Share your requirements",
     detail: "Tell us about your team, goals, and timeline.",
     href: "/contact?intent=industry",
