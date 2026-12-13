@@ -24,8 +24,8 @@ export default function ContactPage() {
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="flex items-center gap-2 text-[13px] font-medium text-[#243B60]">
+          <div className="lg:col-span-4 lg:pt-8">
+            <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.18em] text-[#8A6D2F] uppercase sm:text-[11px]">
               <span aria-hidden="true" className="eq14-accent-mark" />
               <span>Executive inquiry desk</span>
             </p>
