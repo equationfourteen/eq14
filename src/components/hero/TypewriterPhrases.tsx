@@ -11,7 +11,7 @@ const ROTATING_LINES = [
   "Corporate Canvas",
   "CXOs ETHOS",
   "Corporate & Workforce Development",
-  "Concept to Completion",
+  "From Concept to Completion",
 ];
 
 const TYPE_MS = 55;
