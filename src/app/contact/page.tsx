@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
 
 export const metadata: Metadata = {
   title: "Contact EQ14",
@@ -90,6 +91,10 @@ export default function ContactPage() {
               </a>
             </div>
 
+            <Suspense fallback={null}>
+              <FormAsideMedia className="mt-8 hidden lg:block" />
+            </Suspense>
+
             <div className="mt-8 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
               <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
                 <span aria-hidden="true" className="eq14-accent-mark" />
@@ -134,6 +139,10 @@ export default function ContactPage() {
               }
             >
               <ContactForm />
+            </Suspense>
+
+            <Suspense fallback={null}>
+              <FormAsideMedia className="mt-6 lg:hidden" />
             </Suspense>
           </div>
         </div>
