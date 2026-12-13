@@ -64,7 +64,7 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
       </span>
       <span
         aria-hidden="true"
-        className="eq14-gradient-text block font-semibold tracking-[0.01em] text-[15px] leading-snug sm:text-lg"
+        className="eq14-gradient-text block font-semibold tracking-[0.01em] text-lg leading-tight sm:text-2xl"
       >
         {FIXED_LINE}
       </span>
