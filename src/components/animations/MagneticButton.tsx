@@ -28,13 +28,13 @@ export function MagneticButton({
 }: MagneticButtonProps) {
   const variantClasses = {
     primary:
-      "bg-[#101B33] text-[#F4F6F9] border border-[#FFCA20]/60 hover:bg-[#243B60] hover:border-[#FFCA20]",
+      "bg-[#101B33] text-[#F4F6F9] border border-[#101B33] hover:bg-[#243B60] hover:border-[#FFCA20]",
     secondary:
-      "bg-white text-[#101B33] border border-[#FFCA20]/55 hover:border-[#FFCA20] hover:bg-[#F4F6F9]",
+      "bg-white text-[#101B33] border border-[#101B33]/15 hover:border-[#FFCA20] hover:bg-[#F4F6F9]",
     "dark-cta":
-      "bg-[#F4F6F9] text-[#101B33] border border-[#FFCA20]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] hover:border-[#FFCA20] hover:bg-white",
+      "bg-[#F4F6F9] text-[#101B33] border border-[#F4F6F9] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] hover:border-[#FFCA20] hover:bg-white",
     "outline-light":
-      "bg-[#172542]/60 text-[#F4F6F9] border border-[#FFCA20]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[#243B60]/80 hover:border-[#FFCA20]/80",
+      "bg-[#172542]/60 text-[#F4F6F9] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[#243B60]/80 hover:border-[#FFCA20]",
   }[variant];
 
   const baseClasses = cn(

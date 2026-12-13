@@ -49,7 +49,7 @@ export function FeaturedProgramsSection() {
           <button
             type="button"
             onClick={() => setShowAll((v) => !v)}
-            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-lg border border-[#FFCA20]/55 bg-white px-3.5 hover:border-[#FFCA20] text-xs font-medium text-[#101B33] transition-colors duration-150 sm:min-h-0 sm:h-10 sm:px-4 md:self-auto"
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-2 self-start rounded-lg border border-[#101B33]/15 bg-white px-3.5 hover:border-[#FFCA20] text-xs font-medium text-[#101B33] transition-colors duration-150 sm:min-h-0 sm:h-10 sm:px-4 md:self-auto"
           >
             {showAll
               ? "Show featured (6)"
@@ -221,7 +221,7 @@ export function FeaturedProgramsSection() {
                 </span>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#101B33] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#243B60] sm:min-h-0 sm:h-10 sm:w-auto"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#243B60] sm:min-h-0 sm:h-10 sm:w-auto"
                 >
                   <span>Request consultation</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

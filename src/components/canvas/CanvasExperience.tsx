@@ -146,14 +146,14 @@ export function CanvasExperience() {
             <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href={corporateCanvasData.hero.primaryCta.href}
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-[#FFCA20]/65 bg-[#F5F8F6] hover:border-[#FFCA20] px-3 text-[11px] font-medium text-[#142D3D] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-colors duration-150 hover:bg-white sm:px-5 sm:text-sm"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-[#F5F8F6] hover:border-[#FFCA20] px-3 text-[11px] font-medium text-[#142D3D] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-colors duration-150 hover:bg-white sm:px-5 sm:text-sm"
               >
                 <span className="truncate">{corporateCanvasData.hero.primaryCta.label}</span>
                 <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </Link>
               <Link
                 href={corporateCanvasData.hero.secondaryCta.href}
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#FFCA20]/55 bg-[#142D3D]/65 hover:border-[#FFCA20] px-3 text-[11px] font-medium text-[#F5F8F6] backdrop-blur-xs transition-colors hover:bg-[#142D3D]/85 sm:px-5 sm:text-sm"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-white/20 bg-[#142D3D]/65 hover:border-[#FFCA20] px-3 text-[11px] font-medium text-[#F5F8F6] backdrop-blur-xs transition-colors hover:bg-[#142D3D]/85 sm:px-5 sm:text-sm"
               >
                 <span className="truncate">{corporateCanvasData.hero.secondaryCta.label}</span>
               </Link>
@@ -311,7 +311,7 @@ export function CanvasExperience() {
                     </div>
                     <Link
                       href="/contact?division=canvas"
-                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#087F82] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-10 sm:w-auto"
+                      className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#087F82] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-10 sm:w-auto"
                     >
                       <span>Apply this canvas</span>
                       <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
@@ -426,7 +426,7 @@ export function CanvasExperience() {
             </div>
             <Link
               href="/programs#idea-to-execute"
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#087F82] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors hover:bg-[#12A88A]"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-transparent bg-[#087F82] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors hover:bg-[#12A88A]"
             >
               <span>Open Idea to Execute</span>
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

@@ -14,10 +14,10 @@ export const formCardClass =
   "rounded-2xl border border-[#101B33]/10 bg-white p-6 sm:p-8";
 
 export const primaryButtonClass =
-  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#101B33] hover:border-[#FFCA20] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60] disabled:opacity-50 sm:h-11 sm:w-auto";
+  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60] disabled:opacity-50 sm:h-11 sm:w-auto";
 
 export const secondaryButtonClass =
-  "inline-flex h-12 items-center justify-center rounded-lg border border-[#FFCA20]/55 px-4 text-sm font-medium text-[#101B33] hover:border-[#FFCA20] hover:bg-[#F4F6F9] sm:h-10";
+  "inline-flex h-12 items-center justify-center rounded-lg border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] hover:border-[#FFCA20] hover:bg-[#F4F6F9] sm:h-10";
 
 export async function sendInquiry(payload: Record<string, unknown>) {
   const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL;

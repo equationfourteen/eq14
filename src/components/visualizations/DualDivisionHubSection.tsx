@@ -284,14 +284,14 @@ export function DualDivisionHubSection() {
                 <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link
                     href={activeLayer.ctaHref}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#F4F6F9] hover:border-[#FFCA20] px-4 text-sm font-medium text-[#101B33] transition-colors hover:bg-white sm:min-h-0 sm:h-10 sm:w-auto"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#F4F6F9] hover:border-[#FFCA20] px-4 text-sm font-medium text-[#101B33] transition-colors hover:bg-white sm:min-h-0 sm:h-10 sm:w-auto"
                   >
                     <span>{activeLayer.ctaLabel}</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#FFCA20]/50 px-4 text-sm font-medium text-[#B4C0D3] hover:border-[#FFCA20] transition-colors hover:text-white sm:min-h-0 sm:h-10 sm:w-auto"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/15 px-4 text-sm font-medium text-[#B4C0D3] hover:border-[#FFCA20] transition-colors hover:text-white sm:min-h-0 sm:h-10 sm:w-auto"
                   >
                     Inquire
                   </Link>
