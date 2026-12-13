@@ -5,7 +5,7 @@ export const siteConfig = {
   secondaryTagline: "FROM IDEAS TO IMPACT.",
   descriptor: "Corporate Growth | Learning | Innovation | Execution",
   brandStatement:
-    "EQ14 empowers people, transforms organizations and turns business ideas into measurable outcomes through learning, strategic thinking, innovation and execution.",
+    "We are a corporate learning and development company focused on transforming professional capabilities and strengthening organisational performance. We work with organisations to bridge skill gaps, develop talent and build effective leadership through customised, industry-driven training solutions. By combining practical learning with evolving business needs, we help create competent workforces and high-performing organisations",
   url: "https://eq14.com",
   contact: {
     emailPlaceholder: "inquiries@eq14.example",
