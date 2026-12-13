@@ -418,14 +418,14 @@ export function CanvasExperience() {
           <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#087F82]/20 bg-white px-6 py-7 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-[family-name:var(--font-sora)] text-lg font-medium text-[#142D3D]">
-                Explore the 6-stage Idea-to-Execute pipeline &amp; advisory offerings
+                Explore the 6-stage Idea-to-Execute pipeline
               </h3>
               <p className="mt-1 text-sm text-[#435066]">
-                See how concepts move from Ideate and Validate through Execute and Measure in Programs.
+                See how concepts move from Ideate and Validate through Execute and Measure.
               </p>
             </div>
             <Link
-              href="/programs#idea-to-execute"
+              href="/corporate-training#idea-to-execute"
               className="eq14-btn-hover inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-transparent bg-[#087F82] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors hover:bg-[#12A88A]"
             >
               <span>Open Idea to Execute</span>

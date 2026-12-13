@@ -22,10 +22,6 @@ export const primaryNavigation: NavItem[] = [
     accentHex: "#087F82",
     divisionTag: "Division 02",
   },
-  {
-    label: "Programs",
-    href: "/programs",
-  },
 ];
 
 export const footerColumns = [
@@ -34,8 +30,8 @@ export const footerColumns = [
     links: [
       { label: "EQ14 Corporate Training", href: "/corporate-training" },
       { label: "EQ14 Corporate Canvas", href: "/corporate-canvas" },
-      { label: "Idea to Execute", href: "/programs#idea-to-execute" },
-      { label: "Training Programs", href: "/programs#training-catalogue" },
+      { label: "Idea to Execute", href: "/corporate-training#idea-to-execute" },
+      { label: "Practice Tracks", href: "/corporate-training#practice-tracks" },
     ],
   },
   {
@@ -50,7 +46,6 @@ export const footerColumns = [
   {
     title: "Organization",
     links: [
-      { label: "Programs & Architecture", href: "/programs" },
       { label: "About EQ14", href: "/#about" },
       { label: "Events & Experiences", href: "/events" },
       { label: "Case Portfolio", href: "/work" },

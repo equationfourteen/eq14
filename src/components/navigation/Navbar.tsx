@@ -15,8 +15,6 @@ export function Navbar() {
   const pathname = usePathname();
   const isScrolled = useIsScrolled(32);
   const isHome = pathname === "/";
-  const isArchitecture = pathname.startsWith("/architecture");
-  const isPrograms = pathname.startsWith("/programs");
   const isCanvas = pathname.startsWith("/corporate-canvas");
   const isTraining = pathname.startsWith("/corporate-training");
 
@@ -24,7 +22,7 @@ export function Navbar() {
   const mobileOpen = mobilePath === pathname;
   const setMobileOpen = (open: boolean) => setMobilePath(open ? pathname : null);
 
-  const useDarkNav = !isScrolled && (isHome || isCanvas || isArchitecture || isPrograms);
+  const useDarkNav = !isScrolled && (isHome || isCanvas);
 
   useEffect(() => {
     if (!mobileOpen) return;

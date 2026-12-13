@@ -243,17 +243,17 @@ export function TrainingExperience() {
           <div className="mt-8 flex flex-col items-start justify-between gap-3 rounded-xl border border-[#244F91]/15 bg-[#F7F8FC] px-4 py-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-7">
             <div>
               <h3 className="font-[family-name:var(--font-sora)] text-sm font-medium text-[#202A39] sm:text-lg">
-                Ready to review flagship cohorts or scope a custom track?
+                Ready to tailor a workforce track around your team&apos;s goals?
               </h3>
               <p className="mt-1 text-xs text-[#435066] sm:text-sm">
-                Inspect our 6 signature programs, 5-stage learning methodology, and custom scope builder in Programs.
+                Share your training objectives and our team will design a custom learning cohort.
               </p>
             </div>
             <Link
-              href="/programs"
+              href="/contact?division=training"
               className="eq14-btn-hover inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
             >
-              <span>Open Programs &amp; Scope Builder</span>
+              <span>Customize a Training Track</span>
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
             </Link>
           </div>
