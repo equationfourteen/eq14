@@ -31,7 +31,7 @@ export function DivisionsStripSection() {
               <span>Independent business divisions</span>
             </p>
             <h2 className="eq14-section-title mt-1 text-[#202A39] sm:mt-1.5">
-              Choose your EQ14 track
+              Our services vertical
             </h2>
           </div>
           <p className="max-w-md text-xs text-[#435066] sm:text-sm">
