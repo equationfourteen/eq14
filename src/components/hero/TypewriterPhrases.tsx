@@ -2,9 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/utils";
 
-const PHRASES = [
-  "LEARNING THAT BUILDS LEADERS",
+const FIXED_LINE = "LEARNING THAT BUILDS LEADERS";
+
+const ROTATING_LINES = [
   "Corporate Training",
   "Corporate Canvas",
   "CXOs ETHOS",
@@ -23,27 +25,27 @@ interface TypewriterPhrasesProps {
 
 export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
   const reducedMotion = useReducedMotion();
-  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [lineIndex, setLineIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) return;
 
-    const phrase = PHRASES[phraseIndex];
+    const line = ROTATING_LINES[lineIndex];
     let timeout: number;
 
-    if (!deleting && text === phrase) {
+    if (!deleting && text === line) {
       timeout = window.setTimeout(() => setDeleting(true), HOLD_MS);
     } else if (deleting && text === "") {
       timeout = window.setTimeout(() => {
         setDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % PHRASES.length);
+        setLineIndex((prev) => (prev + 1) % ROTATING_LINES.length);
       }, GAP_MS);
     } else {
       const next = deleting
-        ? phrase.slice(0, text.length - 1)
-        : phrase.slice(0, text.length + 1);
+        ? line.slice(0, text.length - 1)
+        : line.slice(0, text.length + 1);
       timeout = window.setTimeout(
         () => setText(next),
         deleting ? DELETE_MS : TYPE_MS
@@ -51,19 +53,24 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
     }
 
     return () => window.clearTimeout(timeout);
-  }, [text, deleting, phraseIndex, reducedMotion]);
+  }, [text, deleting, lineIndex, reducedMotion]);
 
-  const visible = reducedMotion ? PHRASES[0] : text;
+  const visible = reducedMotion ? ROTATING_LINES[0] : text;
 
   return (
-    <>
+    <span className="flex min-w-0 flex-col gap-0.5 sm:gap-1">
       <span className="sr-only">
-        EQ14 — {PHRASES.slice(0, 1).join("")}.{" "}
-        {PHRASES.slice(1).join(", ")}.
+        EQ14 — {FIXED_LINE}. {ROTATING_LINES.join(", ")}.
       </span>
       <span
         aria-hidden="true"
-        className={className}
+        className="block font-semibold tracking-[0.08em] text-[#F4F6F9]"
+      >
+        {FIXED_LINE}
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn("block", className)}
         style={{ minHeight: "1.5em" }}
       >
         {visible}
@@ -71,6 +78,6 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
           <span className="eq14-type-caret" aria-hidden="true" />
         )}
       </span>
-    </>
+    </span>
   );
 }

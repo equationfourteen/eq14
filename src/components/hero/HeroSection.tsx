@@ -51,12 +51,12 @@ export function HeroSection() {
       {/* Main Editorial Content — Compact proportional sizing for mobile */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-9 sm:px-8 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
-          <p className="mb-2.5 flex items-center gap-2 text-[11px] font-medium text-[#B4C0D3] sm:mb-4 sm:text-sm">
+          <p className="mb-2.5 flex items-start gap-2 text-[11px] font-medium text-[#B4C0D3] sm:mb-4 sm:text-sm">
             <span
               aria-hidden="true"
-              className="eq14-accent-mark"
+              className="eq14-accent-mark mt-[0.45em]"
             />
-            <TypewriterPhrases className="text-[#E4EAF2]" />
+            <TypewriterPhrases className="text-[#B4C0D3]" />
           </p>
 
           <SplitTextReveal
