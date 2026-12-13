@@ -58,25 +58,28 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
   const visible = reducedMotion ? ROTATING_LINES[0] : text;
 
   return (
-    <span className="flex min-w-0 flex-col gap-0.5 sm:gap-1">
+    <span className="flex min-w-0 flex-col">
       <span className="sr-only">
         EQ14 — {FIXED_LINE}. {ROTATING_LINES.join(", ")}.
       </span>
       <span
         aria-hidden="true"
-        className="block font-semibold tracking-[0.02em] text-[#F4F6F9]"
+        className="block font-semibold tracking-[0.01em] text-[15px] leading-snug text-[#F4F6F9] sm:text-lg"
       >
         {FIXED_LINE}
       </span>
-      <span
-        aria-hidden="true"
-        className={cn("block", className)}
-        style={{ minHeight: "1.5em" }}
-      >
-        {visible}
-        {!reducedMotion && (
-          <span className="eq14-type-caret" aria-hidden="true" />
-        )}
+      <span className="mt-1.5 flex items-center gap-2 sm:mt-2">
+        <span aria-hidden="true" className="eq14-accent-mark" />
+        <span
+          aria-hidden="true"
+          className={cn("block", className)}
+          style={{ minHeight: "1.4em" }}
+        >
+          {visible}
+          {!reducedMotion && (
+            <span className="eq14-type-caret" aria-hidden="true" />
+          )}
+        </span>
       </span>
     </span>
   );
