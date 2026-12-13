@@ -36,6 +36,36 @@ export default function ContactPage() {
               Reach out to tailor a workforce cohort through EQ14 Corporate Training, facilitate a strategic framework with EQ14 Corporate Canvas, or explore advisory and events.
             </p>
 
+            <Suspense fallback={null}>
+              <FormAsideMedia
+                fill
+                className="mt-8 hidden lg:block lg:min-h-[240px] lg:flex-1"
+                imgClassName="object-cover object-top"
+              />
+            </Suspense>
+
+            <div className="mt-8 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
+              <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
+                <span aria-hidden="true" className="eq14-accent-mark" />
+                What happens next
+              </p>
+              <ol className="mt-3 space-y-2.5">
+                {[
+
+                  "We review your requirement and context.",
+                  "Our team proposes a tailored program design.",
+                  "You get a scoped plan with timeline and pricing.",
+                ].map((step, index) => (
+                  <li key={step} className="flex gap-2.5 text-xs leading-relaxed text-[#5B6A80]">
+                    <span className="eq14-index-chip eq14-index-chip--sm mt-[1px] shrink-0">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
             <div className="mt-8 space-y-3">
               <a
                 href={`mailto:${siteConfig.contact.emailPlaceholder}`}
@@ -90,37 +120,9 @@ export default function ContactPage() {
                 </span>
               </a>
             </div>
-
-            <Suspense fallback={null}>
-              <FormAsideMedia
-                className="mt-8 hidden lg:flex lg:min-h-[240px] lg:flex-1 lg:flex-col"
-                imgClassName="h-full w-full object-cover object-top"
-              />
-            </Suspense>
-
-            <div className="mt-8 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
-              <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
-                <span aria-hidden="true" className="eq14-accent-mark" />
-                What happens next
-              </p>
-              <ol className="mt-3 space-y-2.5">
-                {[
-                  "We review your requirement and context.",
-                  "Our team proposes a tailored program design.",
-                  "You get a scoped plan with timeline and pricing.",
-                ].map((step, index) => (
-                  <li key={step} className="flex gap-2.5 text-xs leading-relaxed text-[#5B6A80]">
-                    <span className="eq14-index-chip eq14-index-chip--sm mt-[1px] shrink-0">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
 
-          <div className="lg:col-span-8 lg:min-h-[280px]">
+          <div className="lg:col-span-8 lg:flex lg:flex-col lg:min-h-[280px]">
             <Suspense
               fallback={
                 <div className="overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white sm:rounded-3xl">

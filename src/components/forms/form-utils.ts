@@ -22,7 +22,7 @@ export function selectFieldClass(hasError: boolean) {
 }
 
 export const formCardClass =
-  "relative overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_28px_70px_-38px_rgba(16,27,51,0.45)] sm:rounded-3xl";
+  "relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_28px_70px_-38px_rgba(16,27,51,0.45)] sm:rounded-3xl";
 
 export const primaryButtonClass =
   "eq14-btn-hover inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-[#101B33] px-5 text-sm font-semibold text-white transition-colors duration-150 disabled:opacity-50 sm:h-11 sm:w-auto";

@@ -129,7 +129,7 @@ export function EventPlanningForm() {
         description="Share your event vision and our team will craft a tailored experience for your organization."
       />
 
-      <div className="px-5 pt-6 pb-7 sm:px-9 sm:pt-7">
+      <div className="flex-1 px-5 pt-6 pb-7 sm:px-9 sm:pt-7">
         <div className="space-y-6 sm:space-y-7">
           <FormSection index="01" title="Your contact details" hint="Required">
             <Field
