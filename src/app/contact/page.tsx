@@ -24,7 +24,7 @@ export default function ContactPage() {
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4 lg:pt-8">
+          <div className="lg:col-span-4 lg:flex lg:flex-col lg:pt-8">
             <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.18em] text-[#8A6D2F] uppercase sm:text-[11px]">
               <span aria-hidden="true" className="eq14-accent-mark" />
               <span>Executive inquiry desk</span>
@@ -92,7 +92,10 @@ export default function ContactPage() {
             </div>
 
             <Suspense fallback={null}>
-              <FormAsideMedia className="mt-8 hidden lg:block" />
+              <FormAsideMedia
+                className="mt-8 hidden lg:flex lg:min-h-[240px] lg:flex-1 lg:flex-col"
+                imgClassName="h-full w-full object-cover object-top"
+              />
             </Suspense>
 
             <div className="mt-8 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
@@ -117,7 +120,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 lg:min-h-[280px]">
             <Suspense
               fallback={
                 <div className="overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white sm:rounded-3xl">

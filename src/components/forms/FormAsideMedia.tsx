@@ -6,9 +6,10 @@ import { useFormIntent } from "./useFormIntent";
 
 interface FormAsideMediaProps {
   className?: string;
+  imgClassName?: string;
 }
 
-export function FormAsideMedia({ className }: FormAsideMediaProps) {
+export function FormAsideMedia({ className, imgClassName }: FormAsideMediaProps) {
   const intent = useFormIntent();
 
   if (intent !== "industry") return null;
@@ -23,7 +24,7 @@ export function FormAsideMedia({ className }: FormAsideMediaProps) {
         width={900}
         height={1574}
         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
-        className="h-auto w-full"
+        className={imgClassName ?? "h-auto w-full"}
       />
     </figure>
   );
