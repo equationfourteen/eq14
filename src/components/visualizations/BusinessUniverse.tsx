@@ -40,7 +40,7 @@ export function BusinessUniverse() {
         </div>
 
         {/* Interactive 2x2 Quadrant Matrix + Editorial Dossier */}
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:col-span-7">
             {businessPillars.map((pillar, idx) => {
               const isSelected = selectedId === pillar.id;

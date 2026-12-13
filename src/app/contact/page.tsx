@@ -44,7 +44,7 @@ export default function ContactPage() {
               />
             </Suspense>
 
-            <div className="mt-8 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
+            <div className="mt-6 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
               <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
                 <span aria-hidden="true" className="eq14-accent-mark" />
                 What happens next
@@ -66,7 +66,7 @@ export default function ContactPage() {
               </ol>
             </div>
 
-            <div className="mt-8 space-y-3">
+            <div className="mt-6 space-y-2">
               <a
                 href={`mailto:${siteConfig.contact.emailPlaceholder}`}
                 className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"

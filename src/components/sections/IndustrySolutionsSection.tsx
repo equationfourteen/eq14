@@ -106,7 +106,7 @@ export function IndustrySolutionsSection() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#101B33]/10 pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#101B33]/10 pt-5">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#66748A]">
                     <span>Relevant divisions:</span>
                     {current.recommendedPillars.map((pillar) => (

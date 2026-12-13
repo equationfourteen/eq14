@@ -29,7 +29,7 @@ export function FeaturedInsightsSection() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-8 md:grid-cols-3">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-8 md:grid-cols-3">
           {featuredInsights.map((insight, idx) => (
             <ScrollReveal
               key={insight.slug}

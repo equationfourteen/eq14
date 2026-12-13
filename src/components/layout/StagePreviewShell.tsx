@@ -46,7 +46,7 @@ export function StagePreviewShell({
             </span>
           </div>
 
-          <h1 className="eq14-section-title mt-8 text-[#101B33]">{title}</h1>
+          <h1 className="eq14-section-title mt-6 text-[#101B33]">{title}</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#435066] sm:text-lg">
             {description}
           </p>

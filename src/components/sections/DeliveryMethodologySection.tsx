@@ -79,7 +79,7 @@ export function DeliveryMethodologySection({
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-5">
           {corporateTrainingData.methodology.map((m, idx) => {
             const active = idx === activeMethodIdx;
             return (
