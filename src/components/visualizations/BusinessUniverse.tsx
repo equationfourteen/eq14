@@ -144,14 +144,14 @@ export function BusinessUniverse() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={selectedPillar.route}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-transparent bg-[#F4F6F9] hover:border-[#FFCA20] px-4 text-sm font-medium text-[#101B33] transition-colors hover:bg-white"
+                    className="eq14-btn-hover inline-flex h-10 items-center gap-2 rounded-lg border border-transparent bg-[#F4F6F9] hover:border-[#FFCA20] px-4 text-sm font-medium text-[#101B33] transition-colors hover:bg-white"
                   >
                     <span>Explore {toSentenceName(selectedPillar.name)}</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex h-10 items-center rounded-lg border border-white/15 px-4 text-sm font-medium text-[#B4C0D3] hover:border-[#FFCA20] hover:text-white"
+                    className="eq14-btn-hover inline-flex h-10 items-center rounded-lg border border-white/15 px-4 text-sm font-medium text-[#B4C0D3] hover:border-[#FFCA20] hover:text-white"
                   >
                     Inquire
                   </Link>

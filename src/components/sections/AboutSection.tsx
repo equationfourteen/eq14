@@ -22,7 +22,7 @@ export function AboutSection() {
           />
           <Link
             href="/contact"
-            className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#243B60] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm lg:self-auto"
+            className="eq14-btn-hover inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#243B60] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm lg:self-auto"
           >
             <span>Partner with EQ14</span>
             <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

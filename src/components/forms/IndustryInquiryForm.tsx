@@ -102,7 +102,7 @@ export function IndustryInquiryForm() {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${siteConfig.contact.emailPlaceholder}?subject=${mailtoSubject}&body=${mailtoBody}`}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors hover:bg-[#243B60] sm:h-10"
+            className="eq14-btn-hover inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors hover:bg-[#243B60] sm:h-10"
           >
             <Mail strokeWidth={1.5} className="h-4 w-4" />
             <span>Open in Email Client</span>

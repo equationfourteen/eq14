@@ -105,7 +105,7 @@ export function Navbar() {
           <Link
             href="/contact"
             className={cn(
-              "hidden h-9 items-center justify-center rounded-lg border border-transparent px-4 text-sm font-medium transition-colors duration-150 hover:border-[#FFCA20] lg:inline-flex",
+              "eq14-btn-hover hidden h-9 items-center justify-center rounded-lg border border-transparent px-4 text-sm font-medium transition-colors duration-150 hover:border-[#FFCA20] lg:inline-flex",
               isTraining
                 ? "bg-[#244F91] text-white hover:bg-[#367DEB]"
                 : isCanvas
@@ -124,7 +124,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
             className={cn(
-              "inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors hover:border-[#FFCA20] lg:hidden",
+              "eq14-btn-hover inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors hover:border-[#FFCA20] lg:hidden",
               useDarkNav
                 ? "border-white/18 text-[#F4F6F9] hover:bg-white/10"
                 : "border-[#101B33]/15 text-[#101B33] hover:bg-[#F4F6F9]"
@@ -211,7 +211,7 @@ export function Navbar() {
                   <Link
                     href="/contact"
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-[#101B33] text-sm font-medium text-white transition-colors hover:border-[#FFCA20] hover:bg-[#243B60]"
+                    className="eq14-btn-hover flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-[#101B33] text-sm font-medium text-white transition-colors hover:border-[#FFCA20] hover:bg-[#243B60]"
                   >
                     <span>Contact EQ14</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

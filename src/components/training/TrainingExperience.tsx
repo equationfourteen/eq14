@@ -251,7 +251,7 @@ export function TrainingExperience() {
             </div>
             <Link
               href="/programs"
-              className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
+              className="eq14-btn-hover inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
             >
               <span>Open Programs &amp; Scope Builder</span>
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

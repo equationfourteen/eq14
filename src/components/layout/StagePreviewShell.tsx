@@ -87,14 +87,14 @@ export function StagePreviewShell({
           <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#101B33]/10 pt-7">
             <Link
               href={primaryHref}
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60]"
+              className="eq14-btn-hover inline-flex h-10 items-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60]"
             >
               <span>{primaryLabel}</span>
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
             </Link>
             <Link
               href="/"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#101B33]/15 bg-white px-4 hover:border-[#FFCA20] text-sm font-medium text-[#101B33] transition-colors duration-150 hover:bg-[#F4F6F9]"
+              className="eq14-btn-hover inline-flex h-10 items-center gap-2 rounded-lg border border-[#101B33]/15 bg-white px-4 hover:border-[#FFCA20] text-sm font-medium text-[#101B33] transition-colors duration-150 hover:bg-[#F4F6F9]"
             >
               <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
               <span>Back to EQ14 Home</span>

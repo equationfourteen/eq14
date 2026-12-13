@@ -99,7 +99,7 @@ export function ProgramsDeliveryHub() {
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[40px] shrink-0 snap-start items-center whitespace-nowrap rounded-lg border border-white/15 bg-[#172542] px-3.5 py-2 text-xs font-medium text-[#D7DEE8] transition-colors hover:border-[#FFCA20] hover:text-white"
+                className="eq14-btn-hover inline-flex min-h-[40px] shrink-0 snap-start items-center whitespace-nowrap rounded-lg border border-white/15 bg-[#172542] px-3.5 py-2 text-xs font-medium text-[#D7DEE8] transition-colors hover:border-[#FFCA20] hover:text-white"
               >
                 {item.label}
               </a>
@@ -232,7 +232,7 @@ export function ProgramsDeliveryHub() {
               <div className="mt-7">
                 <Link
                   href="/contact?division=canvas"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#087F82] hover:border-[#FFCA20] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-11 sm:w-auto"
+                  className="eq14-btn-hover inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#087F82] hover:border-[#FFCA20] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-11 sm:w-auto"
                 >
                   <span>Start your business canvas</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
@@ -356,7 +356,7 @@ export function ProgramsDeliveryHub() {
                 </div>
                 <Link
                   href={`/contact?division=training&scope=${customScopeQuery}`}
-                  className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
+                  className="eq14-btn-hover inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
                 >
                   <span>Continue to inquiry</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
@@ -446,7 +446,7 @@ export function ProgramsDeliveryHub() {
               <div className="mt-7 flex justify-end border-t border-[#101B33]/10 pt-4">
                 <Link
                   href="/contact?division=training"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
+                  className="eq14-btn-hover inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
                 >
                   <span>Inquire about {selectedProgram.name}</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
