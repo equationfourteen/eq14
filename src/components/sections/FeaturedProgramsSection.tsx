@@ -37,7 +37,7 @@ export function FeaturedProgramsSection() {
   return (
     <section
       id="programs"
-      className="scroll-mt-20 bg-white py-12 text-[#202A39] sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">

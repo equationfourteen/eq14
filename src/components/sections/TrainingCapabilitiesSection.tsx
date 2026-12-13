@@ -5,7 +5,7 @@ export function TrainingCapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-20 texture-training-dots bg-[#F7F8FC] py-12 text-[#202A39] sm:py-20 lg:py-24"
+      className="scroll-mt-20 texture-training-dots bg-[#F7F8FC] py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-start">

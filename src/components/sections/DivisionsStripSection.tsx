@@ -9,7 +9,7 @@ export function DivisionsStripSection() {
   return (
     <section
       id="divisions"
-      className="texture-training-dots relative scroll-mt-20 overflow-hidden border-b border-[#244F91]/10 bg-[#F7F8FC] py-14 text-[#202A39] sm:py-16 lg:py-20"
+      className="texture-training-dots relative scroll-mt-20 overflow-hidden border-b border-[#244F91]/10 bg-[#F7F8FC] py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
       {/* Subtle Corporate Training theme atmospheric accents */}
       <div

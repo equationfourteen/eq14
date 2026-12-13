@@ -111,7 +111,7 @@ export function DualDivisionHubSection() {
   return (
     <section
       id="ecosystem"
-      className="scroll-mt-20 bg-[#101B33] py-14 text-[#F4F6F9] sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

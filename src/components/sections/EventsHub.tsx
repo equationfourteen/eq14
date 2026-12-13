@@ -108,8 +108,8 @@ export function EventsHub({ embedded = false }: { embedded?: boolean }) {
       className={cn(
         "bg-[#F4F6F9] text-[#202A39]",
         embedded
-          ? "scroll-mt-20 py-12 sm:py-16 lg:py-20"
-          : "pt-24 pb-16 sm:pt-28 sm:pb-24"
+          ? "scroll-mt-20 py-8 sm:py-10 lg:py-12"
+          : "pt-24 pb-12 sm:pb-14"
       )}
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

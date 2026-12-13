@@ -37,7 +37,7 @@ export function TrainingExperience() {
   return (
     <div className="bg-[#F7F8FC] text-[#202A39]">
       {/* 1. Vibrant Human-Centric Training Hero */}
-      <section className="texture-training-dots relative overflow-hidden pt-22 pb-12 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28">
+      <section className="texture-training-dots relative flex min-h-svh flex-col justify-center overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-12 md:min-h-dvh">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full opacity-20 blur-3xl"
@@ -49,7 +49,7 @@ export function TrainingExperience() {
           style={{ background: "radial-gradient(circle, #F29A38 0%, transparent 70%)" }}
         />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#244F91]/20 bg-white px-2.5 py-1 text-[11px] font-medium text-[#244F91] sm:mb-4 sm:px-3 sm:py-1.5 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFCA20] sm:h-2 sm:w-2" />
@@ -181,7 +181,7 @@ export function TrainingExperience() {
       <TrainingSolutionsSections activeTrackId={activeTrackId} />
 
       {/* 2. 12 Training Service Categories — 2-col grid on mobile */}
-      <section className="bg-white py-12 sm:py-20 lg:py-28">
+      <section className="bg-white py-8 sm:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div>
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">

@@ -29,7 +29,7 @@ const ENGAGEMENT_ROUTES = [
 
 export function FinalCTASection() {
   return (
-    <section className="bg-[#101B33] py-12 text-[#F4F6F9] sm:py-20 lg:py-28">
+    <section className="bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-8">
         <ScrollReveal>
           <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">

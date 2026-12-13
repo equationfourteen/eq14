@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative overflow-hidden bg-[#F4F6F9] pt-28 pb-24">
+    <div className="relative overflow-hidden bg-[#F4F6F9] pt-24 pb-12 sm:pb-14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#FFCA20]/12 blur-3xl"
@@ -37,88 +37,85 @@ export default function ContactPage() {
             </p>
 
             <Suspense fallback={null}>
-              <FormAsideMedia
-                fill
-                className="mt-8 hidden lg:block lg:min-h-[240px] lg:flex-1"
-                imgClassName="object-cover object-top"
-              />
+              <FormAsideMedia className="mt-6 hidden lg:block" />
             </Suspense>
 
-            <div className="mt-6 rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
-              <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
-                <span aria-hidden="true" className="eq14-accent-mark" />
-                What happens next
-              </p>
-              <ol className="mt-3 space-y-2.5">
-                {[
+            <div className="mt-6 space-y-6">
+              <div className="rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
+                <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
+                  <span aria-hidden="true" className="eq14-accent-mark" />
+                  What happens next
+                </p>
+                <ol className="mt-3 space-y-2.5">
+                  {[
+                    "We review your requirement and context.",
+                    "Our team proposes a tailored program design.",
+                    "You get a scoped plan with timeline and pricing.",
+                  ].map((step, index) => (
+                    <li key={step} className="flex gap-2.5 text-xs leading-relaxed text-[#5B6A80]">
+                      <span className="eq14-index-chip eq14-index-chip--sm mt-[1px] shrink-0">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
-                  "We review your requirement and context.",
-                  "Our team proposes a tailored program design.",
-                  "You get a scoped plan with timeline and pricing.",
-                ].map((step, index) => (
-                  <li key={step} className="flex gap-2.5 text-xs leading-relaxed text-[#5B6A80]">
-                    <span className="eq14-index-chip eq14-index-chip--sm mt-[1px] shrink-0">
-                      {String(index + 1).padStart(2, "0")}
+              <div className="mt-6 space-y-2">
+                <a
+                  href={`mailto:${siteConfig.contact.emailPlaceholder}`}
+                  className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
+                >
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
+                    <Mail strokeWidth={1.5} className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
+                      Email
                     </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+                    <span className="block truncate text-[13px] font-medium text-[#101B33]">
+                      {siteConfig.contact.emailPlaceholder}
+                    </span>
+                  </span>
+                </a>
 
-            <div className="mt-6 space-y-2">
-              <a
-                href={`mailto:${siteConfig.contact.emailPlaceholder}`}
-                className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
-              >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
-                  <Mail strokeWidth={1.5} className="h-4 w-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
-                    Email
+                <a
+                  href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, "")}`}
+                  className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
+                >
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
+                    <Phone strokeWidth={1.5} className="h-4 w-4" />
                   </span>
-                  <span className="block truncate text-[13px] font-medium text-[#101B33]">
-                    {siteConfig.contact.emailPlaceholder}
+                  <span className="min-w-0">
+                    <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
+                      Phone
+                    </span>
+                    <span className="block truncate text-[13px] font-medium text-[#101B33]">
+                      {siteConfig.contact.phonePlaceholder}
+                    </span>
                   </span>
-                </span>
-              </a>
+                </a>
 
-              <a
-                href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, "")}`}
-                className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
-              >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
-                  <Phone strokeWidth={1.5} className="h-4 w-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
-                    Phone
+                <a
+                  href={`https://maps.google.com/?q=${encodeURIComponent(siteConfig.contact.locationPlaceholder)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
+                >
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
+                    <MapPin strokeWidth={1.5} className="h-4 w-4" />
                   </span>
-                  <span className="block truncate text-[13px] font-medium text-[#101B33]">
-                    {siteConfig.contact.phonePlaceholder}
+                  <span className="min-w-0">
+                    <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
+                      Address
+                    </span>
+                    <span className="block text-[13px] font-medium text-[#101B33]">
+                      {siteConfig.contact.locationPlaceholder}
+                    </span>
                   </span>
-                </span>
-              </a>
-
-              <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(siteConfig.contact.locationPlaceholder)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
-              >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
-                  <MapPin strokeWidth={1.5} className="h-4 w-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
-                    Address
-                  </span>
-                  <span className="block text-[13px] font-medium text-[#101B33]">
-                    {siteConfig.contact.locationPlaceholder}
-                  </span>
-                </span>
-              </a>
+                </a>
+              </div>
             </div>
           </div>
 

@@ -67,7 +67,7 @@ export function InsightsHub() {
   });
 
   return (
-    <div className="bg-[#F4F6F9] pt-24 pb-16 text-[#202A39] sm:pt-28 sm:pb-24">
+    <div className="bg-[#F4F6F9] pt-24 pb-12 text-[#202A39] sm:pb-14">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="border-b border-[#101B33]/10 pb-8">
           <p className="flex items-center gap-2 text-[13px] font-medium text-[#243B60]">

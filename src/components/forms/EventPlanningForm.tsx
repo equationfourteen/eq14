@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarDays, Send } from "lucide-react";
@@ -21,7 +21,6 @@ import {
   FormSection,
   FormSuccessCard,
 } from "./FormPrimitives";
-import { FormAsideMedia } from "./FormAsideMedia";
 
 const EVENT_TYPES = [
   "Leadership Offsite",
@@ -129,15 +128,6 @@ export function EventPlanningForm() {
         title="Plan Your Event"
         description="Share your event vision and our team will craft a tailored experience for your organization."
       />
-
-      <Suspense fallback={null}>
-        <FormAsideMedia
-          fill
-          className="mt-8 hidden lg:block lg:min-h-[240px] lg:flex-1"
-          imgClassName="object-cover object-top"
-          intent="event"
-        />
-      </Suspense>
 
       <div className="flex-1 px-5 pt-6 pb-7 sm:px-9 sm:pt-7">
         <div className="space-y-6 sm:space-y-7">

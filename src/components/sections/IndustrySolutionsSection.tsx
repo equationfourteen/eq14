@@ -17,7 +17,7 @@ export function IndustrySolutionsSection() {
   return (
     <section
       id="industry-solutions"
-      className="scroll-mt-20 bg-white py-14 text-[#202A39] sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader

@@ -12,7 +12,7 @@ export function BrandIntroSection() {
   return (
     <section
       id="intro"
-      className="scroll-mt-20 bg-white py-12 text-[#202A39] sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:gap-16">
         {/* Left Editorial Column */}

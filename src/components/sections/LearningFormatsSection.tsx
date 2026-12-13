@@ -6,7 +6,7 @@ export function LearningFormatsSection() {
   return (
     <section
       id="learning-formats"
-      className="scroll-mt-20 bg-[#244F91] py-12 text-white sm:py-20 lg:py-24"
+      className="scroll-mt-20 bg-[#244F91] py-8 text-white sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <ScrollReveal>

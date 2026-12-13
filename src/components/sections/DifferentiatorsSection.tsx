@@ -7,7 +7,7 @@ import { ScrollReveal } from "../animations/ScrollReveal";
 
 export function DifferentiatorsSection() {
   return (
-    <section className="bg-[#F4F6F9] py-20 text-[#202A39] lg:py-28">
+    <section className="bg-[#F4F6F9] py-8 text-[#202A39] sm:py-10 lg:py-12">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">

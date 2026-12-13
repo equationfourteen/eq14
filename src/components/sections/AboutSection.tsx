@@ -11,7 +11,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-[#F4F6F9] py-12 text-[#202A39] sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-[#F4F6F9] py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl space-y-6 px-4 sm:space-y-10 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">

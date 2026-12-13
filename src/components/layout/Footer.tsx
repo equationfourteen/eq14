@@ -8,7 +8,7 @@ import { EQ14Logo } from "./EQ14Logo";
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#101B33] text-[#F4F6F9]">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <EQ14Logo variant="light" showTagline />

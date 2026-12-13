@@ -17,11 +17,11 @@ const QUICK_ROUTES = [
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[500px] flex-col justify-between overflow-hidden bg-[#101B33] pt-18 text-[#F4F6F9] sm:min-h-[680px] sm:pt-24 lg:min-h-[780px]">
+    <section className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-[#101B33] pt-16 text-[#F4F6F9] md:min-h-dvh">
       {/* Cinematic Video Hero Backdrop — Right-aligned, autoplay muted loop */}
       <div className="pointer-events-none absolute inset-0">
         <video
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-55 sm:opacity-95"
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-65 sm:object-right sm:opacity-95"
           autoPlay
           muted
           loop
@@ -49,7 +49,7 @@ export function HeroSection() {
       </div>
 
       {/* Main Editorial Content — Compact proportional sizing for mobile */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-9 sm:px-8 sm:py-16 lg:py-20">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-6 sm:px-8 sm:py-9 lg:py-12">
         <div className="max-w-2xl">
           <div className="mb-2.5 sm:mb-4">
             <TypewriterPhrases className="text-[11px] font-medium text-[#B4C0D3] sm:text-sm" />

@@ -22,11 +22,11 @@ export function CanvasEventsSections() {
       {/* 1. Corporate Canvas Editorial Overview + Retreat Spotlight + 5-Category Portfolio */}
       <section
         id="events-portfolio"
-        className="scroll-mt-20 bg-white py-12 text-[#202A39] sm:py-20 lg:py-28"
+        className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           {/* Editorial Opening Split: Copy Left + Architectural Retreat Scene Right */}
-          <div className="grid grid-cols-1 items-center gap-8 border-b border-[#142D3D]/10 pb-10 sm:gap-12 sm:pb-14 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-6 border-b border-[#142D3D]/10 pb-8 sm:gap-10 sm:pb-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="flex items-center gap-2 text-xs font-medium text-[#087F82] sm:text-[13px]">
                 <span className="h-[1px] w-4 bg-[#FFCA20]" />
@@ -260,7 +260,7 @@ export function CanvasEventsSections() {
       </section>
 
       {/* 2. End-to-End Event Management Run-of-Show Ledger & Our Approach */}
-      <section className="bg-[#142D3D] py-12 text-white sm:py-20 lg:py-28">
+      <section className="bg-[#142D3D] py-8 text-white sm:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:items-start">
             {/* End-to-End 9-Stage 3x3 Run-of-Show Grid */}

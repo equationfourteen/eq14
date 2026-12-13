@@ -58,7 +58,7 @@ export function DeliveryMethodologySection({
     <section
       id={id}
       className={cn(
-        "scroll-mt-20 py-14 text-white sm:py-20 lg:py-24",
+        "scroll-mt-20 py-8 text-white sm:py-10 lg:py-12",
         styles.section
       )}
     >

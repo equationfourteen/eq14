@@ -26,7 +26,7 @@ export function StagePreviewShell({
   note,
 }: StagePreviewShellProps) {
   return (
-    <div className="bg-[#F4F6F9] pt-28 pb-24">
+    <div className="bg-[#F4F6F9] pt-24 pb-12 sm:pb-14">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="rounded-2xl border border-[#101B33]/10 bg-white p-8 shadow-[0_1px_2px_rgba(16,27,51,0.04)] sm:p-12">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101B33]/10 pb-5">

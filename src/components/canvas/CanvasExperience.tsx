@@ -97,7 +97,7 @@ export function CanvasExperience() {
   return (
     <div className="bg-[#F5F8F6] text-[#202A39]">
       {/* 1. Architectural Dusk Event Scene Hero */}
-      <section className="relative overflow-hidden bg-[#142D3D] pt-22 pb-12 text-[#F5F8F6] sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
+      <section className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-[#142D3D] pt-20 pb-10 text-[#F5F8F6] sm:pt-24 sm:pb-12 md:min-h-dvh">
         <div className="pointer-events-none absolute inset-0">
           <Image
             src="/images/canvas-events-hero.jpg"
@@ -125,7 +125,7 @@ export function CanvasExperience() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 sm:px-8">
           <div className="max-w-3xl">
             <div className="mb-3 flex items-center gap-2.5 text-[11px] font-medium text-[#A7E4D1] sm:mb-5 sm:text-xs">
               <span className="h-[1px] w-5 bg-[#FFCA20]" />
@@ -165,7 +165,7 @@ export function CanvasExperience() {
       <CanvasEventsSections />
 
       {/* 2. Interactive 12-Framework Corporate Canvas Explorer */}
-      <section id="canvas-explorer" className="scroll-mt-20 border-t border-[#142D3D]/8 bg-[#F5F8F6] py-12 sm:py-20 lg:py-28">
+      <section id="canvas-explorer" className="scroll-mt-20 border-t border-[#142D3D]/8 bg-[#F5F8F6] py-8 sm:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>

@@ -63,7 +63,7 @@ export function ProgramsDeliveryHub() {
   return (
     <div>
       {/* Page Intro Header */}
-      <section className="bg-[#101B33] pt-24 pb-12 text-[#F4F6F9] sm:pt-28 sm:pb-14">
+      <section className="bg-[#101B33] pt-20 pb-8 text-[#F4F6F9] sm:pt-24 sm:pb-10">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <p className="flex items-center gap-2 text-[13px] font-medium text-[#38BBD0]">
             <span
@@ -126,7 +126,7 @@ export function ProgramsDeliveryHub() {
       {/* 1. Flagship training programs */}
       <section
         id="training-catalogue"
-        className="scroll-mt-20 bg-[#F7F8FC] py-14 text-[#202A39] sm:py-20 lg:py-24"
+        className="scroll-mt-20 bg-[#F7F8FC] py-8 text-[#202A39] sm:py-10 lg:py-12"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -211,7 +211,7 @@ export function ProgramsDeliveryHub() {
       {/* 4. Corporate Canvas offerings */}
       <section
         id="canvas-offerings"
-        className="scroll-mt-20 bg-white py-14 text-[#202A39] sm:py-20 lg:py-24"
+        className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
@@ -272,7 +272,7 @@ export function ProgramsDeliveryHub() {
       {/* 7. Design a training track around your team's goals */}
       <section
         id="scope-builder"
-        className="scroll-mt-20 bg-white px-5 py-14 text-[#202A39] sm:px-8 sm:py-20 lg:py-24"
+        className="scroll-mt-20 bg-white px-5 py-8 text-[#202A39] sm:px-8 sm:py-10 lg:py-12"
       >
         <div className="mx-auto max-w-6xl rounded-2xl border border-[#244F91]/15 bg-[#F7F8FC] p-6 sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">

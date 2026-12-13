@@ -24,7 +24,7 @@ export function BusinessUniverse() {
   return (
     <section
       id="ecosystem"
-      className="bg-[#101B33] py-20 text-[#F4F6F9] lg:py-28"
+      className="bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
