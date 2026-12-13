@@ -42,7 +42,7 @@ export function SectionHeader({
       >
         <span
           aria-hidden="true"
-          className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#FFCA20]"
+          className="eq14-accent-mark"
         />
         <span>{eyebrow}</span>
       </p>
@@ -52,6 +52,14 @@ export function SectionHeader({
         className={cn(
           "eq14-section-title",
           dark ? "text-[#F4F6F9]" : "text-[#101B33]"
+        )}
+      />
+
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mt-3 block h-0.5 w-7 rounded-full bg-[#FFCA20] sm:mt-4",
+          isCentered && "mx-auto"
         )}
       />
 

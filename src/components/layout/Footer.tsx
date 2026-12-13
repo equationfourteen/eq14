@@ -18,7 +18,7 @@ export function Footer() {
             <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#FFCA20] sm:mt-6">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                className="eq14-accent-mark"
               />
               <span>From ideas to impact</span>
             </p>
@@ -51,17 +51,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* EQ14 foot mark — medium yellow accent on every page */}
-        <div
-          aria-hidden="true"
-          className="mt-12 flex items-center justify-center gap-3 sm:mt-14"
-        >
-          <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#FFCA20]/60 sm:w-14" />
-          <span className="h-2 w-2 rotate-45 rounded-[2px] bg-[#FFCA20] sm:h-2.5 sm:w-2.5" />
-          <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FFCA20]/60 sm:w-14" />
-        </div>
-
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#7F8FA8] sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#7F8FA8] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}.{" "}
             {siteConfig.descriptor}.

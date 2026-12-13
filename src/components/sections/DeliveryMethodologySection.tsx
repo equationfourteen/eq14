@@ -67,7 +67,7 @@ export function DeliveryMethodologySection({
           <p className={cn("flex items-center gap-2 text-[13px] font-medium", styles.eyebrow)}>
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              className="eq14-accent-mark"
             />
             <span>{eyebrow}</span>
           </p>
@@ -94,8 +94,8 @@ export function DeliveryMethodologySection({
               >
                 <span
                   className={cn(
-                    "eq14-metric-num text-xs font-semibold",
-                    active ? styles.stageNumberActive : styles.stageNumberIdle
+                    "eq14-index-chip eq14-index-chip--sm",
+                    !active && "eq14-index-chip--ghost"
                   )}
                 >
                   {m.step}

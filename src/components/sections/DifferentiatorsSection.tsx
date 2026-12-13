@@ -24,13 +24,11 @@ export function DifferentiatorsSection() {
             <ScrollReveal key={item.index} delay={idx * 0.04}>
               <div className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-12 sm:items-baseline">
                 <div className="flex items-center gap-3 sm:col-span-2">
+                  <span className="eq14-index-chip">{item.index}</span>
                   <span
                     className="h-3 w-[2px]"
                     style={{ backgroundColor: item.accent }}
                   />
-                  <span className="eq14-metric-num text-sm font-medium text-[#66748A]">
-                    {item.index}
-                  </span>
                 </div>
                 <div className="sm:col-span-4">
                   <h3 className="font-[family-name:var(--font-sora)] text-base font-medium text-[#101B33]">

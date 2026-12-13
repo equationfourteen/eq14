@@ -283,8 +283,8 @@ export function CanvasEventsSections() {
                     className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#102431] p-3.5 last:col-span-2 sm:p-4 sm:last:col-span-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="eq14-metric-num text-[11px] font-semibold text-[#C5A66A] sm:text-xs">
-                        Phase 0{idx + 1}
+                      <span className="flex items-center gap-1.5 eq14-metric-num text-[11px] font-semibold text-[#C5A66A] sm:text-xs">
+                        Phase <span className="eq14-index-chip eq14-index-chip--sm">0{idx + 1}</span>
                       </span>
                       <span className="h-1.5 w-1.5 rounded-full bg-[#12A88A]" />
                     </div>

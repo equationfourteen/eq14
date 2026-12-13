@@ -50,9 +50,7 @@ export function ApproachTimelineSection() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="eq14-metric-num text-xs font-medium text-[#66748A]">
-                      {stage.step}
-                    </span>
+                    <span className="eq14-index-chip eq14-index-chip--sm">{stage.step}</span>
                     <span
                       className="h-1.5 w-1.5 rounded-full"
                       style={{ backgroundColor: stage.accent }}
@@ -80,9 +78,7 @@ export function ApproachTimelineSection() {
             <div key={stage.step} className="py-5">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="eq14-metric-num text-xs font-medium text-[#66748A]">
-                    {stage.step}
-                  </span>
+                  <span className="eq14-index-chip eq14-index-chip--sm">{stage.step}</span>
                   <h3 className="font-[family-name:var(--font-sora)] text-base font-medium text-[#101B33]">
                     {stage.title}
                   </h3>

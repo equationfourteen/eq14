@@ -162,7 +162,7 @@ export function ResourcePersonForm() {
         <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-[#168A91] uppercase">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+            className="eq14-accent-mark"
           />
           <span>Expert Registration</span>
         </p>

@@ -62,12 +62,7 @@ export function BusinessUniverse() {
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] sm:text-xs">
-                      <span
-                        className="eq14-metric-num font-semibold"
-                        style={{ color: pillar.accentHex }}
-                      >
-                        0{idx + 1}
-                      </span>
+                      <span className="eq14-index-chip eq14-index-chip--sm">0{idx + 1}</span>
                       <span className="text-[#7F8FA8]">
                         {pillar.categories.length} div.
                       </span>

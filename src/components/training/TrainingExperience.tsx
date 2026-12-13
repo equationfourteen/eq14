@@ -146,18 +146,30 @@ export function TrainingExperience() {
                   <div className="eq14-metric-num text-lg font-semibold text-[#244F91]">
                     12
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="mx-auto mt-1.5 block h-0.5 w-6 rounded-full bg-[#FFCA20]"
+                  />
                   <div className="text-xs text-[#66748A]">Training domains</div>
                 </div>
                 <div>
                   <div className="eq14-metric-num text-lg font-semibold text-[#F29A38]">
                     06
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="mx-auto mt-1.5 block h-0.5 w-6 rounded-full bg-[#FFCA20]"
+                  />
                   <div className="text-xs text-[#66748A]">Signature cohorts</div>
                 </div>
                 <div>
                   <div className="eq14-metric-num text-lg font-semibold text-[#8C78C9]">
                     05
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="mx-auto mt-1.5 block h-0.5 w-6 rounded-full bg-[#FFCA20]"
+                  />
                   <div className="text-xs text-[#66748A]">Delivery stages</div>
                 </div>
               </div>
@@ -172,8 +184,9 @@ export function TrainingExperience() {
       <section className="bg-white py-12 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div>
-            <p className="text-xs font-medium text-[#244F91] sm:text-[13px]">
-              Training capability directory
+            <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
+              <span aria-hidden="true" className="eq14-accent-mark" />
+              <span>Training capability directory</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
               Twelve specialized corporate training domains

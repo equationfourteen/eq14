@@ -68,7 +68,7 @@ export function ProgramsDeliveryHub() {
           <p className="flex items-center gap-2 text-[13px] font-medium text-[#38BBD0]">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              className="eq14-accent-mark"
             />
             <span>Programs, architecture &amp; delivery pipelines</span>
           </p>
@@ -131,8 +131,9 @@ export function ProgramsDeliveryHub() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[13px] font-medium text-[#367DEB]">
-                Signature learning cohorts
+              <p className="flex items-center gap-2 text-[13px] font-medium text-[#367DEB]">
+                <span aria-hidden="true" className="eq14-accent-mark" />
+                <span>Signature learning cohorts</span>
               </p>
               <h2 className="eq14-section-title mt-2 text-[#202A39]">
                 Flagship training programs
@@ -218,7 +219,7 @@ export function ProgramsDeliveryHub() {
               <p className="flex items-center gap-2 text-[13px] font-medium text-[#087F82]">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                  className="eq14-accent-mark"
                 />
                 <span>Advisory &amp; facilitation</span>
               </p>
@@ -246,9 +247,7 @@ export function ProgramsDeliveryHub() {
                   className="flex flex-col items-start justify-between gap-1.5 py-4 sm:flex-row sm:items-center sm:gap-4"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="eq14-metric-num text-xs font-medium text-[#087F82]">
-                      0{idx + 1}
-                    </span>
+                    <span className="eq14-index-chip eq14-index-chip--sm">0{idx + 1}</span>
                     <span className="font-[family-name:var(--font-sora)] text-base font-medium text-[#142D3D]">
                       {offering}
                     </span>

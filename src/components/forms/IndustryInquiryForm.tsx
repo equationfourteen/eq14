@@ -128,7 +128,7 @@ export function IndustryInquiryForm() {
         <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-[#B08A4F] uppercase">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+            className="eq14-accent-mark"
           />
           <span>Corporate Training</span>
         </p>

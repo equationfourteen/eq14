@@ -73,7 +73,7 @@ export function InsightsHub() {
           <p className="flex items-center gap-2 text-[13px] font-medium text-[#243B60]">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              className="eq14-accent-mark"
             />
             <span>Insights &amp; research</span>
           </p>

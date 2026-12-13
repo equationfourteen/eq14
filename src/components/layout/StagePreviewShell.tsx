@@ -40,7 +40,7 @@ export function StagePreviewShell({
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#66748A]">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                className="eq14-accent-mark"
               />
               <span>{badgeLabel}</span>
             </span>

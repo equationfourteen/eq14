@@ -26,8 +26,9 @@ export function DivisionsStripSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="mb-5 flex flex-col justify-between gap-2 sm:mb-8 sm:flex-row sm:items-end sm:gap-4">
           <div>
-            <p className="text-xs font-medium text-[#244F91] sm:text-[13px]">
-              Independent business divisions
+            <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
+              <span aria-hidden="true" className="eq14-accent-mark" />
+              <span>Independent business divisions</span>
             </p>
             <h2 className="eq14-section-title mt-1 text-[#202A39] sm:mt-1.5">
               Choose your EQ14 track

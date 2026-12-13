@@ -53,7 +53,7 @@ export function HeroSection() {
           <p className="mb-2.5 flex items-center gap-2 text-[11px] font-medium text-[#B4C0D3] sm:mb-4 sm:text-sm">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+              className="eq14-accent-mark"
             />
             <span>EQ14 · Corporate Growth &amp; Innovation · Empower. Evolve. Execute.</span>
           </p>

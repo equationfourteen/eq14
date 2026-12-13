@@ -28,7 +28,7 @@ export function TrainingSolutionsSections({
             <p className="flex items-center gap-2 text-xs font-medium text-[#367DEB] sm:text-[13px]">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                className="eq14-accent-mark"
               />
               <span>Specialised practice tracks</span>
             </p>
@@ -46,10 +46,10 @@ export function TrainingSolutionsSections({
               <div>
                 <div className="flex items-center justify-between text-[11px] sm:text-xs">
                   <span
-                    className="eq14-metric-num font-semibold"
+                    className="flex items-center gap-1.5 eq14-metric-num font-semibold"
                     style={{ color: activeTrack.accent }}
                   >
-                    Track {activeTrack.number}
+                    Track <span className="eq14-index-chip eq14-index-chip--sm">{activeTrack.number}</span>
                   </span>
                   <span className="text-[#66748A]">{activeTrack.pillarsLabel}</span>
                 </div>

@@ -15,7 +15,7 @@ export function LearningFormatsSection() {
               <p className="flex items-center gap-2 text-xs font-medium text-[#FFCA20] sm:text-[13px]">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-[1px] bg-[#FFCA20]"
+                  className="eq14-accent-mark"
                 />
                 <span>Delivery scale</span>
               </p>
