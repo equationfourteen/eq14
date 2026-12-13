@@ -141,6 +141,16 @@ body {
   color: var(--eq14-navy);
 }
 
+/* Custom chevron for form select fields */
+.eq14-field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 8l5 5 5-5' stroke='%235A6B82' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.85rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  padding-right: 2.4rem;
+}
+
 /* Subtle Division-Specific Textures (never reducing legibility) */
 .texture-training-dots {
   background-image: radial-gradient(rgba(36, 79, 145, 0.08) 1px, transparent 1px);

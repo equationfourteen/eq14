@@ -1,23 +1,34 @@
 import { cn } from "@/lib/utils";
 
-export const formLabelClass = "block text-xs font-medium text-[#101B33]";
-export const formErrorClass = "mt-1 text-xs text-[#B83A3A]";
+export const formLabelClass =
+  "flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#48566B] sm:text-[11px]";
+
+export const formRequiredMarkClass = "text-[#B08A4F]";
+
+export const formErrorClass =
+  "mt-1.5 text-[11px] leading-relaxed text-[#B83A3A] sm:text-xs";
 
 export function fieldClass(hasError: boolean) {
   return cn(
-    "mt-1.5 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#202A39] transition-colors placeholder:text-[#7F8FA8] focus:border-[#38BBD0] focus:outline-none sm:min-h-0",
-    hasError ? "border-[#B83A3A]" : "border-[#D7DEE8]"
+    "mt-2 min-h-[46px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#202A39] shadow-[0_1px_2px_rgba(16,27,51,0.05)] transition-[border-color,box-shadow] duration-150 placeholder:text-[#93A0B4] hover:border-[#B9C6D8] focus:outline-none focus:ring-4 sm:min-h-0",
+    hasError
+      ? "border-[#B83A3A] focus:border-[#B83A3A] focus:ring-[#B83A3A]/15"
+      : "border-[#D7DEE8] focus:border-[#FFCA20] focus:ring-[#FFCA20]/25"
   );
 }
 
+export function selectFieldClass(hasError: boolean) {
+  return cn(fieldClass(hasError), "eq14-field-select cursor-pointer pr-10");
+}
+
 export const formCardClass =
-  "rounded-2xl border border-[#101B33]/10 bg-white p-6 sm:p-8";
+  "relative overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_28px_70px_-38px_rgba(16,27,51,0.45)] sm:rounded-3xl";
 
 export const primaryButtonClass =
-  "eq14-btn-hover inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-transparent bg-[#101B33] hover:border-[#FFCA20] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#243B60] disabled:opacity-50 sm:h-11 sm:w-auto";
+  "eq14-btn-hover inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-[#101B33] px-5 text-sm font-semibold text-white transition-colors duration-150 disabled:opacity-50 sm:h-11 sm:w-auto";
 
 export const secondaryButtonClass =
-  "eq14-btn-hover inline-flex h-12 items-center justify-center rounded-lg border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] hover:border-[#FFCA20] hover:bg-[#F4F6F9] sm:h-10";
+  "eq14-btn-hover inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] transition-colors hover:border-[#FFCA20] hover:bg-[#F4F6F9] sm:h-11 sm:w-auto";
 
 export async function sendInquiry(payload: Record<string, unknown>) {
   const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL;
