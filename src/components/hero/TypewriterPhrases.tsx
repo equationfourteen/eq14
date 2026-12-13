@@ -64,12 +64,17 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
       </span>
       <span
         aria-hidden="true"
-        className="block font-semibold tracking-[0.01em] text-[15px] leading-snug text-[#F4F6F9] sm:text-lg"
+        className="eq14-gradient-text block font-semibold tracking-[0.01em] text-[15px] leading-snug sm:text-lg"
       >
         {FIXED_LINE}
       </span>
       <span className="mt-1.5 flex items-center gap-2 sm:mt-2">
-        <span aria-hidden="true" className="eq14-accent-mark" />
+        <span
+          aria-hidden="true"
+          className="font-semibold leading-none text-[#FFCA20]"
+        >
+          #
+        </span>
         <span
           aria-hidden="true"
           className={cn("block", className)}

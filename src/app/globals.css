@@ -181,6 +181,34 @@ body {
   animation: eq14HeroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Animated brand gradient for headline text */
+@keyframes eq14GradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.eq14-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #f4f6f9 0%,
+    #ffca20 22%,
+    #a7e4d1 42%,
+    #38bbd0 60%,
+    #ffca20 78%,
+    #f4f6f9 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: eq14GradientShift 7s linear infinite;
+}
+
 /* Hero typewriter caret */
 @keyframes eq14CaretBlink {
   0%,
