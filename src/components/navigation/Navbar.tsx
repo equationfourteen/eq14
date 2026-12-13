@@ -105,7 +105,7 @@ export function Navbar() {
           <Link
             href="/contact"
             className={cn(
-              "hidden h-9 items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors duration-150 lg:inline-flex",
+              "hidden h-9 items-center justify-center rounded-lg border border-[#FFCA20]/50 px-4 text-sm font-medium transition-colors duration-150 hover:border-[#FFCA20] lg:inline-flex",
               isTraining
                 ? "bg-[#244F91] text-white hover:bg-[#367DEB]"
                 : isCanvas

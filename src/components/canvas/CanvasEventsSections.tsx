@@ -247,7 +247,7 @@ export function CanvasEventsSections() {
                   </span>
                   <Link
                     href={`/contact?division=events&scope=${encodeURIComponent(activeCategory.title)}`}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#142D3D] px-4 text-xs font-medium text-white transition-colors hover:bg-[#087F82] sm:min-h-0 sm:h-10 sm:w-auto"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#142D3D] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#087F82] sm:min-h-0 sm:h-10 sm:w-auto"
                   >
                     <span>Plan this experience</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
@@ -320,7 +320,7 @@ export function CanvasEventsSections() {
                 <div className="mt-5">
                   <Link
                     href="/contact?division=events"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#F5F8F6] px-4 text-xs font-medium text-[#142D3D] transition-colors hover:bg-white sm:min-h-0 sm:h-10 sm:w-auto"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#F5F8F6] hover:border-[#FFCA20] px-4 text-xs font-medium text-[#142D3D] transition-colors hover:bg-white sm:min-h-0 sm:h-10 sm:w-auto"
                   >
                     <span>Discuss an event or retreat</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />

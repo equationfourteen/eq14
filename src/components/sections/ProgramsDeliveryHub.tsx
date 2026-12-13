@@ -232,7 +232,7 @@ export function ProgramsDeliveryHub() {
               <div className="mt-7">
                 <Link
                   href="/contact?division=canvas"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#087F82] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-11 sm:w-auto"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#087F82] hover:border-[#FFCA20] px-5 text-sm font-medium text-white transition-colors hover:bg-[#12A88A] sm:min-h-0 sm:h-11 sm:w-auto"
                 >
                   <span>Start your business canvas</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
@@ -356,7 +356,7 @@ export function ProgramsDeliveryHub() {
                 </div>
                 <Link
                   href={`/contact?division=training&scope=${customScopeQuery}`}
-                  className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#244F91] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
+                  className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
                 >
                   <span>Continue to inquiry</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
@@ -446,7 +446,7 @@ export function ProgramsDeliveryHub() {
               <div className="mt-7 flex justify-end border-t border-[#101B33]/10 pt-4">
                 <Link
                   href="/contact?division=training"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#244F91] px-4 text-xs font-medium text-white hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFCA20]/65 bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto"
                 >
                   <span>Inquire about {selectedProgram.name}</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
