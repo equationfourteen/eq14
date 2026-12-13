@@ -331,7 +331,7 @@ export const corporateCanvasData = {
     supportingCopy:
       "Curated corporate conferences, executive retreats, destination gatherings, and brand experiences delivered across India and international markets.",
     primaryCta: { label: "Explore Event Portfolio", href: "#events-portfolio" },
-    secondaryCta: { label: "Plan Your Event", href: "/contact?division=events" },
+    secondaryCta: { label: "Plan Your Event", href: "/contact?intent=event&division=events" },
   },
   canvases: [
     {

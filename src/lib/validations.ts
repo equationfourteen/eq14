@@ -91,3 +91,27 @@ export const resourcePersonSchema = z.object({
 });
 
 export type ResourcePersonValues = z.infer<typeof resourcePersonSchema>;
+
+export const eventPlanningSchema = z.object({
+  fullName: z.string().trim().min(2, "Please enter your full name"),
+  company: z.string().trim().min(2, "Please enter your company or organization name"),
+  email: z.string().trim().email("Please enter a valid official email"),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Please enter a valid contact number")
+    .max(24, "Contact number is too long"),
+  designation: optionalText,
+  eventType: z.string().trim().min(1, "Please select an event type"),
+  attendees: z.string().trim().min(1, "Please select the expected number of attendees"),
+  preferredDate: z.string().trim().min(1, "Please select a preferred event date"),
+  location: z.string().trim().min(2, "Please enter the preferred event location"),
+  duration: optionalText,
+  budgetRange: optionalText,
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please share a brief event brief (at least 10 characters)"),
+});
+
+export type EventPlanningValues = z.infer<typeof eventPlanningSchema>;
