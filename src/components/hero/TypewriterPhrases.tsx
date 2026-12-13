@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
-const FIXED_LINE = "LEARNING THAT BUILDS LEADERS";
+const FIXED_LINE = "Learning that builds leaders";
 
 const ROTATING_LINES = [
   "Corporate Training",
@@ -64,7 +64,7 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
       </span>
       <span
         aria-hidden="true"
-        className="block font-semibold tracking-[0.08em] text-[#F4F6F9]"
+        className="block font-semibold tracking-[0.02em] text-[#F4F6F9]"
       >
         {FIXED_LINE}
       </span>
