@@ -11,11 +11,11 @@ export const siteConfig = {
   descriptor: "Corporate Growth | Learning | Innovation | Execution",
   brandStatement: BRAND_STATEMENT_PARAGRAPHS.join(" "),
   brandStatementParagraphs: BRAND_STATEMENT_PARAGRAPHS,
-  url: "https://eq14.com",
+  url: "https://equation14.com",
   contact: {
-    emailPlaceholder: "inquiries@eq14.example",
-    phonePlaceholder: "Editable corporate contact number",
-    locationPlaceholder: "Corporate headquarters location (Editable)",
+    emailPlaceholder: "connect@equation14.com",
+    phonePlaceholder: "+91 89598 17421",
+    locationPlaceholder: "EQ 14, Scheme No. 140, Indore",
     inquiryCategories: [
       "Corporate Training",
       "Business Consulting",

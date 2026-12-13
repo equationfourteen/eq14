@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { footerColumns } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { EQ14Logo } from "./EQ14Logo";
@@ -17,6 +17,31 @@ export function Footer() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            <ul className="mt-5 space-y-2 text-xs text-[#B4C0D3] sm:mt-6 sm:space-y-2.5 sm:text-sm">
+              <li>
+                <a
+                  href={`mailto:${siteConfig.contact.emailPlaceholder}`}
+                  className="group inline-flex items-center gap-2 transition-colors duration-150 hover:text-[#FFCA20]"
+                >
+                  <Mail strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#7F8FA8] group-hover:text-[#FFCA20]" />
+                  <span>{siteConfig.contact.emailPlaceholder}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, "")}`}
+                  className="group inline-flex items-center gap-2 transition-colors duration-150 hover:text-[#FFCA20]"
+                >
+                  <Phone strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#7F8FA8] group-hover:text-[#FFCA20]" />
+                  <span>{siteConfig.contact.phonePlaceholder}</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin strokeWidth={1.5} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7F8FA8]" />
+                <span>{siteConfig.contact.locationPlaceholder}</span>
+              </li>
+            </ul>
+
             <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#FFCA20] sm:mt-6">
               <span
                 aria-hidden="true"
