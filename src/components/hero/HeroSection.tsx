@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { heroContent } from "@/data/home";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { MagneticButton } from "../animations/MagneticButton";
+import { TypewriterPhrases } from "./TypewriterPhrases";
 
 const QUICK_ROUTES = [
   { label: "Upskill teams & leaders", target: "Corporate Training", href: "/corporate-training", accent: "#367DEB" },
@@ -55,7 +56,7 @@ export function HeroSection() {
               aria-hidden="true"
               className="eq14-accent-mark"
             />
-            <span>EQ14 · Corporate Growth &amp; Innovation · Empower. Evolve. Execute.</span>
+            <TypewriterPhrases className="text-[#E4EAF2]" />
           </p>
 
           <SplitTextReveal
