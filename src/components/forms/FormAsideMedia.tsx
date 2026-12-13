@@ -7,29 +7,34 @@ import { useFormIntent } from "./useFormIntent";
 interface FormAsideMediaProps {
   className?: string;
   imgClassName?: string;
+  intent?: "industry" | "event" | "resource";
   fill?: boolean;
 }
 
 export function FormAsideMedia({
   className,
   imgClassName,
-  fill = false,
+  intent: forcedIntent,
 }: FormAsideMediaProps) {
-  const intent = useFormIntent();
+  const intent = forcedIntent || useFormIntent();
 
-  if (intent !== "industry") return null;
+  // Show the image for industry AND event forms
+  if (intent === "resource") return null;
+
+  // Determine which image based on intent
+  const isEvent = intent === "event";
 
   return (
     <figure
-      className={`overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_22px_55px_-32px_rgba(16,27,51,0.55)] ${fill ? "relative" : ""} ${className ?? ""}`}
-    >
-      {fill ? (
+      className={`overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_22px_55px_-32px_rgba(16,27,51,0.55)] ${className ?? ""}`}>
+      {isEvent ? (
         <Image
-          src="/corporate_training.webp"
-          alt="EQ14 corporate training programme overview"
-          fill
+          src="/plan-event.webp"
+          alt="EQ14 event planning illustration"
+          width={900}
+          height={1574}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
-          className={imgClassName ?? "object-cover object-top"}
+          className={imgClassName ?? "h-auto w-full object-cover object-top"}
         />
       ) : (
         <Image
@@ -38,7 +43,7 @@ export function FormAsideMedia({
           width={900}
           height={1574}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
-          className={imgClassName ?? "h-auto w-full"}
+          className={imgClassName ?? "h-auto w-full object-cover object-top"}
         />
       )}
     </figure>

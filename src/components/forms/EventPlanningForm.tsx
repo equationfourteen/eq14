@@ -135,6 +135,7 @@ export function EventPlanningForm() {
           fill
           className="mt-8 hidden lg:block lg:min-h-[240px] lg:flex-1"
           imgClassName="object-cover object-top"
+          intent="event"
         />
       </Suspense>
 
