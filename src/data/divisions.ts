@@ -712,8 +712,8 @@ export const corporateTrainingExtendedData = {
       id: "workforce-development",
       number: "02",
       title: "Corporate & Workforce Development",
-      subtitle: "Skills · Productivity · Workplace Excellence",
-      pillarsLabel: "Skills · Productivity · Workplace Excellence",
+      subtitle: "Transforming Teams Through Continuous Learning",
+      pillarsLabel: "Transforming Teams Through Continuous Learning",
       tagline: "Building Skills. Strengthening Teams. Enhancing Performance.",
       description:
         "We deliver practical, customised training programmes designed to enhance employee capabilities, strengthen team effectiveness and create a more productive, skilled and efficient workforce.",
