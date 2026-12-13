@@ -7,12 +7,39 @@ import { MagneticButton } from "../animations/MagneticButton";
 import { TypewriterPhrases } from "./TypewriterPhrases";
 
 export function HeroSection() {
+  const renderButtons = (mobile: boolean) => (
+    <>
+      <MagneticButton
+        href="/corporate-training"
+        variant="dark-cta"
+        className={
+          mobile
+            ? "h-12 w-full justify-between px-5 text-sm"
+            : "h-11 w-auto justify-center px-5 text-sm"
+        }
+      >
+        Explore Corporate Training
+      </MagneticButton>
+      <MagneticButton
+        href="/corporate-canvas"
+        variant="outline-light"
+        className={
+          mobile
+            ? "h-12 w-full justify-between px-5 text-sm"
+            : "h-11 w-auto justify-center px-5 text-sm"
+        }
+      >
+        Explore Corporate Canvas
+      </MagneticButton>
+    </>
+  );
+
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#101B33] pt-16 text-[#F4F6F9] sm:justify-center md:min-h-dvh">
-      {/* Cinematic Video Hero Backdrop — Right-aligned, autoplay muted loop */}
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#101B33] pt-16 text-[#F4F6F9] md:min-h-dvh">
+      {/* Cinematic Video Hero Backdrop */}
       <div className="pointer-events-none absolute inset-0">
         <video
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-70 sm:object-right sm:opacity-95"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_25%] opacity-85 sm:object-right sm:opacity-95"
           autoPlay
           muted
           loop
@@ -23,15 +50,24 @@ export function HeroSection() {
         >
           <source src="/hero.mp4" type="video/mp4" />
         </video>
+        {/* Mobile vertical cinema scrim: even contrast for top tagline, centered headline, and bottom CTAs */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 sm:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(16,27,51,0.84) 0%, rgba(16,27,51,0.52) 48%, rgba(16,27,51,0.78) 78%, #101B33 95%)",
+          }}
+        />
+        {/* Desktop horizontal + vertical vignette */}
+        <div
+          className="hidden sm:block sm:absolute sm:inset-0"
           style={{
             background:
               "linear-gradient(90deg, #101B33 0%, rgba(16,27,51,0.92) 34%, rgba(16,27,51,0.72) 55%, rgba(16,27,51,0.16) 80%, rgba(16,27,51,0.35) 100%)",
           }}
         />
         <div
-          className="absolute inset-0"
+          className="hidden sm:block sm:absolute sm:inset-0"
           style={{
             background:
               "linear-gradient(180deg, rgba(16,27,51,0.5) 0%, rgba(16,27,51,0) 20%, rgba(16,27,51,0.35) 78%, #101B33 100%)",
@@ -39,44 +75,34 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Main Editorial Content — Mobile: top copy under logo + CTAs pinned at bottom */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-4 pb-6 sm:my-auto sm:block sm:flex-none sm:px-8 sm:py-9 lg:py-12">
-        <div className="flex flex-1 flex-col justify-between sm:block sm:max-w-2xl">
-          <div>
-            <div className="mb-2.5 sm:mb-4">
-              <TypewriterPhrases className="text-[11px] font-medium text-[#B4C0D3] sm:text-sm" />
-            </div>
+      {/* Main Editorial Content — Mobile: Typewriter under logo, Headline+Copy centered in middle, CTAs at bottom */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-3 pb-7 sm:px-8 sm:pt-5 sm:pb-12">
+        <div className="max-w-2xl">
+          <TypewriterPhrases className="text-xs font-medium text-[#D0DAE8] sm:text-sm" />
+        </div>
 
-            <SplitTextReveal
-              as="h1"
-              lines={heroContent.headlineLines}
-              immediate
-              delay={0}
-              stagger={0.05}
-              className="eq14-hero-title text-[#F4F6F9]"
-            />
+        <div className="my-auto max-w-2xl py-4 sm:py-8">
+          <SplitTextReveal
+            as="h1"
+            lines={heroContent.headlineLines}
+            immediate
+            delay={0}
+            stagger={0.05}
+            lineClassName="mt-2.5 first:mt-0 sm:mt-0"
+            className="font-[family-name:var(--font-sora)] text-[clamp(2.75rem,12vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.028em] text-[#F4F6F9] sm:text-[clamp(2.5rem,4.4vw,4rem)] sm:leading-[1.08]"
+          />
 
-            <p className="eq14-hero-rise mt-3.5 max-w-xl text-xs leading-relaxed text-[#B4C0D3] sm:mt-6 sm:text-lg">
-              {heroContent.supportingCopy}
-            </p>
+          <p className="eq14-hero-rise mt-5 max-w-xl text-[15px] leading-relaxed text-[#D0DAE8] sm:mt-6 sm:text-lg sm:text-[#B4C0D3]">
+            {heroContent.supportingCopy}
+          </p>
+
+          <div className="eq14-hero-rise mt-8 hidden flex-wrap items-center gap-3 sm:flex">
+            {renderButtons(false)}
           </div>
+        </div>
 
-          <div className="eq14-hero-rise mt-auto grid grid-cols-2 gap-2.5 pt-6 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:pt-0">
-            <MagneticButton
-              href="/corporate-training"
-              variant="dark-cta"
-              className="h-11 w-full justify-center px-2.5 text-[11px] sm:w-auto sm:px-5 sm:text-sm"
-            >
-              Explore Corporate Training
-            </MagneticButton>
-            <MagneticButton
-              href="/corporate-canvas"
-              variant="outline-light"
-              className="h-11 w-full justify-center px-2.5 text-[11px] sm:w-auto sm:px-5 sm:text-sm"
-            >
-              Explore Corporate Canvas
-            </MagneticButton>
-          </div>
+        <div className="eq14-hero-rise flex flex-col gap-2.5 sm:hidden">
+          {renderButtons(true)}
         </div>
       </div>
     </section>

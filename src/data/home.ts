@@ -1,11 +1,11 @@
 export const heroContent = {
   eyebrow: "CORPORATE GROWTH & INNOVATION",
   headlineLines: [
-    "Developing People.",
-    "Enabling Growth.",
+    "Developing People",
+    "Enabling Growth",
   ],
   supportingCopy:
-    "With a vision to serve organisation across india and globally, we deliver comprehensive corporate training, skill devlopment and professional development  solutions.",
+    "With a vision to serve organisations across India and globally, we deliver comprehensive corporate training, skill development, and curated corporate event solutions.",
   primaryCta: {
     label: "Explore Corporate Training",
     href: "/corporate-training",

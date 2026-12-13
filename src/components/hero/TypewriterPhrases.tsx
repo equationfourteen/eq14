@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { cn } from "@/lib/utils";
 
 const FIXED_LINE = "Learning that builds leaders";
 
@@ -64,22 +63,19 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
       </span>
       <span
         aria-hidden="true"
-        className="eq14-gradient-text block font-semibold tracking-[0.01em] text-lg leading-tight sm:text-2xl"
+        className="eq14-gradient-text block text-sm font-semibold leading-tight tracking-[0.01em] sm:text-xl"
       >
         {FIXED_LINE}
       </span>
-      <span className="mt-1.5 flex items-center gap-2 sm:mt-2">
-        <span
-          aria-hidden="true"
-          className="font-semibold leading-none text-[#FFCA20]"
-        >
+      <span
+        aria-hidden="true"
+        className="mt-1 block min-w-0 truncate sm:mt-1.5"
+        style={{ minHeight: "1.4em" }}
+      >
+        <span className="mr-1.5 font-semibold leading-none text-[#FFCA20]">
           #
         </span>
-        <span
-          aria-hidden="true"
-          className={cn("block", className)}
-          style={{ minHeight: "1.4em" }}
-        >
+        <span className={className}>
           {visible}
           {!reducedMotion && (
             <span className="eq14-type-caret" aria-hidden="true" />

@@ -1,5 +1,6 @@
 const BRAND_STATEMENT_PARAGRAPHS = [
-  "Leading providers of practical leadership and management training.",
+  "We are a corporate learning and development company focused on transforming professional capabilities and strengthening organisational performance.",
+  "We work with organisations to bridge skill gaps, develop talent and build effective leadership through customised, industry-driven training solutions. By combining practical learning with evolving business needs, we help create competent workforces and high-performing organisations",
 ];
 
 export const siteConfig = {
