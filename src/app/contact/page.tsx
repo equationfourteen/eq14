@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { ContactForm } from "@/components/forms/ContactForm";
 
@@ -25,40 +24,6 @@ export default function ContactPage() {
             <p className="mt-4 text-sm leading-relaxed text-[#435066]">
               Reach out to tailor a workforce cohort through EQ14 Corporate Training, facilitate a strategic framework with EQ14 Corporate Canvas, or explore advisory and events.
             </p>
-
-            <div className="mt-8 space-y-3">
-              <Link
-                href="/corporate-training"
-                className="block rounded-xl border border-[#244F91]/20 bg-white p-4 transition-colors hover:border-[#244F91]"
-              >
-                <div className="flex items-center gap-2 text-xs font-medium text-[#244F91]">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#FFCA20]" />
-                  <span>Division 01</span>
-                </div>
-                <div className="mt-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">
-                  EQ14 Corporate Training
-                </div>
-                <div className="mt-0.5 text-xs text-[#66748A]">
-                  12 training domains · 6 flagship programs
-                </div>
-              </Link>
-
-              <Link
-                href="/corporate-canvas"
-                className="block rounded-xl border border-[#087F82]/20 bg-white p-4 transition-colors hover:border-[#087F82]"
-              >
-                <div className="flex items-center gap-2 text-xs font-medium text-[#087F82]">
-                  <span className="h-2 w-2 rounded-[2px] bg-[#FFCA20]" />
-                  <span>Division 02</span>
-                </div>
-                <div className="mt-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">
-                  EQ14 Corporate Canvas
-                </div>
-                <div className="mt-0.5 text-xs text-[#66748A]">
-                  12 strategic canvases · Idea to Execute
-                </div>
-              </Link>
-            </div>
 
             <div className="mt-8 border-t border-[#101B33]/10 pt-6 text-xs text-[#66748A]">
               <div>Email: {siteConfig.contact.emailPlaceholder}</div>
