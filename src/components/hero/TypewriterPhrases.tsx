@@ -9,7 +9,7 @@ const FIXED_LINE = "Learning that builds leaders";
 const ROTATING_LINES = [
   "Corporate Training",
   "Corporate Canvas",
-  "CXOs ETHOS",
+  "CXO ETHOS",
   "Corporate & Workforce Development",
   "From Concept to Completion",
 ];

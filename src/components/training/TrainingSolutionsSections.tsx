@@ -18,7 +18,7 @@ export function TrainingSolutionsSections({
 
   return (
     <>
-      {/* CXOs ETHOS & Corporate Workforce Development */}
+      {/* CXO ETHOS & Corporate Workforce Development */}
       <section
         id="practice-tracks"
         className="scroll-mt-20 bg-white py-12 text-[#202A39] sm:py-20 lg:py-28"

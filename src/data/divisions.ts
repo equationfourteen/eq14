@@ -689,7 +689,7 @@ export const corporateTrainingExtendedData = {
     {
       id: "cxos-ethos",
       number: "01",
-      title: "CXOs ETHOS",
+      title: "CXO ETHOS",
       subtitle: "Executive & C-Suite Development",
       pillarsLabel: "Leadership · Strategy · Organisational Growth",
       tagline: "Empowering Leaders. Shaping Business Futures.",
