@@ -12,9 +12,11 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <EQ14Logo variant="light" showTagline />
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#B4C0D3] sm:mt-5 sm:text-sm">
-              {siteConfig.brandStatement}
-            </p>
+            <div className="mt-4 max-w-sm space-y-2 text-xs leading-relaxed text-[#B4C0D3] sm:mt-5 sm:space-y-2.5 sm:text-sm">
+              {siteConfig.brandStatementParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <p className="mt-4 flex items-center gap-2 text-xs font-medium text-[#FFCA20] sm:mt-6">
               <span
                 aria-hidden="true"

@@ -16,9 +16,9 @@ export function AboutSection() {
       <div className="mx-auto max-w-7xl space-y-6 px-4 sm:space-y-10 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="About EQ14"
+            eyebrow="Who We Are"
             title="Building Capabilities. Creating Possibilities."
-            subtitle={siteConfig.brandStatement}
+            subtitle={siteConfig.brandStatementParagraphs}
           />
           <Link
             href="/contact"

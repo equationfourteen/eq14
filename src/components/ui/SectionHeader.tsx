@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 interface SectionHeaderProps {
   eyebrow: string;
   title: string | string[];
-  subtitle?: string;
+  subtitle?: string | string[];
   dark?: boolean;
   align?: "left" | "center";
   accentColor?: string;
@@ -63,16 +63,28 @@ export function SectionHeader({
         )}
       />
 
-      {subtitle && (
-        <p
-          className={cn(
-            "mt-2.5 text-xs leading-relaxed sm:mt-4 sm:text-base",
-            dark ? "text-[#B4C0D3]" : "text-[#435066]"
-          )}
-        >
-          {subtitle}
-        </p>
-      )}
+      {subtitle &&
+        (Array.isArray(subtitle) ? (
+          <div
+            className={cn(
+              "mt-2.5 space-y-1.5 text-xs leading-relaxed sm:mt-4 sm:space-y-2 sm:text-base",
+              dark ? "text-[#B4C0D3]" : "text-[#435066]"
+            )}
+          >
+            {subtitle.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        ) : (
+          <p
+            className={cn(
+              "mt-2.5 text-xs leading-relaxed sm:mt-4 sm:text-base",
+              dark ? "text-[#B4C0D3]" : "text-[#435066]"
+            )}
+          >
+            {subtitle}
+          </p>
+        ))}
     </div>
   );
 }
