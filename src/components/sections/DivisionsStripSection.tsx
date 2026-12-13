@@ -28,7 +28,7 @@ export function DivisionsStripSection() {
           <div>
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
               <span aria-hidden="true" className="eq14-accent-mark" />
-              <span>Independent business divisions</span>
+              <span>Human-First Development</span>
             </p>
             <h2 className="eq14-section-title mt-1 text-[#202A39] sm:mt-1.5">
               Our services vertical
