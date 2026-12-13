@@ -8,11 +8,11 @@ import { TypewriterPhrases } from "./TypewriterPhrases";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-[#101B33] pt-16 text-[#F4F6F9] md:min-h-dvh">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#101B33] pt-16 text-[#F4F6F9] sm:justify-center md:min-h-dvh">
       {/* Cinematic Video Hero Backdrop — Right-aligned, autoplay muted loop */}
       <div className="pointer-events-none absolute inset-0">
         <video
-          className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-65 sm:object-right sm:opacity-95"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-70 sm:object-right sm:opacity-95"
           autoPlay
           muted
           loop
@@ -39,27 +39,29 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Main Editorial Content — Compact proportional sizing for mobile */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-6 sm:px-8 sm:py-9 lg:py-12">
-        <div className="max-w-2xl">
-          <div className="mb-2.5 sm:mb-4">
-            <TypewriterPhrases className="text-[11px] font-medium text-[#B4C0D3] sm:text-sm" />
+      {/* Main Editorial Content — Mobile: top copy under logo + CTAs pinned at bottom */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-4 pb-6 sm:my-auto sm:block sm:flex-none sm:px-8 sm:py-9 lg:py-12">
+        <div className="flex flex-1 flex-col justify-between sm:block sm:max-w-2xl">
+          <div>
+            <div className="mb-2.5 sm:mb-4">
+              <TypewriterPhrases className="text-[11px] font-medium text-[#B4C0D3] sm:text-sm" />
+            </div>
+
+            <SplitTextReveal
+              as="h1"
+              lines={heroContent.headlineLines}
+              immediate
+              delay={0}
+              stagger={0.05}
+              className="eq14-hero-title text-[#F4F6F9]"
+            />
+
+            <p className="eq14-hero-rise mt-3.5 max-w-xl text-xs leading-relaxed text-[#B4C0D3] sm:mt-6 sm:text-lg">
+              {heroContent.supportingCopy}
+            </p>
           </div>
 
-          <SplitTextReveal
-            as="h1"
-            lines={heroContent.headlineLines}
-            immediate
-            delay={0}
-            stagger={0.05}
-            className="eq14-hero-title text-[#F4F6F9]"
-          />
-
-          <p className="eq14-hero-rise mt-3.5 max-w-xl text-xs leading-relaxed text-[#B4C0D3] sm:mt-6 sm:text-lg">
-            {heroContent.supportingCopy}
-          </p>
-
-          <div className="eq14-hero-rise mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+          <div className="eq14-hero-rise mt-auto grid grid-cols-2 gap-2.5 pt-6 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:pt-0">
             <MagneticButton
               href="/corporate-training"
               variant="dark-cta"

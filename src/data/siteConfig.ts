@@ -1,5 +1,5 @@
 const BRAND_STATEMENT_PARAGRAPHS = [
-  "leading provider of practical management and training",
+  "Leading providers of practical leadership and management training.",
 ];
 
 export const siteConfig = {
