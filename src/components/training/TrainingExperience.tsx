@@ -189,7 +189,7 @@ export function TrainingExperience() {
               <span>Training capability directory</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-              Twelve specialized corporate training domains
+              Twelve specialized corporate training Programs
             </h2>
           </div>
 

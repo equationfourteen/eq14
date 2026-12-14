@@ -72,7 +72,7 @@ export function DeliveryMethodologySection({
             <span>{eyebrow}</span>
           </p>
           <h2 className="eq14-section-title mt-2 text-white">
-            Assess. Design. Deliver. Evaluate. Improve.
+            Assess Design Deliver Evaluate Improve
           </h2>
           <p className="mt-3 text-base leading-relaxed text-white/80">
             {description}
