@@ -35,21 +35,13 @@ export const footerColumns = [
     ],
   },
   {
-    title: "EQ14 Capabilities",
-    links: [
-      { label: "Business Consulting", href: "/strategy" },
-      { label: "EQ14 FutureLab", href: "/innovation" },
-      { label: "People & Culture", href: "/people" },
-      { label: "Business Execution", href: "/execution" },
-    ],
+    title: "",
+    links: [],
   },
   {
     title: "Organization",
     links: [
       { label: "About EQ14", href: "/#about" },
-      { label: "Events & Experiences", href: "/events" },
-      { label: "Case Portfolio", href: "/work" },
-      { label: "Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
   },
