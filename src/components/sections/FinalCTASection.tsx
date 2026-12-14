@@ -38,7 +38,7 @@ export function FinalCTASection() {
         </ScrollReveal>
 
         <SplitTextReveal
-          lines={["Let's create what's next."]}
+          lines={["Let's create what's next"]}
           className="eq14-section-title mt-3 text-[#F4F6F9] sm:mt-4"
         />
 

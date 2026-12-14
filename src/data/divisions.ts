@@ -30,7 +30,7 @@ export interface TrainingMethodStep {
 export const corporateTrainingData = {
   divisionName: "EQ14 Corporate Training",
   divisionNumber: "01",
-  tagline: "Developing People. Strengthening Performance.",
+  tagline: "Developing People Strengthening Performance",
   shortDescriptor: "People · Skills · Leadership · Performance",
   route: "/corporate-training",
   palette: {
@@ -311,7 +311,7 @@ export interface IdeaToExecuteStage {
 export const corporateCanvasData = {
   divisionName: "EQ14 Corporate Canvas",
   divisionNumber: "02",
-  tagline: "Conceptualising Experiences. Creating Connections. Delivering Impact.",
+  tagline: "Conceptualising Experiences Creating Connections Delivering Impact",
   shortDescriptor: "Conferences · Retreats · Brand Experiences · Strategy Canvases",
   route: "/corporate-canvas",
   palette: {
@@ -679,7 +679,7 @@ export interface TrainingPracticeTrack {
 }
 
 export const corporateTrainingExtendedData = {
-  heading: "Developing Capabilities. Elevating Performance.",
+  heading: "Developing Capabilities Elevating Performance",
   visionStatement:
     "With a vision to serve organisations across India and international markets, we provide comprehensive corporate training, skill development, capacity-building and professional development solutions.",
   deliveryAndTna:
@@ -692,7 +692,7 @@ export const corporateTrainingExtendedData = {
       title: "CXO ETHOS",
       subtitle: "Executive & C-Suite Development",
       pillarsLabel: "Leadership · Strategy · Organisational Growth",
-      tagline: "Empowering Leaders. Shaping Business Futures.",
+      tagline: "Empowering Leaders Shaping Business Futures",
       description:
         "We curate specialised learning and development interventions for CXOs, business leaders, senior management and executives, equipping them to navigate business complexities, lead transformation and drive organisational growth.",
       accent: "#244F91",
@@ -714,7 +714,7 @@ export const corporateTrainingExtendedData = {
       title: "Corporate & Workforce Development",
       subtitle: "Transforming Teams Through Continuous Learning",
       pillarsLabel: "Transforming Teams Through Continuous Learning",
-      tagline: "Building Skills. Strengthening Teams. Enhancing Performance.",
+      tagline: "Building Skills Strengthening Teams Enhancing Performance",
       description:
         "We deliver practical, customised training programmes designed to enhance employee capabilities, strengthen team effectiveness and create a more productive, skilled and efficient workforce.",
       accent: "#F29A38",
@@ -766,7 +766,7 @@ export interface CanvasEventPortfolioCategory {
 }
 
 export const corporateCanvasEventsData = {
-  heading: "Conceptualising Experiences. Creating Connections. Delivering Impact.",
+  heading: "Conceptualising Experiences Creating Connections Delivering Impact",
   intro:
     "We specialise in conceptualising, planning, organising, managing and executing corporate events, business gatherings and destination experiences across India and international markets.",
   subIntro:
@@ -840,7 +840,7 @@ export const corporateCanvasEventsData = {
   ] as CanvasEventPortfolioCategory[],
   endToEnd: {
     heading: "End-to-End Event Management",
-    tagline: "From Concept to Completion. Every Detail Matters.",
+    tagline: "From Concept to Completion Every Detail Matters",
     description:
       "We manage the complete event lifecycle, bringing together all essential elements under one coordinated approach:",
     items: [
@@ -861,7 +861,7 @@ export const corporateCanvasEventsData = {
       "Every event begins with a purpose. We take the time to understand the objective, audience and desired outcomes before translating the idea into a thoughtfully planned experience.",
       "Whether it is an intimate leadership interaction, a strategic planning retreat, a destination getaway, a large-scale corporate convention, an employee engagement initiative or a high-impact product launch, we bring the right people, ideas and execution together.",
     ],
-    closingHeadline: "Every Event Has a Purpose. Every Experience Has an Impact.",
+    closingHeadline: "Every Event Has a Purpose Every Experience Has an Impact",
     closingSubline:
       "We bring ideas to life and create experiences worth remembering.",
   },
