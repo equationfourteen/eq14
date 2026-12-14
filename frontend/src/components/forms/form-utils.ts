@@ -31,14 +31,24 @@ export const secondaryButtonClass =
   "eq14-btn-hover inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] transition-colors hover:border-[#FFCA20] hover:bg-[#F4F6F9] sm:h-11 sm:w-auto";
 
 const WEBHOOK_TIMEOUT_MS = 10_000;
-const MIN_SUBMIT_INTERVAL_MS = 10_000;
+let minSubmitIntervalMs = 10_000;
 let lastSubmissionAt = 0;
+
+export function setRuntimeSubmitInterval(ms: number) {
+  if (Number.isFinite(ms) && ms >= 3000 && ms <= 120_000) {
+    minSubmitIntervalMs = ms;
+  }
+}
 
 function isAllowedEndpoint(rawUrl: string): boolean {
   if (rawUrl.startsWith("/") && !rawUrl.startsWith("//")) return true;
   try {
     const parsed = new URL(rawUrl);
-    return parsed.protocol === "https:";
+    if (parsed.protocol === "https:") return true;
+    return (
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    );
   } catch {
     return false;
   }
@@ -46,7 +56,7 @@ function isAllowedEndpoint(rawUrl: string): boolean {
 
 export async function sendInquiry(payload: Record<string, unknown>) {
   const now = Date.now();
-  if (now - lastSubmissionAt < MIN_SUBMIT_INTERVAL_MS) {
+  if (now - lastSubmissionAt < minSubmitIntervalMs) {
     throw new Error("Please wait a few seconds before submitting again.");
   }
 

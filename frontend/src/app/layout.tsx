@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Sora, Manrope, Inter } from "next/font/google";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { LiveAnnouncementBanner } from "@/components/layout/LiveAnnouncementBanner";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { PublicContentProvider } from "@/components/providers/PublicContentProvider";
 import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
@@ -35,6 +37,11 @@ export const metadata: Metadata = {
   title: {
     default: "EQ14 | Empower. Evolve. Execute.",
     template: "%s | EQ14",
+  },
+  icons: {
+    icon: [{ url: "/eq14.png", type: "image/png" }],
+    shortcut: "/eq14.png",
+    apple: "/eq14.png",
   },
   description: siteConfig.brandStatement,
   keywords: [
@@ -82,11 +89,14 @@ export default function RootLayout({
             __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
           }}
         />
-        <MotionProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </MotionProvider>
+        <PublicContentProvider>
+          <MotionProvider>
+            <Navbar />
+            <LiveAnnouncementBanner />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </MotionProvider>
+        </PublicContentProvider>
       </body>
     </html>
   );

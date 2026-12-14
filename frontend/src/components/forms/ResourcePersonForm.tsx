@@ -4,9 +4,9 @@ import React, { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send, Upload } from "lucide-react";
-import { siteConfig } from "@/data/siteConfig";
 import { resourcePersonSchema, ResourcePersonValues } from "@/lib/validations";
 import { cn } from "@/lib/utils";
+import { usePublicContent } from "../providers/PublicContentProvider";
 import {
   buildMailtoBody,
   fieldClass,
@@ -37,6 +37,7 @@ const RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 
 export function ResourcePersonForm() {
+  const { publicSettings } = usePublicContent();
   const [submitted, setSubmitted] = useState<ResourcePersonValues | null>(null);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [resumeError, setResumeError] = useState("");
@@ -72,7 +73,7 @@ export function ResourcePersonForm() {
   });
 
   const onSubmit = async (data: ResourcePersonValues) => {
-    if (honeypot.trim()) return;
+    if (publicSettings.enableHoneypot && honeypot.trim()) return;
     const file = resumeFile;
 
     if (!file) {
@@ -135,7 +136,7 @@ export function ResourcePersonForm() {
     return (
       <FormSuccessCard
         title="Resource person application prepared"
-        mailtoHref={`mailto:${siteConfig.contact.emailPlaceholder}?subject=${mailtoSubject}&body=${mailtoBody}`}
+        mailtoHref={`mailto:${publicSettings.contactEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}
         resetLabel="Submit another application"
         onReset={() => {
           setSubmitted(null);

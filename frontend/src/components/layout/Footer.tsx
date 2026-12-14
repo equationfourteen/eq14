@@ -1,11 +1,18 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { footerColumns } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { EQ14Logo } from "./EQ14Logo";
+import { usePublicContent } from "../providers/PublicContentProvider";
 
 export function Footer() {
+  const {
+    siteContent: { contact },
+  } = usePublicContent();
+
   return (
     <footer className="border-t border-white/10 bg-[#101B33] text-[#F4F6F9]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-12 lg:py-14">
@@ -15,25 +22,25 @@ export function Footer() {
             <ul className="mt-5 space-y-2 text-xs text-[#B4C0D3] sm:mt-6 sm:space-y-2.5 sm:text-sm">
               <li>
                 <a
-                  href={`mailto:${siteConfig.contact.emailPlaceholder}`}
+                  href={`mailto:${contact.email}`}
                   className="group inline-flex items-center gap-2 transition-colors duration-150 hover:text-[#FFCA20]"
                 >
                   <Mail strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#7F8FA8] group-hover:text-[#FFCA20]" />
-                  <span>{siteConfig.contact.emailPlaceholder}</span>
+                  <span>{contact.email}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, "")}`}
+                  href={`tel:${contact.phone.replace(/\s+/g, "")}`}
                   className="group inline-flex items-center gap-2 transition-colors duration-150 hover:text-[#FFCA20]"
                 >
                   <Phone strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#7F8FA8] group-hover:text-[#FFCA20]" />
-                  <span>{siteConfig.contact.phonePlaceholder}</span>
+                  <span>{contact.phone}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin strokeWidth={1.5} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7F8FA8]" />
-                <span>{siteConfig.contact.locationPlaceholder}</span>
+                <span>{contact.address}</span>
               </li>
             </ul>
 

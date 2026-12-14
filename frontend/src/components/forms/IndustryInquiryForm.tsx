@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
-import { siteConfig } from "@/data/siteConfig";
 import { industryInquirySchema, IndustryInquiryValues } from "@/lib/validations";
 import { cn } from "@/lib/utils";
+import { usePublicContent } from "../providers/PublicContentProvider";
 import {
   buildMailtoBody,
   fieldClass,
@@ -35,6 +35,7 @@ const EMPLOYEE_RANGES = [
 const TRAINING_MODES = ["Online", "Offline", "Hybrid"];
 
 export function IndustryInquiryForm() {
+  const { publicSettings } = usePublicContent();
   const [submitted, setSubmitted] = useState<IndustryInquiryValues | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [submitError, setSubmitError] = useState("");
@@ -65,7 +66,7 @@ export function IndustryInquiryForm() {
   });
 
   const onSubmit = async (data: IndustryInquiryValues) => {
-    if (honeypot.trim()) return;
+    if (publicSettings.enableHoneypot && honeypot.trim()) return;
     setSubmitError("");
     try {
       await sendInquiry({ type: "industry-inquiry", ...data });
@@ -103,7 +104,7 @@ export function IndustryInquiryForm() {
     return (
       <FormSuccessCard
         title="Industry inquiry prepared"
-        mailtoHref={`mailto:${siteConfig.contact.emailPlaceholder}?subject=${mailtoSubject}&body=${mailtoBody}`}
+        mailtoHref={`mailto:${publicSettings.contactEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}
         resetLabel="Submit another inquiry"
         onReset={() => {
           setSubmitted(null);

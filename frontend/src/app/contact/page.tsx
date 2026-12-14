@@ -1,8 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { siteConfig } from "@/data/siteConfig";
 import { ContactWorkspace } from "@/components/forms/ContactWorkspace";
+import { ContactDetailsCards } from "@/components/forms/ContactDetailsCards";
 import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
 
 export const metadata: Metadata = {
@@ -53,60 +52,7 @@ export default function ContactPage() {
           </ol>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
-          <a
-            href={`mailto:${siteConfig.contact.emailPlaceholder}`}
-            className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
-          >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
-              <Mail strokeWidth={1.5} className="h-4 w-4" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
-                Email
-              </span>
-              <span className="block truncate text-[13px] font-medium text-[#101B33]">
-                {siteConfig.contact.emailPlaceholder}
-              </span>
-            </span>
-          </a>
-
-          <a
-            href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, "")}`}
-            className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20]"
-          >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
-              <Phone strokeWidth={1.5} className="h-4 w-4" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
-                Phone
-              </span>
-              <span className="block truncate text-[13px] font-medium text-[#101B33]">
-                {siteConfig.contact.phonePlaceholder}
-              </span>
-            </span>
-          </a>
-
-          <a
-            href={`https://maps.google.com/?q=${encodeURIComponent(siteConfig.contact.locationPlaceholder)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-[#101B33]/10 bg-white px-4 py-3 transition-colors hover:border-[#FFCA20] sm:col-span-2 lg:col-span-1"
-          >
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFCA20]/18 text-[#8A6D2F]">
-              <MapPin strokeWidth={1.5} className="h-4 w-4" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#8B98AC] uppercase">
-                Address
-              </span>
-              <span className="block text-[13px] font-medium text-[#101B33]">
-                {siteConfig.contact.locationPlaceholder}
-              </span>
-            </span>
-          </a>
-        </div>
+        <ContactDetailsCards />
       </div>
     </>
   );

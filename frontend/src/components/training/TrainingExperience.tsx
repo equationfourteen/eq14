@@ -12,6 +12,7 @@ import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
+import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { cn } from "@/lib/utils";
 
 const SKILL_RINGS = [
@@ -293,6 +294,9 @@ export function TrainingExperience() {
 
       {/* EQ14 Idea to Execute: From Concept to Business Reality */}
       <IdeaToExecuteSection tone="training" />
+
+      {/* Dynamic Published Catalog from MySQL Admin */}
+      <LiveCatalogBand division="Corporate Training" />
     </div>
   );
 }

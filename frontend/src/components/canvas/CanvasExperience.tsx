@@ -11,6 +11,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { CanvasEventsSections } from "./CanvasEventsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
+import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { cn } from "@/lib/utils";
 
 const BLOCK_GUIDING_PROMPTS: Record<string, string> = {
@@ -454,6 +455,9 @@ export function CanvasExperience() {
         eyebrow="Engagement methodology"
         description="Select any stage to see how EQ14 moves canvas engagements from diagnostic assessment through sustained improvement."
       />
+
+      {/* Dynamic Published Catalog from MySQL Admin */}
+      <LiveCatalogBand division="Corporate Canvas" />
     </div>
   );
 }

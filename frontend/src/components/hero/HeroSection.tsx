@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { heroContent } from "@/data/home";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { MagneticButton } from "../animations/MagneticButton";
 import { TypewriterPhrases } from "./TypewriterPhrases";
+import { usePublicContent } from "../providers/PublicContentProvider";
 
 export function HeroSection() {
+  const {
+    siteContent: { hero },
+  } = usePublicContent();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
 
@@ -27,7 +30,7 @@ export function HeroSection() {
             : "h-11 w-auto justify-center px-5 text-sm"
         }
       >
-        Explore Corporate Training
+        {hero.primaryCtaLabel}
       </MagneticButton>
       <MagneticButton
         href="/corporate-canvas"
@@ -38,7 +41,7 @@ export function HeroSection() {
             : "h-11 w-auto justify-center px-5 text-sm"
         }
       >
-        Explore Corporate Canvas
+        {hero.secondaryCtaLabel}
       </MagneticButton>
     </>
   );
@@ -101,7 +104,7 @@ export function HeroSection() {
         <div className="my-auto max-w-2xl py-4 sm:py-8">
           <SplitTextReveal
             as="h1"
-            lines={heroContent.headlineLines}
+            lines={hero.headlineLines}
             immediate
             delay={0}
             stagger={0.05}
@@ -110,7 +113,7 @@ export function HeroSection() {
           />
 
           <p className="eq14-hero-rise mt-5 max-w-xl text-[15px] leading-relaxed text-[#D0DAE8] sm:mt-6 sm:text-lg sm:text-[#B4C0D3]">
-            {heroContent.supportingCopy}
+            {hero.supportingCopy}
           </p>
 
           <div className="eq14-hero-rise mt-8 hidden flex-wrap items-center gap-3 sm:flex">
