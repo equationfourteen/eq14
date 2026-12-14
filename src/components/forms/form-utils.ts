@@ -30,16 +30,60 @@ export const primaryButtonClass =
 export const secondaryButtonClass =
   "eq14-btn-hover inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#101B33]/15 px-4 text-sm font-medium text-[#101B33] transition-colors hover:border-[#FFCA20] hover:bg-[#F4F6F9] sm:h-11 sm:w-auto";
 
-export async function sendInquiry(payload: Record<string, unknown>) {
-  const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL;
-  if (webhookUrl) {
-    await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    return;
+const WEBHOOK_TIMEOUT_MS = 10_000;
+const MIN_SUBMIT_INTERVAL_MS = 10_000;
+let lastSubmissionAt = 0;
+
+function isAllowedEndpoint(rawUrl: string): boolean {
+  if (rawUrl.startsWith("/") && !rawUrl.startsWith("//")) return true;
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === "https:";
+  } catch {
+    return false;
   }
+}
+
+export async function sendInquiry(payload: Record<string, unknown>) {
+  const now = Date.now();
+  if (now - lastSubmissionAt < MIN_SUBMIT_INTERVAL_MS) {
+    throw new Error("Please wait a few seconds before submitting again.");
+  }
+
+  const webhookUrl = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL?.trim();
+  if (webhookUrl) {
+    if (!isAllowedEndpoint(webhookUrl)) {
+      throw new Error("Inquiry endpoint configuration is invalid.");
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Submission failed with status ${response.status}.`);
+      }
+
+      lastSubmissionAt = Date.now();
+      return;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        throw new Error("Request timed out. Please try again or email us directly.");
+      }
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  lastSubmissionAt = Date.now();
   await new Promise((resolve) => setTimeout(resolve, 350));
 }
 

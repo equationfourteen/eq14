@@ -1,12 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { heroContent } from "@/data/home";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { MagneticButton } from "../animations/MagneticButton";
 import { TypewriterPhrases } from "./TypewriterPhrases";
 
 export function HeroSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    if (videoRef.current && videoRef.current.readyState >= 2) {
+      setVideoReady(true);
+    }
+  }, []);
+
   const renderButtons = (mobile: boolean) => (
     <>
       <MagneticButton
@@ -38,7 +47,15 @@ export function HeroSection() {
     <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#101B33] pt-16 text-[#F4F6F9] md:min-h-dvh">
       {/* Cinematic Video Hero Backdrop */}
       <div className="pointer-events-none absolute inset-0">
+        {!videoReady && (
+          <div
+            aria-hidden="true"
+            className="eq14-skeleton-dark absolute inset-0"
+          />
+        )}
         <video
+          ref={videoRef}
+          onLoadedData={() => setVideoReady(true)}
           className="absolute inset-0 h-full w-full object-cover object-[72%_25%] opacity-85 sm:object-right sm:opacity-95"
           autoPlay
           muted

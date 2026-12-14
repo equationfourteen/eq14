@@ -78,7 +78,9 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-[#F4F6F9] text-[#202A39]">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
         />
         <MotionProvider>
           <Navbar />

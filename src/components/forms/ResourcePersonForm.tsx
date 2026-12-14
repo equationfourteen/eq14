@@ -19,6 +19,7 @@ import {
   Field,
   FormFooter,
   FormHeader,
+  FormHoneypot,
   FormSection,
   FormSuccessCard,
 } from "./FormPrimitives";
@@ -39,6 +40,8 @@ export function ResourcePersonForm() {
   const [submitted, setSubmitted] = useState<ResourcePersonValues | null>(null);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [resumeError, setResumeError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [submitError, setSubmitError] = useState("");
   const resumeInputRef = useRef<HTMLInputElement>(null);
 
   const {
@@ -69,6 +72,7 @@ export function ResourcePersonForm() {
   });
 
   const onSubmit = async (data: ResourcePersonValues) => {
+    if (honeypot.trim()) return;
     const file = resumeFile;
 
     if (!file) {
@@ -87,12 +91,19 @@ export function ResourcePersonForm() {
     }
 
     setResumeError("");
-    await sendInquiry({
-      type: "resource-person-application",
-      ...data,
-      resumeFileName: file.name,
-    });
-    setSubmitted(data);
+    setSubmitError("");
+    try {
+      await sendInquiry({
+        type: "resource-person-application",
+        ...data,
+        resumeFileName: file.name,
+      });
+      setSubmitted(data);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : "Unable to submit application. Please try again."
+      );
+    }
   };
 
   if (submitted) {
@@ -144,6 +155,11 @@ export function ResourcePersonForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className={formCardClass}>
+      <FormHoneypot
+        id="resource-company-website"
+        value={honeypot}
+        onChange={setHoneypot}
+      />
       <FormHeader
         eyebrow="Expert Registration"
         title="Apply as Resource Person"
@@ -458,7 +474,7 @@ export function ResourcePersonForm() {
         </div>
       </div>
 
-      <FormFooter note="Fields marked * are required.">
+      <FormFooter note="Fields marked * are required." error={submitError}>
         <button
           type="submit"
           disabled={isSubmitting}

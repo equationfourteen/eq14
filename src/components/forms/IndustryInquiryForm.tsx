@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { industryInquirySchema, IndustryInquiryValues } from "@/lib/validations";
+import { cn } from "@/lib/utils";
 import {
   buildMailtoBody,
   fieldClass,
@@ -18,6 +19,7 @@ import {
   Field,
   FormFooter,
   FormHeader,
+  FormHoneypot,
   FormSection,
   FormSuccessCard,
 } from "./FormPrimitives";
@@ -34,6 +36,8 @@ const TRAINING_MODES = ["Online", "Offline", "Hybrid"];
 
 export function IndustryInquiryForm() {
   const [submitted, setSubmitted] = useState<IndustryInquiryValues | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [submitError, setSubmitError] = useState("");
 
   const {
     register,
@@ -61,8 +65,16 @@ export function IndustryInquiryForm() {
   });
 
   const onSubmit = async (data: IndustryInquiryValues) => {
-    await sendInquiry({ type: "industry-inquiry", ...data });
-    setSubmitted(data);
+    if (honeypot.trim()) return;
+    setSubmitError("");
+    try {
+      await sendInquiry({ type: "industry-inquiry", ...data });
+      setSubmitted(data);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : "Unable to submit inquiry. Please try again."
+      );
+    }
   };
 
   if (submitted) {
@@ -108,14 +120,23 @@ export function IndustryInquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className={formCardClass}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className={cn(formCardClass, "h-auto lg:h-full")}
+    >
+      <FormHoneypot
+        id="industry-company-website"
+        value={honeypot}
+        onChange={setHoneypot}
+      />
       <FormHeader
         eyebrow="Corporate Training"
         title="Share your Training requirements"
         description="Share your training requirements and our team will design a program around your goals."
       />
 
-      <div className="flex-1 px-5 pt-6 pb-7 sm:px-9 sm:pt-7">
+      <div className="px-5 pt-5 pb-4 sm:px-9 sm:pt-7 sm:pb-6 lg:flex-1">
         <div className="space-y-6 sm:space-y-7">
           <FormSection index="01" title="Your contact details" hint="Required">
             <Field
@@ -127,6 +148,7 @@ export function IndustryInquiryForm() {
               <input
                 id="industry-fullName"
                 type="text"
+                autoComplete="name"
                 placeholder="Your full name"
                 {...register("fullName")}
                 className={fieldClass(Boolean(errors.fullName))}
@@ -142,6 +164,7 @@ export function IndustryInquiryForm() {
               <input
                 id="industry-company"
                 type="text"
+                autoComplete="organization"
                 placeholder="Organization name"
                 {...register("company")}
                 className={fieldClass(Boolean(errors.company))}
@@ -157,6 +180,8 @@ export function IndustryInquiryForm() {
               <input
                 id="industry-email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 placeholder="name@company.com"
                 {...register("email")}
                 className={fieldClass(Boolean(errors.email))}
@@ -172,6 +197,8 @@ export function IndustryInquiryForm() {
               <input
                 id="industry-phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 placeholder="+91 98765 43210"
                 {...register("phone")}
                 className={fieldClass(Boolean(errors.phone))}
@@ -187,6 +214,7 @@ export function IndustryInquiryForm() {
               <input
                 id="industry-designation"
                 type="text"
+                autoComplete="organization-title"
                 placeholder="e.g., HR Director, L&D Head"
                 {...register("designation")}
                 className={fieldClass(Boolean(errors.designation))}
@@ -307,7 +335,7 @@ export function IndustryInquiryForm() {
                 id="industry-expectedDate"
                 type="date"
                 {...register("expectedDate")}
-                className={fieldClass(Boolean(errors.expectedDate))}
+                className={`${fieldClass(Boolean(errors.expectedDate))} min-w-0 max-w-full appearance-none`}
               />
             </Field>
 
@@ -334,17 +362,17 @@ export function IndustryInquiryForm() {
             >
               <textarea
                 id="industry-message"
-                rows={4}
+                rows={3}
                 placeholder="Share any additional context, audience details, or goals"
                 {...register("message")}
-                className={fieldClass(Boolean(errors.message))}
+                className={cn(fieldClass(Boolean(errors.message)), "sm:min-h-[104px]")}
               />
             </Field>
           </FormSection>
         </div>
       </div>
 
-      <FormFooter note="Fields marked * are required.">
+      <FormFooter note="Fields marked * are required." error={submitError}>
         <button
           type="submit"
           disabled={isSubmitting}

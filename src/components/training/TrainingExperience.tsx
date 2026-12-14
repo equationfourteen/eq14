@@ -37,97 +37,128 @@ export function TrainingExperience() {
   return (
     <div className="bg-[#F7F8FC] text-[#202A39]">
       {/* 1. Vibrant Human-Centric Training Hero */}
-      <section className="texture-training-dots relative flex min-h-svh flex-col justify-center overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-12 md:min-h-dvh">
+      <section className="texture-training-dots relative flex min-h-svh flex-col overflow-hidden pt-16 md:min-h-dvh lg:justify-center lg:pt-24 lg:pb-12">
+        {/* Mobile-only Backdrop Image + Dark Cinema Fade Scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full opacity-20 blur-3xl"
+          className="pointer-events-none absolute inset-0 lg:hidden"
+        >
+          <Image
+            src="/images/training-workshop.webp"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            decoding="sync"
+            sizes="100vw"
+            className="object-cover object-[55%_center]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(10,14,23,0.82) 0%, rgba(10,14,23,0.58) 45%, rgba(10,14,23,0.78) 78%, rgba(10,14,23,0.94) 100%)",
+            }}
+          />
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 hidden h-[440px] w-[440px] rounded-full opacity-20 blur-3xl lg:block"
           style={{ background: "radial-gradient(circle, #367DEB 0%, transparent 70%)" }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/4 h-[320px] w-[320px] rounded-full opacity-15 blur-3xl"
+          className="pointer-events-none absolute bottom-0 left-1/4 hidden h-[320px] w-[320px] rounded-full opacity-15 blur-3xl lg:block"
           style={{ background: "radial-gradient(circle, #F29A38 0%, transparent 70%)" }}
         />
 
-        <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#244F91]/20 bg-white px-2.5 py-1 text-[11px] font-medium text-[#244F91] sm:mb-4 sm:px-3 sm:py-1.5 sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFCA20] sm:h-2 sm:w-2" />
-              <span>Division 01 · EQ14 Corporate Training</span>
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-3 pb-7 sm:px-8 sm:pt-5 sm:pb-10 lg:my-auto lg:grid lg:flex-none lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-0">
+          <div className="flex flex-1 flex-col justify-between lg:col-span-6 lg:block">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[#244F91]/20 bg-white px-2.5 py-1 text-[11px] font-medium text-[#244F91] shadow-xs sm:px-3 sm:py-1.5 sm:text-xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFCA20] sm:h-2 sm:w-2" />
+                <span>Division 01 · EQ14 Corporate Training</span>
+              </div>
             </div>
 
-            <SplitTextReveal
-              as="h1"
-              lines={corporateTrainingData.hero.headlineLines}
-              immediate
-              className="eq14-hero-title text-[#202A39]"
-            />
+            <div className="my-auto py-2 lg:my-0 lg:mt-4 lg:py-0">
+              <SplitTextReveal
+                as="h1"
+                lines={corporateTrainingData.hero.headlineLines}
+                immediate
+                lineClassName="mt-2 first:mt-0 lg:mt-0"
+                className="font-[family-name:var(--font-sora)] text-[clamp(2.5rem,11vw,3.65rem)] font-medium leading-[1.05] tracking-[-0.028em] text-white lg:text-[clamp(1.75rem,4.4vw,4rem)] lg:leading-[1.08] lg:text-[#202A39]"
+              />
 
-            <p className="mt-3.5 max-w-lg text-xs leading-relaxed text-[#435066] sm:mt-5 sm:text-lg">
-              {corporateTrainingData.hero.supportingCopy}
-            </p>
+              <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-[#E2E8F0] sm:text-base lg:mt-5 lg:text-lg lg:text-[#435066]">
+                {corporateTrainingData.hero.supportingCopy}
+              </p>
+            </div>
 
-            <div className="mt-5 grid grid-cols-3 gap-2 border-t border-[#244F91]/12 pt-5 sm:mt-8 sm:gap-4 sm:pt-6">
-              {SKILL_RINGS.map((ring, idx) => (
-                <div key={ring.label} className="flex items-center gap-2 sm:gap-3">
-                  <svg viewBox="0 0 44 44" className="h-8 w-8 shrink-0 -rotate-90 sm:h-11 sm:w-11">
-                    <circle
-                      cx="22"
-                      cy="22"
-                      r="17"
-                      fill="none"
-                      stroke="#E2E8F0"
-                      strokeWidth="3.5"
-                    />
-                    <motion.circle
-                      cx="22"
-                      cy="22"
-                      r="17"
-                      fill="none"
-                      stroke={ring.accent}
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeDasharray={106.8}
-                      initial={reducedMotion ? false : { strokeDashoffset: 106.8 }}
-                      animate={{ strokeDashoffset: 106.8 * (1 - ring.pct / 100) }}
-                      transition={{ duration: 0.7, delay: 0.2 + idx * 0.1, ease: EQ14_EASE.executive }}
-                    />
-                  </svg>
-                  <div className="min-w-0">
-                    <div className="truncate text-[11px] font-semibold text-[#202A39] sm:text-xs">
-                      {ring.label}
+            <div className="flex flex-col gap-3 lg:mt-8 lg:block">
+              <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#244F91]/15 bg-white/95 p-2.5 shadow-sm sm:gap-4 sm:p-3.5 lg:rounded-none lg:border-0 lg:border-t lg:border-[#244F91]/12 lg:bg-transparent lg:p-0 lg:pt-6 lg:shadow-none">
+                {SKILL_RINGS.map((ring, idx) => (
+                  <div key={ring.label} className="flex items-center gap-1.5 sm:gap-3">
+                    <svg viewBox="0 0 44 44" className="h-7 w-7 shrink-0 -rotate-90 sm:h-11 sm:w-11">
+                      <circle
+                        cx="22"
+                        cy="22"
+                        r="17"
+                        fill="none"
+                        stroke="#E2E8F0"
+                        strokeWidth="3.5"
+                      />
+                      <motion.circle
+                        cx="22"
+                        cy="22"
+                        r="17"
+                        fill="none"
+                        stroke={ring.accent}
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        strokeDasharray={106.8}
+                        initial={reducedMotion ? false : { strokeDashoffset: 106.8 }}
+                        animate={{ strokeDashoffset: 106.8 * (1 - ring.pct / 100) }}
+                        transition={{ duration: 0.7, delay: 0.2 + idx * 0.1, ease: EQ14_EASE.executive }}
+                      />
+                    </svg>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-semibold leading-tight text-[#202A39] sm:text-xs">
+                        {ring.label}
+                      </div>
+                      <div className="text-[9.5px] text-[#66748A] sm:text-[11px]">Core track</div>
                     </div>
-                    <div className="text-[10px] text-[#66748A] sm:text-[11px]">Core track</div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-              {corporateTrainingExtendedData.tracks.map((track) => {
-                const active = track.id === activeTrackId;
-                return (
-                  <button
-                    key={track.id}
-                    type="button"
-                    onClick={() => handleSelectTrack(track.id)}
-                    className={cn(
-                      "inline-flex h-11 items-center justify-center rounded-lg border px-3 text-[11px] font-medium transition-colors sm:px-5 sm:text-sm",
-                      active
-                        ? "border-[#244F91] bg-[#244F91] text-white"
-                        : "border-[#244F91]/25 bg-white text-[#244F91] hover:border-[#244F91]"
-                    )}
-                  >
-                    <span className="truncate">
-                      {track.number}. {track.title}
-                    </span>
-                  </button>
-                );
-              })}
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8">
+                {corporateTrainingExtendedData.tracks.map((track) => {
+                  const active = track.id === activeTrackId;
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => handleSelectTrack(track.id)}
+                      className={cn(
+                        "inline-flex h-11 w-full items-center justify-center rounded-lg border px-4 text-center text-[13px] font-medium transition-colors sm:w-auto sm:px-5 sm:text-sm",
+                        active
+                          ? "border-[#244F91] bg-[#244F91] text-white"
+                          : "border-[#244F91]/25 bg-white text-[#244F91] hover:border-[#244F91]"
+                      )}
+                    >
+                      <span>
+                        {track.number}. {track.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="hidden lg:block lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
               <div className="relative aspect-[16/10] w-full">
                 <Image

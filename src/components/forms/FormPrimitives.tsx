@@ -116,17 +116,53 @@ export function FormSection({ index, title, hint, children }: FormSectionProps) 
 interface FormFooterProps {
   note: string;
   noteIcon?: React.ReactNode;
+  error?: string;
   children: React.ReactNode;
 }
 
-export function FormFooter({ note, noteIcon, children }: FormFooterProps) {
+export function FormFooter({ note, noteIcon, error, children }: FormFooterProps) {
   return (
-    <div className="flex flex-col gap-3 border-t border-[#101B33]/10 bg-[#FFCA20]/8 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-6">
-      <p className="flex items-center gap-2 text-[11px] leading-relaxed text-[#5B6A80] sm:text-xs">
-        {noteIcon}
-        <span>{note}</span>
-      </p>
-      {children}
+    <div className="border-t border-[#101B33]/10 bg-[#FFCA20]/8 px-5 py-5 sm:px-9 sm:py-6">
+      {error && (
+        <p
+          role="alert"
+          className="mb-3 rounded-lg border border-[#B83A3A]/30 bg-[#B83A3A]/10 px-3 py-2 text-xs font-medium text-[#9A2B2B]"
+        >
+          {error}
+        </p>
+      )}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-2 text-[11px] leading-relaxed text-[#5B6A80] sm:text-xs">
+          {noteIcon}
+          <span>{note}</span>
+        </p>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function FormHoneypot({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div aria-hidden="true" className="sr-only">
+      <label htmlFor={id}>Leave this field empty</label>
+      <input
+        id={id}
+        name="companyWebsite"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarDays, Send } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { eventPlanningSchema, EventPlanningValues } from "@/lib/validations";
+import { cn } from "@/lib/utils";
 import {
   buildMailtoBody,
   fieldClass,
@@ -18,6 +19,7 @@ import {
   Field,
   FormFooter,
   FormHeader,
+  FormHoneypot,
   FormSection,
   FormSuccessCard,
 } from "./FormPrimitives";
@@ -51,6 +53,8 @@ const BUDGET_RANGES = [
 
 export function EventPlanningForm() {
   const [submitted, setSubmitted] = useState<EventPlanningValues | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [submitError, setSubmitError] = useState("");
 
   const {
     register,
@@ -76,8 +80,16 @@ export function EventPlanningForm() {
   });
 
   const onSubmit = async (data: EventPlanningValues) => {
-    await sendInquiry({ type: "event-planning", ...data });
-    setSubmitted(data);
+    if (honeypot.trim()) return;
+    setSubmitError("");
+    try {
+      await sendInquiry({ type: "event-planning", ...data });
+      setSubmitted(data);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : "Unable to submit event inquiry. Please try again."
+      );
+    }
   };
 
   if (submitted) {
@@ -122,14 +134,23 @@ export function EventPlanningForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className={formCardClass}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className={cn(formCardClass, "h-auto lg:h-full")}
+    >
+      <FormHoneypot
+        id="event-company-website"
+        value={honeypot}
+        onChange={setHoneypot}
+      />
       <FormHeader
         eyebrow="Corporate Canvas Events"
         title="Plan Your Event"
         description="Share your event vision and our team will craft a tailored experience for your organization."
       />
 
-      <div className="flex-1 px-5 pt-6 pb-7 sm:px-9 sm:pt-7">
+      <div className="px-5 pt-5 pb-4 sm:px-9 sm:pt-7 sm:pb-6 lg:flex-1">
         <div className="space-y-6 sm:space-y-7">
           <FormSection index="01" title="Your contact details" hint="Required">
             <Field
@@ -141,6 +162,7 @@ export function EventPlanningForm() {
               <input
                 id="event-fullName"
                 type="text"
+                autoComplete="name"
                 placeholder="Your full name"
                 {...register("fullName")}
                 className={fieldClass(Boolean(errors.fullName))}
@@ -156,6 +178,7 @@ export function EventPlanningForm() {
               <input
                 id="event-company"
                 type="text"
+                autoComplete="organization"
                 placeholder="Organization name"
                 {...register("company")}
                 className={fieldClass(Boolean(errors.company))}
@@ -171,6 +194,8 @@ export function EventPlanningForm() {
               <input
                 id="event-email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 placeholder="name@company.com"
                 {...register("email")}
                 className={fieldClass(Boolean(errors.email))}
@@ -186,6 +211,8 @@ export function EventPlanningForm() {
               <input
                 id="event-phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 placeholder="+91 ..."
                 {...register("phone")}
                 className={fieldClass(Boolean(errors.phone))}
@@ -201,6 +228,7 @@ export function EventPlanningForm() {
               <input
                 id="event-designation"
                 type="text"
+                autoComplete="organization-title"
                 placeholder="Your role"
                 {...register("designation")}
                 className={fieldClass(Boolean(errors.designation))}
@@ -259,7 +287,7 @@ export function EventPlanningForm() {
                 id="event-date"
                 type="date"
                 {...register("preferredDate")}
-                className={fieldClass(Boolean(errors.preferredDate))}
+                className={`${fieldClass(Boolean(errors.preferredDate))} min-w-0 max-w-full appearance-none`}
               />
             </Field>
 
@@ -322,10 +350,10 @@ export function EventPlanningForm() {
             >
               <textarea
                 id="event-message"
-                rows={4}
+                rows={3}
                 placeholder="Tell us about the event objective, audience, theme, and any specific requirements..."
                 {...register("message")}
-                className={fieldClass(Boolean(errors.message))}
+                className={cn(fieldClass(Boolean(errors.message)), "sm:min-h-[104px]")}
               />
             </Field>
           </FormSection>
@@ -334,6 +362,7 @@ export function EventPlanningForm() {
 
       <FormFooter
         note="Fields marked * are required."
+        error={submitError}
         noteIcon={
           <CalendarDays strokeWidth={1.5} className="h-4 w-4 text-[#8A6D2F]" />
         }
