@@ -260,7 +260,7 @@ export function TrainingExperience() {
         </div>
       </section>
 
-      {/* EQ14 Idea to Execute: From Concept to Business Reality. */}
+      {/* EQ14 Idea to Execute: From Concept to Business Reality */}
       <IdeaToExecuteSection tone="training" />
     </div>
   );
