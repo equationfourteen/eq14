@@ -43,9 +43,9 @@ export const corporateTrainingData = {
   },
   hero: {
     headlineLines: [
-      "Develop People.",
-      "Build Potential.",
-      "Drive Performance.",
+      "Develop People",
+      "Build Potential",
+      "Drive Performance",
     ],
     supportingCopy:
       "Transform workplace capabilities through professional corporate training, leadership development and future-ready learning experiences.",
