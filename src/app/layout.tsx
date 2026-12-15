@@ -3,6 +3,7 @@ import { Sora, Manrope, Inter } from "next/font/google";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { LiveAnnouncementBanner } from "@/components/layout/LiveAnnouncementBanner";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { PublicContentProvider } from "@/components/providers/PublicContentProvider";
 import { siteConfig } from "@/data/siteConfig";
@@ -95,6 +96,7 @@ export default function RootLayout({
             <LiveAnnouncementBanner />
             <main className="flex-1">{children}</main>
             <Footer />
+            <WhatsAppFloat />
           </MotionProvider>
         </PublicContentProvider>
       </body>
