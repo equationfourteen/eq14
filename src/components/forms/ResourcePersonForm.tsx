@@ -434,7 +434,7 @@ export function ResourcePersonForm() {
                   <span className="block truncate text-[13px] font-medium text-[#202A39]">
                     {resumeFile?.name || "Choose a file"}
                   </span>
-                  <span className="block text-[11px] text-[#8B98AC]">
+                  <span className="block text-[11px] text-[#5B6A80]">
                     PDF or Word document, up to 5 MB
                   </span>
                 </span>

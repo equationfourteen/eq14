@@ -36,7 +36,7 @@ export function SectionHeader({
       <p
         className={cn(
           "mb-2 flex items-center gap-2 text-xs font-medium sm:mb-3 sm:text-[13px]",
-          dark ? "text-[#7F8FA8]" : "text-[#66748A]",
+          dark ? "text-[#7F8FA8]" : "text-[#58667B]",
           isCentered && "justify-center"
         )}
       >

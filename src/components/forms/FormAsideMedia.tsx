@@ -15,6 +15,7 @@ export function FormAsideMedia({
   className,
   imgClassName,
   intent: forcedIntent,
+  fill = false,
 }: FormAsideMediaProps) {
   const detectedIntent = useFormIntent();
   const intent = forcedIntent ?? detectedIntent;
@@ -23,24 +24,27 @@ export function FormAsideMedia({
   if (intent === "resource") return null;
 
   const isEvent = intent === "event";
+  const src = isEvent ? "/plan-event.webp" : "/corporate_training.webp";
+  const alt = isEvent
+    ? "Do you want to experience more? EQ14 event planning overview"
+    : "Do you know your training needs? EQ14 corporate training programme overview";
 
   return (
     <figure
-      className={`overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_22px_55px_-32px_rgba(16,27,51,0.55)] ${className ?? ""}`}
+      className={`overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_22px_55px_-32px_rgba(16,27,51,0.55)] ${fill ? "relative" : ""} ${className ?? ""}`}
     >
-      {isEvent ? (
+      {fill ? (
         <Image
-          src="/plan_event.png"
-          alt="Do you want to experience more? EQ14 event planning overview"
-          width={1752}
-          height={2336}
+          src={src}
+          alt={alt}
+          fill
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
-          className={imgClassName ?? "h-auto w-full"}
+          className={imgClassName ?? "object-cover object-[50%_46%]"}
         />
       ) : (
         <Image
-          src="/corporate_training.webp"
-          alt="Do you know your training needs? EQ14 corporate training programme overview"
+          src={src}
+          alt={alt}
           width={900}
           height={1574}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"

@@ -634,37 +634,6 @@ export const corporateCanvasData = {
   ],
 };
 
-export const otherEQ14Capabilities = [
-  {
-    index: "01",
-    title: "Business Consulting",
-    summary:
-      "Market research, competitor analysis, feasibility studies, and growth advisory for executive decision-makers.",
-    href: "/corporate-canvas",
-  },
-  {
-    index: "02",
-    title: "Events & Experiences",
-    summary:
-      "Curated corporate conferences, leadership summits, innovation hackathons, and executive roundtables.",
-    href: "/events",
-  },
-  {
-    index: "03",
-    title: "EQ14 FutureLab",
-    summary:
-      "Applied research into emerging technologies, future-of-work shifts, and practical AI readiness.",
-    href: "/innovation",
-  },
-  {
-    index: "04",
-    title: "Business Intelligence",
-    summary:
-      "KPI architectures, executive reporting dashboards, and commercial performance analytics.",
-    href: "/strategy",
-  },
-];
-
 
 export interface TrainingPracticeTrack {
   id: string;

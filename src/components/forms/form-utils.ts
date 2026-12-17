@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { getOrCreateVisitorSessionId } from "@/lib/visitorSession";
 
 export const formLabelClass =
   "flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#48566B] sm:text-[11px]";
@@ -10,7 +11,7 @@ export const formErrorClass =
 
 export function fieldClass(hasError: boolean) {
   return cn(
-    "mt-2 min-h-[46px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#202A39] shadow-[0_1px_2px_rgba(16,27,51,0.05)] transition-[border-color,box-shadow] duration-150 placeholder:text-[#93A0B4] hover:border-[#B9C6D8] focus:outline-none focus:ring-4 sm:min-h-0",
+    "mt-2 min-h-[46px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#202A39] shadow-[0_1px_2px_rgba(16,27,51,0.05)] transition-[border-color,box-shadow] duration-150 placeholder:text-[#66748A] hover:border-[#B9C6D8] focus:outline-2 focus:outline-transparent focus:ring-4 sm:min-h-0",
     hasError
       ? "border-[#B83A3A] focus:border-[#B83A3A] focus:ring-[#B83A3A]/15"
       : "border-[#D7DEE8] focus:border-[#FFCA20] focus:ring-[#FFCA20]/25"
@@ -70,10 +71,14 @@ export async function sendInquiry(payload: Record<string, unknown>) {
     const timer = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
 
     try {
+      const sessionId = getOrCreateVisitorSessionId();
       const response = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          ...payload,
+          ...(sessionId ? { sessionId } : {}),
+        }),
         signal: controller.signal,
       });
 

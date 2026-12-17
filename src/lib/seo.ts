@@ -1,0 +1,351 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/data/siteConfig";
+import seoOverridesJson from "@/data/seo-overrides.json";
+
+interface SeoOverrideKeyword {
+  keyword: string;
+  status?: string;
+}
+
+interface SeoOverridePage {
+  path: string;
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  indexable?: boolean;
+  follow?: boolean;
+  priority?: number;
+  changeFrequency?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  keywords?: SeoOverrideKeyword[];
+}
+
+interface SeoOverridesShape {
+  pages?: SeoOverridePage[];
+  aeo?: {
+    organization?: {
+      name?: string;
+      legalName?: string;
+      slogan?: string;
+      description?: string;
+      email?: string;
+      phone?: string;
+      streetAddress?: string;
+      addressLocality?: string;
+      addressCountry?: string;
+    };
+  };
+}
+
+const seoOverrides = seoOverridesJson as SeoOverridesShape;
+
+export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
+export const WEBSITE_ID = `${siteConfig.url}/#website`;
+export const LOGO_ID = `${siteConfig.url}/#logo`;
+
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/canvas-events-hero.jpg",
+  width: 1344,
+  height: 756,
+  alt: "EQ14 — Corporate Growth, Learning, Innovation & Execution",
+} as const;
+
+export const TRAINING_OG_IMAGE = {
+  url: "/images/training-workshop.webp",
+  width: 1280,
+  height: 714,
+  alt: "EQ14 Corporate Training — Leadership & Workforce Development Workshop",
+} as const;
+
+export const CANVAS_OG_IMAGE = {
+  url: "/images/canvas-events-hero.jpg",
+  width: 1344,
+  height: 756,
+  alt: "EQ14 Corporate Canvas — Corporate Events, Retreats & Strategic Frameworks",
+} as const;
+
+export function normalizeTrailingSlashPath(path: string): string {
+  if (!path || path === "/") return "/";
+  const trimmed = path.startsWith("/") ? path : `/${path}`;
+  return trimmed.endsWith("/") ? trimmed : `${trimmed}/`;
+}
+
+export function absoluteUrl(path: string): string {
+  return `${siteConfig.url}${normalizeTrailingSlashPath(path)}`;
+}
+
+export interface PageMetadataInput {
+  title: string;
+  description: string;
+  path: string;
+  absoluteTitle?: string;
+  keywords?: string[];
+  image?: {
+    url: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  absoluteTitle,
+  keywords,
+  image = DEFAULT_OG_IMAGE,
+}: PageMetadataInput): Metadata {
+  const canonicalPath = normalizeTrailingSlashPath(path);
+  const canonicalUrl = absoluteUrl(canonicalPath);
+  const overridePage = (seoOverrides.pages ?? []).find(
+    (p) => normalizeTrailingSlashPath(p.path) === canonicalPath
+  );
+
+  const effectiveTitle = overridePage?.title?.trim() || title;
+  const effectiveDescription = overridePage?.description?.trim() || description;
+  const overrideActiveKeywords = (overridePage?.keywords ?? [])
+    .filter((k) => k.status !== "paused" && k.keyword?.trim())
+    .map((k) => k.keyword.trim());
+  const effectiveKeywords =
+    overrideActiveKeywords.length > 0 ? overrideActiveKeywords : keywords;
+  const effectiveImage = overridePage?.ogImage?.trim()
+    ? { ...image, url: overridePage.ogImage.trim() }
+    : image;
+
+  const isRootAbsolute = Boolean(overridePage?.title?.includes(siteConfig.name)) || Boolean(absoluteTitle);
+  const socialTitle =
+    overridePage?.ogTitle?.trim() ||
+    (isRootAbsolute ? (overridePage?.title?.trim() || absoluteTitle || effectiveTitle) : `${effectiveTitle} | ${siteConfig.name}`);
+  const socialDescription = overridePage?.ogDescription?.trim() || effectiveDescription;
+
+  return {
+    title: isRootAbsolute
+      ? { absolute: overridePage?.title?.trim() || absoluteTitle || effectiveTitle }
+      : effectiveTitle,
+    description: effectiveDescription,
+    ...(effectiveKeywords ? { keywords: effectiveKeywords } : {}),
+    ...(overridePage && (overridePage.indexable === false || overridePage.follow === false)
+      ? {
+          robots: {
+            index: overridePage.indexable !== false,
+            follow: overridePage.follow !== false,
+          },
+        }
+      : {}),
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: socialTitle,
+      description: socialDescription,
+      type: "website",
+      siteName: siteConfig.name,
+      url: canonicalUrl,
+      images: [effectiveImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description: socialDescription,
+      images: [effectiveImage.url],
+    },
+  };
+}
+
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function buildRootSchemaGraph() {
+  const orgOverride = seoOverrides.aeo?.organization;
+  const orgName = orgOverride?.name?.trim() || siteConfig.name;
+  const orgLegalName = orgOverride?.legalName?.trim() || siteConfig.legalName;
+  const orgSlogan = orgOverride?.slogan?.trim() || siteConfig.primaryTagline;
+  const orgDesc = orgOverride?.description?.trim() || siteConfig.brandStatement;
+  const orgEmail = orgOverride?.email?.trim() || siteConfig.contact.emailPlaceholder;
+  const orgPhone = orgOverride?.phone?.trim() || siteConfig.contact.phonePlaceholder;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: orgName,
+        legalName: orgLegalName,
+        url: `${siteConfig.url}/`,
+        logo: {
+          "@type": "ImageObject",
+          "@id": LOGO_ID,
+          url: `${siteConfig.url}/eq14.png`,
+          width: 850,
+          height: 724,
+          caption: orgName,
+        },
+        description: orgDesc,
+        slogan: orgSlogan,
+        email: orgEmail,
+        telephone: orgPhone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: orgOverride?.streetAddress?.trim() || "EQ 14, Scheme No. 140",
+          addressLocality: orgOverride?.addressLocality?.trim() || "Indore",
+          addressCountry: orgOverride?.addressCountry?.trim() || "IN",
+        },
+        areaServed: [
+          { "@type": "Country", name: "India" },
+          { "@type": "Place", name: "International" },
+        ],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            email: orgEmail,
+            telephone: orgPhone,
+            areaServed: "IN",
+            availableLanguage: ["English"],
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: `${siteConfig.url}/`,
+        name: orgName,
+        description: orgDesc,
+        publisher: { "@id": ORGANIZATION_ID },
+        inLanguage: "en",
+      },
+    ],
+  };
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export function buildBreadcrumbSchema(pagePath: string, items: BreadcrumbItem[]) {
+  const pageUrl = absoluteUrl(pagePath);
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export interface WebPageSchemaInput {
+  path: string;
+  name: string;
+  description: string;
+  type?: "WebPage" | "ContactPage";
+  hasBreadcrumb?: boolean;
+}
+
+export function buildWebPageSchema({
+  path,
+  name,
+  description,
+  type = "WebPage",
+  hasBreadcrumb = false,
+}: WebPageSchemaInput) {
+  const url = absoluteUrl(path);
+  return {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORGANIZATION_ID },
+    inLanguage: "en",
+    ...(hasBreadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+  };
+}
+
+export interface ServiceSchemaInput {
+  path: string;
+  idFragment: string;
+  name: string;
+  serviceType: string;
+  description: string;
+}
+
+export function buildServiceSchema({
+  path,
+  idFragment,
+  name,
+  serviceType,
+  description,
+}: ServiceSchemaInput) {
+  const url = absoluteUrl(path);
+  return {
+    "@type": "Service",
+    "@id": `${url}#${idFragment}`,
+    name,
+    serviceType,
+    description,
+    url,
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "International" },
+    ],
+  };
+}
+
+export interface ItemListEntry {
+  name: string;
+  description?: string;
+}
+
+export function buildItemListSchema(
+  path: string,
+  idFragment: string,
+  name: string,
+  items: ItemListEntry[]
+) {
+  const url = absoluteUrl(path);
+  return {
+    "@type": "ItemList",
+    "@id": `${url}#${idFragment}`,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      ...(item.description ? { description: item.description } : {}),
+    })),
+  };
+}
+
+export interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+export function buildFaqPageSchema(path: string, items: readonly FaqSchemaItem[]) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}

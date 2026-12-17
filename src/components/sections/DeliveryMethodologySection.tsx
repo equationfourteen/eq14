@@ -1,10 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { corporateTrainingData } from "@/data/divisions";
-import { EQ14_EASE } from "@/lib/animations";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 type MethodologyTone = "training" | "canvas";
@@ -12,13 +9,13 @@ type MethodologyTone = "training" | "canvas";
 const TONE_STYLES = {
   training: {
     section: "bg-[#244F91]",
-    eyebrow: "text-[#F29A38]",
+    eyebrow: "text-[#FFCA20]",
     stageActive: "border-[#F29A38] bg-white text-[#202A39]",
     stageIdle: "border-white/15 bg-white/6 text-white hover:bg-white/12",
     stageNumberActive: "text-[#F29A38]",
     stageNumberIdle: "text-white/70",
     detail: "border-white/15 bg-[#1B3C70]",
-    detailLabel: "text-[#F29A38]",
+    detailLabel: "text-[#FFCA20]",
     bullet: "bg-[#F29A38]",
     output: "border-white/15 bg-white/10",
   },
@@ -50,9 +47,7 @@ export function DeliveryMethodologySection({
   description = "Select any stage in the training cycle to inspect how EQ14 ensures classroom learning converts into workplace performance.",
 }: DeliveryMethodologySectionProps) {
   const [activeMethodIdx, setActiveMethodIdx] = useState(0);
-  const reducedMotion = useReducedMotion();
   const styles = TONE_STYLES[tone];
-  const activeMethod = corporateTrainingData.methodology[activeMethodIdx];
 
   return (
     <section
@@ -79,13 +74,21 @@ export function DeliveryMethodologySection({
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-5">
+        <div
+          role="tablist"
+          aria-label="Delivery methodology stages"
+          className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-5"
+        >
           {corporateTrainingData.methodology.map((m, idx) => {
             const active = idx === activeMethodIdx;
             return (
               <button
                 key={m.step}
+                id={`${id}-tab-${m.step}`}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`${id}-panel-${m.step}`}
                 onClick={() => setActiveMethodIdx(idx)}
                 className={cn(
                   "flex min-h-[60px] flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150 last:col-span-2 sm:last:col-span-1",
@@ -108,59 +111,66 @@ export function DeliveryMethodologySection({
           })}
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeMethod.step}
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-            className={cn(
-              "mt-6 grid grid-cols-1 gap-6 rounded-2xl border p-6 sm:p-8 lg:grid-cols-12",
-              styles.detail
-            )}
-          >
-            <div className="lg:col-span-6">
-              <div className={cn("text-xs font-medium", styles.detailLabel)}>
-                Stage {activeMethod.step} · {activeMethod.title}
+        {corporateTrainingData.methodology.map((m, idx) => {
+          const isActive = idx === activeMethodIdx;
+          return (
+            <div
+              key={m.step}
+              role="tabpanel"
+              id={`${id}-panel-${m.step}`}
+              aria-labelledby={`${id}-tab-${m.step}`}
+              hidden={!isActive}
+              className={
+                isActive
+                  ? cn(
+                      "mt-6 grid grid-cols-1 gap-6 rounded-2xl border p-6 transition-opacity duration-200 sm:p-8 lg:grid-cols-12",
+                      styles.detail
+                    )
+                  : "hidden"
+              }
+            >
+              <div className="lg:col-span-6">
+                <div className={cn("text-xs font-medium", styles.detailLabel)}>
+                  Stage {m.step} · {m.title}
+                </div>
+                <p className="mt-3 text-lg leading-relaxed text-white">
+                  {m.summary}
+                </p>
               </div>
-              <p className="mt-3 text-lg leading-relaxed text-white">
-                {activeMethod.summary}
-              </p>
+              <div className="lg:col-span-3">
+                <div className="text-xs font-medium text-white/70">
+                  Core activities
+                </div>
+                <ul className="mt-3 space-y-2 text-sm text-white/90">
+                  {m.activities.map((act) => (
+                    <li key={act} className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "h-1.5 w-1.5 rounded-full",
+                          styles.bullet
+                        )}
+                      />
+                      <span>{act}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="lg:col-span-3">
+                <div className="text-xs font-medium text-white/70">
+                  Primary output
+                </div>
+                <div
+                  className={cn(
+                    "mt-3 rounded-xl border p-4 text-sm font-medium text-white",
+                    styles.output
+                  )}
+                >
+                  {m.deliverable}
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-3">
-              <div className="text-xs font-medium text-white/70">
-                Core activities
-              </div>
-              <ul className="mt-3 space-y-2 text-sm text-white/90">
-                {activeMethod.activities.map((act) => (
-                  <li key={act} className="flex items-center gap-2">
-                    <span
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full",
-                        styles.bullet
-                      )}
-                    />
-                    <span>{act}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-3">
-              <div className="text-xs font-medium text-white/70">
-                Primary output
-              </div>
-              <div
-                className={cn(
-                  "mt-3 rounded-xl border p-4 text-sm font-medium text-white",
-                  styles.output
-                )}
-              >
-                {activeMethod.deliverable}
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+          );
+        })}
       </div>
     </section>
   );

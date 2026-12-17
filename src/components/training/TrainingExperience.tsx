@@ -101,7 +101,7 @@ export function TrainingExperience() {
               <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#244F91]/15 bg-white/95 p-2.5 shadow-sm sm:gap-4 sm:p-3.5 lg:rounded-none lg:border-0 lg:border-t lg:border-[#244F91]/12 lg:bg-transparent lg:p-0 lg:pt-6 lg:shadow-none">
                 {SKILL_RINGS.map((ring, idx) => (
                   <div key={ring.label} className="flex items-center gap-1.5 sm:gap-3">
-                    <svg viewBox="0 0 44 44" className="h-7 w-7 shrink-0 -rotate-90 sm:h-11 sm:w-11">
+                    <svg viewBox="0 0 44 44" aria-hidden="true" className="h-7 w-7 shrink-0 -rotate-90 sm:h-11 sm:w-11">
                       <circle
                         cx="22"
                         cy="22"
@@ -128,19 +128,27 @@ export function TrainingExperience() {
                       <div className="text-[10px] font-semibold leading-tight text-[#202A39] sm:text-xs">
                         {ring.label}
                       </div>
-                      <div className="text-[9.5px] text-[#66748A] sm:text-[11px]">Core track</div>
+                      <div className="text-[9.5px] text-[#58667B] sm:text-[11px]">Core track</div>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8">
+              <div
+                role="tablist"
+                aria-label="Practice tracks"
+                className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8"
+              >
                 {corporateTrainingExtendedData.tracks.map((track) => {
                   const active = track.id === activeTrackId;
                   return (
                     <button
                       key={track.id}
+                      id={`track-tab-${track.id}`}
                       type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-controls={`track-panel-${track.id}`}
                       onClick={() => handleSelectTrack(track.id)}
                       className={cn(
                         "inline-flex h-11 w-full items-center justify-center rounded-lg border px-4 text-center text-[13px] font-medium transition-colors sm:w-auto sm:px-5 sm:text-sm",
@@ -221,7 +229,7 @@ export function TrainingExperience() {
               <span>Training capability directory</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-              Twelve specialized corporate training Programs
+              Twelve specialized corporate training programs
             </h2>
           </div>
 
@@ -295,7 +303,7 @@ export function TrainingExperience() {
       {/* EQ14 Idea to Execute: From Concept to Business Reality */}
       <IdeaToExecuteSection tone="training" />
 
-      {/* Dynamic Published Catalog from MySQL Admin */}
+      {/* Dynamic Published Catalog from Admin API (Google Sheets) */}
       <LiveCatalogBand division="Corporate Training" />
     </div>
   );

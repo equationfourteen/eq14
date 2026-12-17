@@ -1,13 +1,41 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { ContactWorkspace } from "@/components/forms/ContactWorkspace";
 import { ContactDetailsCards } from "@/components/forms/ContactDetailsCards";
 import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+  DEFAULT_OG_IMAGE,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+const PAGE_DESCRIPTION =
+  "Connect with EQ14 Corporate Training or EQ14 Corporate Canvas for workforce programs, corporate events, leadership retreats, strategic workshops, or resource person applications.";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact EQ14",
-  description:
-    "Connect with EQ14 Corporate Training or EQ14 Corporate Canvas for workforce programs, strategy workshops, and business transformation.",
+  description: PAGE_DESCRIPTION,
+  path: "/contact/",
+  image: DEFAULT_OG_IMAGE,
+});
+
+const contactSchemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    buildWebPageSchema({
+      path: "/contact/",
+      name: "Contact EQ14",
+      description: PAGE_DESCRIPTION,
+      type: "ContactPage",
+      hasBreadcrumb: true,
+    }),
+    buildBreadcrumbSchema("/contact/", [
+      { name: "Home", path: "/" },
+      { name: "Contact", path: "/contact/" },
+    ]),
+  ],
 };
 
 export default function ContactPage() {
@@ -28,11 +56,14 @@ export default function ContactPage() {
 
   const inquiryDetails = (
     <>
-      <FormAsideMedia className="mt-6 hidden lg:block" />
+      <FormAsideMedia
+        fill
+        className="my-5 hidden min-h-[340px] w-full flex-1 lg:block"
+      />
 
-      <div className="space-y-5 lg:mt-6 lg:space-y-6">
+      <div className="space-y-4">
         <div className="rounded-xl border border-[#101B33]/10 bg-white/70 p-4">
-          <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#8B98AC] uppercase">
+          <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-[#5B6A80] uppercase">
             <span aria-hidden="true" className="eq14-accent-mark" />
             What happens next
           </p>
@@ -52,13 +83,19 @@ export default function ContactPage() {
           </ol>
         </div>
 
-        <ContactDetailsCards />
+        <ContactDetailsCards className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1" />
       </div>
     </>
   );
 
   return (
     <div className="relative overflow-hidden bg-[#F4F6F9] pt-24 pb-12 sm:pb-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(contactSchemaGraph),
+        }}
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#FFCA20]/12 blur-3xl"
@@ -68,28 +105,7 @@ export default function ContactPage() {
         className="pointer-events-none absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-[#367DEB]/8 blur-3xl"
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white sm:rounded-3xl">
-              <div className="h-[3px] w-full bg-gradient-to-r from-[#FFCA20] via-[#FFCA20]/45 to-transparent" />
-              <div className="space-y-4 px-6 py-10 sm:px-9">
-                <div className="eq14-skeleton h-3 w-32 rounded" />
-                <div className="eq14-skeleton h-6 w-2/3 rounded" />
-                <div className="eq14-skeleton h-3 w-full rounded" />
-                <div className="grid gap-4 pt-4 sm:grid-cols-2">
-                  {[0, 1, 2, 3].map((i) => (
-                    <div
-                      key={i}
-                      className="eq14-skeleton h-11 rounded-xl"
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          }
-        >
-          <ContactWorkspace intro={inquiryIntro} details={inquiryDetails} />
-        </Suspense>
+        <ContactWorkspace intro={inquiryIntro} details={inquiryDetails} />
       </div>
     </div>
   );

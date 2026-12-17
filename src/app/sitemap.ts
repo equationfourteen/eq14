@@ -1,34 +1,52 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
+import seoOverridesJson from "@/data/seo-overrides.json";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    "",
-    "/corporate-training",
-    "/corporate-canvas",
-    "/about",
-    "/events",
-    "/insights",
-    "/work",
-    "/contact",
-    "/people",
-    "/strategy",
-    "/innovation",
-    "/execution",
-  ];
+const SITEMAP_LAST_MODIFIED = "2026-12-16T00:00:00.000Z";
 
-  const lastModified = new Date();
-  return routes.map((route) => ({
-    url: `${siteConfig.url}${route}/`,
-    lastModified,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority:
-      route === "" ||
-      route === "/corporate-training" ||
-      route === "/corporate-canvas"
-        ? 1.0
-        : 0.7,
+type ChangeFreq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+
+const DEFAULT_ROUTES: Array<{ path: string; changeFrequency: ChangeFreq; priority: number }> = [
+  { path: "", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/corporate-training", changeFrequency: "monthly", priority: 1.0 },
+  { path: "/corporate-canvas", changeFrequency: "monthly", priority: 1.0 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/privacy", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/cookies", changeFrequency: "monthly", priority: 0.3 },
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const overridePages = (
+    seoOverridesJson as {
+      pages?: Array<{
+        path: string;
+        indexable?: boolean;
+        changeFrequency?: ChangeFreq;
+        priority?: number;
+      }>;
+    }
+  )?.pages;
+
+  if (Array.isArray(overridePages) && overridePages.length > 0) {
+    return overridePages
+      .filter((p) => p.indexable !== false)
+      .map((p) => {
+        const cleanPath = p.path === "/" ? "/" : p.path.endsWith("/") ? p.path : `${p.path}/`;
+        return {
+          url: `${siteConfig.url}${cleanPath}`,
+          lastModified: SITEMAP_LAST_MODIFIED,
+          changeFrequency: p.changeFrequency || "monthly",
+          priority: Number(p.priority ?? 0.7),
+        };
+      });
+  }
+
+  return DEFAULT_ROUTES.map(({ path, changeFrequency, priority }) => ({
+    url: `${siteConfig.url}${path}/`,
+    lastModified: SITEMAP_LAST_MODIFIED,
+    changeFrequency,
+    priority,
   }));
 }

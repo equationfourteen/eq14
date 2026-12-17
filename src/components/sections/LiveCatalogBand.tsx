@@ -43,7 +43,7 @@ export function LiveCatalogBand({ division }: LiveCatalogBandProps) {
 
           <Link
             href={contactHref}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold transition-colors hover:text-[#101B33] sm:text-sm"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-semibold transition-colors hover:text-[#101B33] sm:text-sm"
             style={{ color: accent }}
           >
             <span>Request tailored proposal</span>
@@ -66,8 +66,8 @@ export function LiveCatalogBand({ division }: LiveCatalogBandProps) {
                     </span>
                   </div>
                   {item.featured && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FFCA20]/20 px-2 py-0.5 text-[10px] font-semibold text-[#8A6D2F]">
-                      <Sparkles className="h-2.5 w-2.5" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FFCA20]/20 px-2 py-0.5 text-[10px] font-semibold text-[#735922]">
+                      <Sparkles aria-hidden="true" className="h-2.5 w-2.5" />
                       Featured
                     </span>
                   )}
@@ -87,7 +87,7 @@ export function LiveCatalogBand({ division }: LiveCatalogBandProps) {
               <div className="mt-4 border-t border-[#101B33]/8 pt-3">
                 <Link
                   href={`${contactHref}&scope=${encodeURIComponent(item.title)}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-semibold hover:underline"
                   style={{ color: accent }}
                 >
                   <span>Inquire about this offering</span>

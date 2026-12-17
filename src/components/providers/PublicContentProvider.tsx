@@ -56,11 +56,62 @@ export interface PublicSettings {
   maintenanceMessage: string;
 }
 
+export interface PublicSeoKeyword {
+  keyword: string;
+  status: "active" | "performing" | "underperforming" | "paused";
+}
+
+export interface PublicSeoPage {
+  path: string;
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  keywords?: PublicSeoKeyword[];
+}
+
+export interface PublicFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface PublicFaqCollection {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  path: string;
+  items: PublicFaqItem[];
+}
+
+export interface PublicSeoConfig {
+  pages: PublicSeoPage[];
+  aeo?: {
+    organization?: {
+      name: string;
+      legalName: string;
+      slogan: string;
+      description: string;
+      email: string;
+      phone: string;
+      streetAddress: string;
+      addressLocality: string;
+      addressCountry: string;
+    };
+    faqs?: {
+      home?: PublicFaqCollection;
+      training?: PublicFaqCollection;
+      canvas?: PublicFaqCollection;
+    };
+  };
+}
+
 interface PublicContentBundle {
   siteContent: PublicSiteContent;
   catalog: PublicCatalogItem[];
   weeklyVelocity: PublicDailyActivityPoint[];
   publicSettings: PublicSettings;
+  seoConfig?: PublicSeoConfig;
   isLiveSynced: boolean;
 }
 
@@ -147,6 +198,7 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
             catalog: Array.isArray(data.catalog) ? data.catalog : [],
             weeklyVelocity: Array.isArray(data.weeklyVelocity) ? data.weeklyVelocity : [],
             publicSettings: data.publicSettings ?? DEFAULT_BUNDLE.publicSettings,
+            seoConfig: data.seoConfig,
             isLiveSynced: true,
           });
         })

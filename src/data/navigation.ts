@@ -35,10 +35,6 @@ export const footerColumns = [
     ],
   },
   {
-    title: "",
-    links: [],
-  },
-  {
     title: "Organization",
     links: [
       { label: "About EQ14", href: "/#about" },

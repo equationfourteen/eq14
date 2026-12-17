@@ -1,10 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { corporateCanvasData } from "@/data/divisions";
-import { EQ14_EASE } from "@/lib/animations";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 type IdeaToExecuteTone = "canvas" | "training";
@@ -52,9 +49,7 @@ export function IdeaToExecuteSection({
   tone = "canvas",
 }: IdeaToExecuteSectionProps) {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
-  const reducedMotion = useReducedMotion();
   const styles = TONE_STYLES[tone];
-  const activeStage = corporateCanvasData.ideaToExecute.stages[activeStageIdx];
 
   return (
     <section
@@ -84,14 +79,22 @@ export function IdeaToExecuteSection({
           </span>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div
+          role="tablist"
+          aria-label="Idea to Execute stages"
+          className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
+        >
           {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
             const active = idx === activeStageIdx;
             const completed = idx <= activeStageIdx;
             return (
               <button
                 key={stage.step}
+                id={`${id}-tab-${stage.step}`}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`${id}-panel-${stage.step}`}
                 onClick={() => setActiveStageIdx(idx)}
                 className={cn(
                   "relative flex flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150",
@@ -118,72 +121,79 @@ export function IdeaToExecuteSection({
           })}
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeStage.step}
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: EQ14_EASE.executive }}
-            className={cn(
-              "mt-6 grid grid-cols-1 gap-6 rounded-2xl border p-6 sm:p-8 lg:grid-cols-12",
-              styles.detail
-            )}
-          >
-            <div className="lg:col-span-5">
-              <div className={cn("text-xs font-medium", styles.stageLabel)}>
-                Stage {activeStage.step} · {activeStage.title}
+        {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
+          const isActive = idx === activeStageIdx;
+          return (
+            <div
+              key={stage.step}
+              role="tabpanel"
+              id={`${id}-panel-${stage.step}`}
+              aria-labelledby={`${id}-tab-${stage.step}`}
+              hidden={!isActive}
+              className={
+                isActive
+                  ? cn(
+                      "mt-6 grid grid-cols-1 gap-6 rounded-2xl border p-6 transition-opacity duration-200 sm:p-8 lg:grid-cols-12",
+                      styles.detail
+                    )
+                  : "hidden"
+              }
+            >
+              <div className="lg:col-span-5">
+                <div className={cn("text-xs font-medium", styles.stageLabel)}>
+                  Stage {stage.step} · {stage.title}
+                </div>
+                <p className="mt-3 text-lg leading-relaxed text-white">
+                  {stage.summary}
+                </p>
               </div>
-              <p className="mt-3 text-lg leading-relaxed text-white">
-                {activeStage.summary}
-              </p>
-            </div>
-            <div className="lg:col-span-3">
-              <div
-                className={cn("text-xs font-medium", styles.activitiesLabel)}
-              >
-                Key activities
+              <div className="lg:col-span-3">
+                <div
+                  className={cn("text-xs font-medium", styles.activitiesLabel)}
+                >
+                  Key activities
+                </div>
+                <ul className="mt-3 space-y-2 text-sm text-white/90">
+                  {stage.activities.map((a) => (
+                    <li key={a} className="flex items-center gap-2">
+                      <span
+                        className={cn("h-1.5 w-1.5 rounded-full", styles.bullet)}
+                      />
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-3 space-y-2 text-sm text-white/90">
-                {activeStage.activities.map((a) => (
-                  <li key={a} className="flex items-center gap-2">
-                    <span
-                      className={cn("h-1.5 w-1.5 rounded-full", styles.bullet)}
-                    />
-                    <span>{a}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-2">
-              <div
-                className={cn("text-xs font-medium", styles.activitiesLabel)}
-              >
-                Strategic tools
+              <div className="lg:col-span-2">
+                <div
+                  className={cn("text-xs font-medium", styles.activitiesLabel)}
+                >
+                  Strategic tools
+                </div>
+                <ul className="mt-3 space-y-2 text-sm text-white/90">
+                  {stage.tools.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-3 space-y-2 text-sm text-white/90">
-                {activeStage.tools.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-2">
-              <div
-                className={cn(
-                  "text-xs font-medium",
-                  styles.deliverablesLabel
-                )}
-              >
-                Deliverables
+              <div className="lg:col-span-2">
+                <div
+                  className={cn(
+                    "text-xs font-medium",
+                    styles.deliverablesLabel
+                  )}
+                >
+                  Deliverables
+                </div>
+                <ul className="mt-3 space-y-2 text-sm font-medium text-white">
+                  {stage.deliverables.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-3 space-y-2 text-sm font-medium text-white">
-                {activeStage.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          );
+        })}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -21,16 +21,66 @@ export function Navbar() {
   const [mobilePath, setMobilePath] = useState<string | null>(null);
   const mobileOpen = mobilePath === pathname;
   const setMobileOpen = (open: boolean) => setMobilePath(open ? pathname : null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   const useDarkNav = !isScrolled && (isHome || isCanvas);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobilePath(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    if (mobileOpen) {
+      wasOpenRef.current = true;
+      const frameId = window.requestAnimationFrame(() => {
+        const firstFocusable = drawerRef.current?.querySelector<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        firstFocusable?.focus();
+      });
+
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setMobilePath(null);
+          return;
+        }
+        if (e.key === "Tab" && drawerRef.current) {
+          const drawerFocusables = Array.from(
+            drawerRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          );
+          const focusables = [
+            ...(menuButtonRef.current ? [menuButtonRef.current] : []),
+            ...drawerFocusables,
+          ];
+          if (focusables.length === 0) return;
+
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const active = document.activeElement as HTMLElement | null;
+
+          if (e.shiftKey) {
+            if (!active || active === first || !focusables.includes(active)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (!active || active === last || !focusables.includes(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      window.addEventListener("keydown", onKeyDown);
+      return () => {
+        window.cancelAnimationFrame(frameId);
+        window.removeEventListener("keydown", onKeyDown);
+      };
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
   }, [mobileOpen]);
 
   return (
@@ -69,7 +119,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors duration-150",
+                  "relative inline-flex h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors duration-150",
                   useDarkNav
                     ? "text-[#B4C0D3] hover:bg-white/8 hover:text-white"
                     : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]",
@@ -103,11 +153,11 @@ export function Navbar() {
           <Link
             href="/contact"
             className={cn(
-              "eq14-btn-hover hidden h-9 items-center justify-center rounded-lg border border-transparent px-4 text-sm font-medium transition-colors duration-150 hover:border-[#FFCA20] lg:inline-flex",
+              "eq14-btn-hover hidden h-11 items-center justify-center rounded-lg border border-transparent px-4 text-sm font-medium transition-colors duration-150 hover:border-[#FFCA20] lg:inline-flex",
               isTraining
                 ? "bg-[#244F91] text-white hover:bg-[#367DEB]"
                 : isCanvas
-                  ? "bg-[#087F82] text-white hover:bg-[#12A88A]"
+                  ? "bg-[#087F82] text-white hover:bg-[#06686A]"
                   : useDarkNav
                     ? "bg-[#F4F6F9] text-[#101B33] hover:bg-white"
                     : "bg-[#101B33] text-white hover:bg-[#243B60]"
@@ -117,9 +167,11 @@ export function Navbar() {
           </Link>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen(!mobileOpen)}
             className={cn(
               "eq14-btn-hover inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors hover:border-[#FFCA20] lg:hidden",
@@ -151,6 +203,11 @@ export function Navbar() {
               aria-hidden="true"
             />
             <motion.div
+              ref={drawerRef}
+              id="mobile-navigation-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}

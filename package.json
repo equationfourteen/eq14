@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "sync-seo": "node scripts/sync-seo.mjs",
+    "prebuild": "node scripts/sync-seo.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -27,12 +29,13 @@
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
+    "eslint-plugin-security": "^4.2.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.5"
+      "minimatch": "^11.0.8"
     }
   }
 }

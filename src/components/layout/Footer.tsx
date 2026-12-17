@@ -54,11 +54,16 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:col-span-8">
-            {footerColumns.map((col) => (
-              <div key={col.title}>
-                <h3 className="font-[family-name:var(--font-manrope)] text-[11px] font-semibold text-[#7F8FA8] sm:text-xs">
-                  {col.title}
-                </h3>
+            {footerColumns.map((col, idx) => (
+              <div
+                key={col.title || `col-${idx}`}
+                className={idx === 1 && footerColumns.length === 2 ? "sm:col-start-3" : undefined}
+              >
+                {col.title ? (
+                  <h3 className="font-[family-name:var(--font-manrope)] text-[11px] font-semibold text-[#7F8FA8] sm:text-xs">
+                    {col.title}
+                  </h3>
+                ) : null}
                 <ul className="mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
@@ -85,7 +90,21 @@ export function Footer() {
             © {new Date().getFullYear()} {siteConfig.legalName}.{" "}
             {siteConfig.descriptor}.
           </p>
-          <p>Empower. Evolve. Execute.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/privacy"
+              className="transition-colors duration-150 hover:text-[#FFCA20]"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/cookies"
+              className="transition-colors duration-150 hover:text-[#FFCA20]"
+            >
+              Cookie &amp; Tracking Notice
+            </Link>
+            <span>Empower. Evolve. Execute.</span>
+          </div>
         </div>
       </div>
     </footer>

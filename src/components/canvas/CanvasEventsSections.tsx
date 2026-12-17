@@ -61,6 +61,7 @@ export function CanvasEventsSections() {
                   >
                     <svg
                       viewBox="0 0 44 44"
+                      aria-hidden="true"
                       className="h-8 w-8 shrink-0 -rotate-90 sm:h-11 sm:w-11"
                     >
                       <circle
@@ -87,7 +88,7 @@ export function CanvasEventsSections() {
                       <div className="truncate text-[11px] font-semibold text-[#142D3D] sm:text-xs">
                         {stat.label}
                       </div>
-                      <div className="text-[10px] text-[#66748A] sm:text-[11px]">
+                      <div className="text-[10px] text-[#58667B] sm:text-[11px]">
                         {stat.detail}
                       </div>
                     </div>
@@ -112,7 +113,7 @@ export function CanvasEventsSections() {
                     <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
                     Destination Retreats &amp; Executive Offsites
                   </span>
-                  <span className="text-[#66748A]">Curated environments</span>
+                  <span className="text-[#58667B]">Curated environments</span>
                 </figcaption>
               </figure>
             </div>
@@ -124,20 +125,28 @@ export function CanvasEventsSections() {
               <span className="text-xs font-medium text-[#087F82] sm:text-[13px]">
                 Our event &amp; experience portfolio
               </span>
-              <span className="eq14-metric-num text-[11px] text-[#66748A] sm:text-xs">
+              <span className="eq14-metric-num text-[11px] text-[#58667B] sm:text-xs">
                 01 — 05 verticals
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
               {/* Mobile Compact Horizontal Pill Selector */}
-              <div className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 lg:hidden">
+              <div
+                role="tablist"
+                aria-label="Event and experience portfolio verticals (mobile)"
+                className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 lg:hidden"
+              >
                 {corporateCanvasEventsData.portfolio.map((cat) => {
                   const active = cat.id === activeCategory.id;
                   return (
                     <button
                       key={cat.id}
+                      id={`portfolio-mobile-tab-${cat.id}`}
                       type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-controls={`portfolio-panel-${cat.id}`}
                       onClick={() => setActivePortfolioId(cat.id)}
                       className={cn(
                         "inline-flex min-h-[42px] shrink-0 snap-start items-center gap-2 rounded-xl border px-3 text-left text-[11px] font-medium transition-colors duration-150",
@@ -161,13 +170,21 @@ export function CanvasEventsSections() {
               </div>
 
               {/* Desktop 5-Category Ledger */}
-              <div className="hidden divide-y divide-[#142D3D]/10 overflow-hidden rounded-2xl border border-[#142D3D]/10 bg-white lg:col-span-5 lg:block">
+              <div
+                role="tablist"
+                aria-label="Event and experience portfolio verticals"
+                className="hidden divide-y divide-[#142D3D]/10 overflow-hidden rounded-2xl border border-[#142D3D]/10 bg-white lg:col-span-5 lg:block"
+              >
                 {corporateCanvasEventsData.portfolio.map((cat) => {
                   const active = cat.id === activeCategory.id;
                   return (
                     <button
                       key={cat.id}
+                      id={`portfolio-tab-${cat.id}`}
                       type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-controls={`portfolio-panel-${cat.id}`}
                       onClick={() => setActivePortfolioId(cat.id)}
                       className={cn(
                         "group flex min-h-[60px] w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors duration-150",
@@ -203,57 +220,73 @@ export function CanvasEventsSections() {
                 })}
               </div>
 
-              {/* Active Category Dossier */}
-              <div className="flex flex-col justify-between rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] p-4 sm:rounded-2xl sm:p-8 lg:col-span-7">
-                <div>
-                  <div className="flex items-center justify-between border-b border-[#142D3D]/8 pb-3 text-[11px] sm:pb-4 sm:text-xs">
-                    <span className="font-medium text-[#087F82]">
-                      Category {activeCategory.number}
-                    </span>
-                    <span className="eq14-metric-num text-[#66748A]">
-                      {activeCategory.items.length} curated formats
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-[family-name:var(--font-sora)] text-lg font-medium text-[#142D3D] sm:mt-4 sm:text-2xl">
-                    {activeCategory.title}
-                  </h3>
-
-                  {activeCategory.note && (
-                    <p className="mt-3 rounded-xl border border-[#142D3D]/10 bg-white p-3.5 text-xs leading-relaxed text-[#435066] sm:p-4 sm:text-sm">
-                      {activeCategory.note}
-                    </p>
-                  )}
-
-                  <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-3">
-                    {activeCategory.items.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-start gap-2 rounded-lg border border-[#142D3D]/8 bg-white px-3 py-2.5 text-[11px] leading-snug text-[#142D3D] sm:gap-2.5 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
-                      >
-                        <Check
-                          strokeWidth={1.5}
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087F82] sm:h-4 sm:w-4"
-                        />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-[#142D3D]/10 pt-4 sm:mt-8 sm:flex-row sm:items-center sm:pt-5">
-                  <span className="text-[11px] text-[#66748A] sm:text-xs">
-                    India &amp; international execution
-                  </span>
-                  <Link
-                    href={`/contact?division=events&scope=${encodeURIComponent(activeCategory.title)}`}
-                    className="eq14-btn-hover inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-transparent bg-[#142D3D] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#087F82] sm:min-h-0 sm:h-10 sm:w-auto"
+              {/* Category Dossiers — all 5 rendered in static HTML */}
+              {corporateCanvasEventsData.portfolio.map((cat) => {
+                const isActive = cat.id === activeCategory.id;
+                return (
+                  <div
+                    key={cat.id}
+                    role="tabpanel"
+                    id={`portfolio-panel-${cat.id}`}
+                    aria-labelledby={`portfolio-tab-${cat.id}`}
+                    hidden={!isActive}
+                    className={
+                      isActive
+                        ? "flex flex-col justify-between rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] p-4 transition-opacity duration-200 sm:rounded-2xl sm:p-8 lg:col-span-7"
+                        : "hidden"
+                    }
                   >
-                    <span>Plan this experience</span>
-                    <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
+                    <div>
+                      <div className="flex items-center justify-between border-b border-[#142D3D]/8 pb-3 text-[11px] sm:pb-4 sm:text-xs">
+                        <span className="font-medium text-[#087F82]">
+                          Category {cat.number}
+                        </span>
+                        <span className="eq14-metric-num text-[#58667B]">
+                          {cat.items.length} curated formats
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 font-[family-name:var(--font-sora)] text-lg font-medium text-[#142D3D] sm:mt-4 sm:text-2xl">
+                        {cat.title}
+                      </h3>
+
+                      {cat.note && (
+                        <p className="mt-3 rounded-xl border border-[#142D3D]/10 bg-white p-3.5 text-xs leading-relaxed text-[#435066] sm:p-4 sm:text-sm">
+                          {cat.note}
+                        </p>
+                      )}
+
+                      <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-3">
+                        {cat.items.map((item) => (
+                          <div
+                            key={item}
+                            className="flex items-start gap-2 rounded-lg border border-[#142D3D]/8 bg-white px-3 py-2.5 text-[11px] leading-snug text-[#142D3D] sm:gap-2.5 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
+                          >
+                            <Check
+                              strokeWidth={1.5}
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087F82] sm:h-4 sm:w-4"
+                            />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-[#142D3D]/10 pt-4 sm:mt-8 sm:flex-row sm:items-center sm:pt-5">
+                      <span className="text-[11px] text-[#58667B] sm:text-xs">
+                        India &amp; international execution
+                      </span>
+                      <Link
+                        href={`/contact?division=events&scope=${encodeURIComponent(cat.title)}`}
+                        className="eq14-btn-hover inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-transparent bg-[#142D3D] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#087F82] sm:min-h-0 sm:h-10 sm:w-auto"
+                      >
+                        <span>Plan this experience</span>
+                        <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

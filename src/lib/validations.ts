@@ -7,6 +7,19 @@ const shortText = (min: number, message: string, max = 160) =>
 const longText = (min: number, message: string, max = 3000) =>
   z.string().trim().min(min, message).max(max, "Text exceeds maximum allowed length");
 
+export const generalContactSchema = z.object({
+  fullName: shortText(2, "Please enter your full name"),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Please enter a valid contact number")
+    .max(24, "Phone number is too long"),
+  email: z.string().trim().max(254, "Email is too long").email("Please enter a valid email address"),
+  message: longText(5, "Please enter your message (at least 5 characters)"),
+});
+
+export type GeneralContactValues = z.infer<typeof generalContactSchema>;
+
 export const contactInquirySchema = z.object({
   name: shortText(2, "Please enter your full name"),
   company: shortText(2, "Please enter your organization name"),

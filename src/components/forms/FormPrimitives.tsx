@@ -29,6 +29,34 @@ export function Field({
   className,
   children,
 }: FieldProps) {
+  const errorId = `${id}-error`;
+  const enhancedChildren = React.Children.map(children, (child) => {
+    if (
+      React.isValidElement<Record<string, unknown>>(child) &&
+      typeof child.type === "string" &&
+      (child.type === "input" ||
+        child.type === "select" ||
+        child.type === "textarea")
+    ) {
+      const existingDescribedBy =
+        typeof child.props["aria-describedby"] === "string"
+          ? child.props["aria-describedby"]
+          : undefined;
+      const describedBy = error
+        ? [existingDescribedBy, errorId].filter(Boolean).join(" ")
+        : existingDescribedBy;
+
+      return React.cloneElement(child, {
+        ...(required && child.props["aria-required"] === undefined
+          ? { "aria-required": true }
+          : {}),
+        ...(error ? { "aria-invalid": true } : {}),
+        ...(describedBy ? { "aria-describedby": describedBy } : {}),
+      });
+    }
+    return child;
+  });
+
   return (
     <div className={className}>
       <label htmlFor={id} className={formLabelClass}>
@@ -39,8 +67,12 @@ export function Field({
           </span>
         )}
       </label>
-      {children}
-      {error && <p className={formErrorClass}>{error}</p>}
+      {enhancedChildren}
+      {error && (
+        <p id={errorId} role="alert" className={formErrorClass}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -101,7 +133,7 @@ export function FormSection({ index, title, hint, children }: FormSectionProps) 
           {title}
         </h3>
         {hint && (
-          <span className="ml-auto hidden text-[11px] text-[#8B98AC] sm:block">
+          <span className="ml-auto hidden text-[11px] text-[#5B6A80] sm:block">
             {hint}
           </span>
         )}
