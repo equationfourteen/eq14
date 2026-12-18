@@ -33,6 +33,15 @@ yarn-error.log*
 env.example
 *.env.example
 
+# service account / OAuth credentials (NEVER commit)
+eq14-*.json
+*service-account*.json
+oauth-client*.json
+*-key.json
+
+# offline runtime data
+db/local-store.json
+
 # vercel
 .vercel
 

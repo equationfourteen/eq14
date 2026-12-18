@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "buildCommand": "cd frontend && node ../node_modules/next/dist/bin/next build",
+  "outputDirectory": "frontend/.next",
   "trailingSlash": true,
   "headers": [
     {

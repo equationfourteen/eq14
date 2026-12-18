@@ -1,14 +1,14 @@
 {
-  "name": "eq14",
+  "name": "eq14-workspace",
   "version": "0.1.0",
   "private": true,
+  "description": "Workspace root. The website source lives in frontend/, the admin console in admin/, and the API in backend/.",
   "scripts": {
-    "dev": "next dev",
-    "sync-seo": "node scripts/sync-seo.mjs",
-    "prebuild": "node scripts/sync-seo.mjs",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "cd frontend && node ../node_modules/next/dist/bin/next dev",
+    "build": "cd frontend && node ../node_modules/next/dist/bin/next build",
+    "start": "cd frontend && node ../node_modules/next/dist/bin/next start",
+    "sync-seo": "node frontend/scripts/sync-seo.mjs",
+    "lint": "cd frontend && node ../node_modules/eslint/bin/eslint.js ."
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
