@@ -1,6 +1,6 @@
 [build]
-  command = "npm install && cd frontend && node ../node_modules/next/dist/bin/next build"
-  publish = "frontend/.next"
+  command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"

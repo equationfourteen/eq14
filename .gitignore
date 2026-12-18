@@ -33,20 +33,21 @@ yarn-error.log*
 env.example
 *.env.example
 
+# vercel
+.vercel
+
 # service account / OAuth credentials (NEVER commit)
 eq14-*.json
 *service-account*.json
 oauth-client*.json
 *-key.json
-
-# offline runtime data
 db/local-store.json
-
-# Apps Script bridge source (backend local only)
 backend/apps-script/
 
-# vercel
-.vercel
+# sibling repos kept locally only
+admin/
+backend/
+frontend/
 
 # typescript
 *.tsbuildinfo

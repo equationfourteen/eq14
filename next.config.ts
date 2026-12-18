@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import path from "node:path";
 
 const nextConfig: NextConfig = {
   // output: "export" removed - using default "server" output mode
@@ -9,8 +8,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   turbopack: {
-    // Dependencies are installed in the workspace root (../node_modules).
-    root: path.resolve(process.cwd(), ".."),
+    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
