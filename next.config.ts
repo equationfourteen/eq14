@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  // output: "export" removed - using default "server" output mode
+  // which is required for Next.js app router error pages (not-found.tsx, error.tsx)
   trailingSlash: true,
   images: {
     unoptimized: true,
