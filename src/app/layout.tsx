@@ -45,9 +45,12 @@ export const metadata: Metadata = {
     template: "%s | EQ14",
   },
   icons: {
-    icon: [{ url: "/eq14.png", type: "image/png" }],
-    shortcut: "/eq14.png",
-    apple: "/eq14.png",
+    icon: [
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/icon-192.png",
+    apple: "/icon-192.png",
   },
   description: siteConfig.brandStatement,
   keywords: [

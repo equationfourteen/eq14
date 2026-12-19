@@ -113,7 +113,7 @@ export function CanvasExperience() {
       <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#142D3D] pt-16 text-[#F5F8F6] md:min-h-dvh sm:justify-center sm:pt-24 sm:pb-12">
         <div className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/canvas-events-hero.jpg"
+            src="/images/canvas-events-hero.webp"
             alt="Contemporary waterfront corporate summit and executive retreat pavilion at dusk"
             fill
             preload

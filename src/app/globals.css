@@ -180,35 +180,53 @@ body {
 /* Shimmer skeletons for instant loading states */
 @keyframes eq14SkeletonShimmer {
   0% {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
   100% {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 
 .eq14-skeleton {
+  position: relative;
+  overflow: hidden;
   background-color: #e4eaf2;
+}
+
+.eq14-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
   background-image: linear-gradient(
     90deg,
-    #e4eaf2 0%,
+    transparent 0%,
     #f3f6fb 50%,
-    #e4eaf2 100%
+    transparent 100%
   );
-  background-size: 200% 100%;
   animation: eq14SkeletonShimmer 1.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .eq14-skeleton-dark {
+  position: relative;
+  overflow: hidden;
   background-color: rgba(255, 255, 255, 0.08);
+}
+
+.eq14-skeleton-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
   background-image: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.07) 0%,
+    transparent 0%,
     rgba(255, 255, 255, 0.16) 50%,
-    rgba(255, 255, 255, 0.07) 100%
+    transparent 100%
   );
-  background-size: 200% 100%;
   animation: eq14SkeletonShimmer 1.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Zero-delay above-the-fold hero rise (keeps opacity: 1 in SSR for instant LCP) */
@@ -225,32 +243,20 @@ body {
   animation: eq14HeroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Animated brand gradient for headline text */
-@keyframes eq14GradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
+/* Brand gradient headline text (static for performance) */
 .eq14-gradient-text {
   background-image: linear-gradient(
     90deg,
     #f4f6f9 0%,
-    #ffca20 22%,
-    #a7e4d1 42%,
-    #38bbd0 60%,
-    #ffca20 78%,
+    #ffca20 24%,
+    #a7e4d1 48%,
+    #38bbd0 68%,
     #f4f6f9 100%
   );
-  background-size: 200% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: eq14GradientShift 7s linear infinite;
 }
 
 /* Hero typewriter caret */

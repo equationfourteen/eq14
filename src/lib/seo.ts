@@ -45,9 +45,9 @@ export const WEBSITE_ID = `${siteConfig.url}/#website`;
 export const LOGO_ID = `${siteConfig.url}/#logo`;
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/canvas-events-hero.jpg",
-  width: 1344,
-  height: 756,
+  url: "/images/canvas-events-hero.webp",
+  width: 1200,
+  height: 675,
   alt: "EQ14 — Corporate Growth, Learning, Innovation & Execution",
 } as const;
 
@@ -59,9 +59,9 @@ export const TRAINING_OG_IMAGE = {
 } as const;
 
 export const CANVAS_OG_IMAGE = {
-  url: "/images/canvas-events-hero.jpg",
-  width: 1344,
-  height: 756,
+  url: "/images/canvas-events-hero.webp",
+  width: 1200,
+  height: 675,
   alt: "EQ14 Corporate Canvas — Corporate Events, Retreats & Strategic Frameworks",
 } as const;
 
@@ -179,9 +179,9 @@ export function buildRootSchemaGraph() {
         logo: {
           "@type": "ImageObject",
           "@id": LOGO_ID,
-          url: `${siteConfig.url}/eq14.png`,
-          width: 850,
-          height: 724,
+          url: `${siteConfig.url}/eq14-logo.webp`,
+          width: 512,
+          height: 341,
           caption: orgName,
         },
         description: orgDesc,

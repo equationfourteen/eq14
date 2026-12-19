@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface EQ14LogoProps {
@@ -19,12 +18,15 @@ export function EQ14Logo({
 
   return (
     <div className={cn("inline-flex flex-col select-none", className)}>
-      <Image
-        src="/logo.png"
+      <img
+        src="/logo.webp"
+        srcSet="/logo-sm.webp 240w, /logo.webp 420w"
+        sizes="(min-width: 640px) 160px, 140px"
         alt="EQ14 — Empower. Evolve. Execute."
-        width={1536}
-        height={1024}
-        sizes="240px"
+        width={420}
+        height={280}
+        decoding="async"
+        fetchPriority="high"
         className={cn(
           "h-12 w-auto object-contain sm:h-14",
           variant === "light" && "brightness-0 invert"

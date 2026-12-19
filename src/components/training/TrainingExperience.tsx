@@ -45,7 +45,7 @@ export function TrainingExperience() {
           className="pointer-events-none absolute inset-0 lg:hidden"
         >
           <Image
-            src="/images/training-workshop.webp"
+            src="/images/training-workshop-sm.webp"
             alt=""
             fill
             preload
@@ -171,12 +171,10 @@ export function TrainingExperience() {
             <div className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
               <div className="relative aspect-[16/10] w-full">
                 <Image
-                  src="/images/training-workshop.webp"
+                  src="/images/training-workshop-sm.webp"
                   alt="Corporate team collaborating during an EQ14 leadership workshop"
                   fill
-                  preload
-                  fetchPriority="high"
-                  decoding="sync"
+                  loading="lazy"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
                 />

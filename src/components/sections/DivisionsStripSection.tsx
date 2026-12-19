@@ -47,10 +47,10 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <Image
-                src="/images/training-workshop.webp"
+                src="/images/training-workshop-sm.webp"
                 alt="Corporate leadership workshop"
                 fill
-                loading="eager"
+                loading="lazy"
                 sizes="(max-width: 639px) 50vw, 220px"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
@@ -84,10 +84,10 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <Image
-                src="/images/canvas-events-hero.jpg"
+                src="/images/canvas-events-hero-sm.webp"
                 alt="Contemporary corporate summit and executive retreat pavilion at dusk"
                 fill
-                loading="eager"
+                loading="lazy"
                 sizes="(max-width: 639px) 50vw, 220px"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
