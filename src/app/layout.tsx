@@ -86,6 +86,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${sora.variable} ${manrope.variable} ${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-[#F4F6F9] text-[#202A39]">
         <script
