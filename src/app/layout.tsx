@@ -88,7 +88,10 @@ export default function RootLayout({
       className={`${sora.variable} ${manrope.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-[#F4F6F9] text-[#202A39]">
+      <body
+        className="flex min-h-full flex-col bg-[#F4F6F9] text-[#202A39]"
+        suppressHydrationWarning
+      >
         <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Static JSON-LD schema with '<' escaped to '\u003c'
