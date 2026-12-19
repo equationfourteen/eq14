@@ -11,7 +11,7 @@ export const siteConfig = {
   descriptor: "Corporate Growth | Learning | Innovation | Execution",
   brandStatement: BRAND_STATEMENT_PARAGRAPHS.join(" "),
   brandStatementParagraphs: BRAND_STATEMENT_PARAGRAPHS,
-  url: "https://equation14.com",
+  url: "https://www.equation14.com",
   contact: {
     emailPlaceholder: "connect@equation14.com",
     phonePlaceholder: "+91 89598 17421",

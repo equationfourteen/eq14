@@ -11,7 +11,7 @@ import {
 } from "@/lib/seo";
 
 const PAGE_DESCRIPTION =
-  "How EQ14 uses browser storage, session identifiers, and diagnostic telemetry across equation14.com.";
+  "How EQ14 uses browser storage, session identifiers, and diagnostic telemetry across www.equation14.com.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Cookie & Tracking Notice",
