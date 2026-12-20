@@ -179,38 +179,6 @@ export function TrainingExperience() {
                   className="object-cover"
                 />
               </div>
-              <div className="grid grid-cols-3 divide-x divide-[#244F91]/10 border-t border-[#244F91]/10 bg-white px-4 py-4 text-center">
-                <div>
-                  <div className="eq14-metric-num text-lg font-semibold text-[#244F91]">
-                    12
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto mt-1.5 block h-0.5 w-6 rounded-full bg-[#FFCA20]"
-                  />
-                  <div className="text-xs text-[#66748A]">Training domains</div>
-                </div>
-                <div>
-                  <div className="eq14-metric-num text-lg font-semibold text-[#F29A38]">
-                    06
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto mt-1.5 block h-0.5 w-6 rounded-full bg-[#FFCA20]"
-                  />
-                  <div className="text-xs text-[#66748A]">Signature cohorts</div>
-                </div>
-                <div>
-                  <div className="eq14-metric-num text-lg font-semibold text-[#8C78C9]">
-                    05
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto mt-1.5 block h-0.5 w-6 rounded-full bg-[#FFCA20]"
-                  />
-                  <div className="text-xs text-[#66748A]">Delivery stages</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

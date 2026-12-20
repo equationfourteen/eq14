@@ -98,9 +98,6 @@ export function TrainingSolutionsSections({
                     <span className="font-[family-name:var(--font-sora)] text-sm font-medium text-[#202A39] sm:text-base">
                       Key focus areas
                     </span>
-                    <span className="eq14-metric-num text-[11px] text-[#66748A] sm:text-xs">
-                      {track.focusAreas.length} modules
-                    </span>
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3">
