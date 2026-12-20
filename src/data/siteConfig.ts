@@ -3,7 +3,9 @@ const BRAND_STATEMENT_PARAGRAPHS = [
   "We work with organisations to bridge skill gaps, develop talent and build effective leadership through customised, industry-driven training solutions. By combining practical learning with evolving business needs, we help create competent workforces and high-performing organisations",
 ];
 
-export const siteConfig = {
+import { withSiteOverrides } from "@/lib/siteBuilderMerge";
+
+const BASE_siteConfig = {
   name: "EQ14",
   legalName: "EQ14",
   primaryTagline: "EMPOWER. EVOLVE. EXECUTE.",
@@ -33,3 +35,5 @@ export const siteConfig = {
       "EQ14 presents architectural capabilities and program frameworks without fabricated metrics or unverified claims.",
   },
 };
+
+export const siteConfig = withSiteOverrides("siteConfig", BASE_siteConfig);

@@ -4,7 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { MagneticButton } from "../animations/MagneticButton";
 import { TypewriterPhrases } from "./TypewriterPhrases";
-import { usePublicContent } from "../providers/PublicContentProvider";
+import { resolvePublicMediaUrl, usePublicContent } from "../providers/PublicContentProvider";
+import { siteImages } from "@/lib/siteBuilderMerge";
 
 export function HeroSection() {
   const {
@@ -65,11 +66,12 @@ export function HeroSection() {
           loop
           playsInline
           preload="auto"
+          poster={resolvePublicMediaUrl(siteImages.heroPoster)}
           aria-hidden="true"
           tabIndex={-1}
           suppressHydrationWarning
         >
-          <source src="/hero.mp4" type="video/mp4" />
+          <source src={resolvePublicMediaUrl(siteImages.heroVideo)} type="video/mp4" />
         </video>
         {/* Mobile vertical cinema scrim: even contrast for top tagline, centered headline, and bottom CTAs */}
         <div

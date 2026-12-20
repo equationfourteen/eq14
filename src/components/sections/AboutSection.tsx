@@ -12,6 +12,7 @@ import {
   usePublicContent,
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
+import { siteImages } from "@/lib/siteBuilderMerge";
 
 type IconProps = { className?: string };
 
@@ -388,7 +389,7 @@ export function AboutSection() {
       {/* Henri Fayol's 14 Principles over The value we Aim to Create background */}
       <div className="relative flex w-full items-center overflow-hidden bg-[#0A162B] py-10 text-white sm:py-12 lg:min-h-[56.25vw] lg:py-8">
         <Image
-          src="/images/value-aim-to-create.jpg"
+          src={siteImages.about}
           alt=""
           aria-hidden="true"
           fill

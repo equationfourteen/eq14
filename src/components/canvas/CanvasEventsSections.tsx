@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
+import { siteImages } from "@/lib/siteBuilderMerge";
 
 export function CanvasEventsSections() {
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
@@ -101,7 +102,7 @@ export function CanvasEventsSections() {
               <figure className="overflow-hidden rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] sm:rounded-2xl">
                 <div className="relative aspect-[16/10] w-full">
                   <Image
-                    src="/images/canvas-retreat-spotlight.jpg"
+                    src={siteImages.canvasRetreat}
                     alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"

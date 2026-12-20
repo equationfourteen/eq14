@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Compass, Users } from "lucide-react";
+import { siteImages } from "@/lib/siteBuilderMerge";
 
 export function DivisionsStripSection() {
   return (
@@ -47,7 +48,7 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <Image
-                src="/images/training-workshop-sm.webp"
+                src={siteImages.trainingWorkshop}
                 alt="Corporate leadership workshop"
                 fill
                 loading="lazy"
@@ -84,7 +85,7 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <Image
-                src="/images/canvas-events-hero-sm.webp"
+                src={siteImages.canvasCard}
                 alt="Contemporary corporate summit and executive retreat pavilion at dusk"
                 fill
                 loading="lazy"

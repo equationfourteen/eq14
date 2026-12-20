@@ -2,6 +2,7 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
+import { siteImages } from "@/lib/siteBuilderMerge";
 
 interface EQ14LogoProps {
   variant?: "light" | "dark";
@@ -19,8 +20,8 @@ export function EQ14Logo({
   return (
     <div className={cn("inline-flex flex-col select-none", className)}>
       <img
-        src="/logo.webp"
-        srcSet="/logo-sm.webp 240w, /logo.webp 420w"
+        src={siteImages.logo}
+        srcSet={`${siteImages.logoSmall} 240w, ${siteImages.logo} 420w`}
         sizes="(min-width: 640px) 160px, 140px"
         alt="EQ14 — Empower. Evolve. Execute."
         width={420}

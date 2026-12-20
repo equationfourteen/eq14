@@ -1,4 +1,5 @@
 import seoOverridesJson from "@/data/seo-overrides.json";
+import { withSiteOverrides } from "@/lib/siteBuilderMerge";
 
 export type FaqPageKey = "home" | "training" | "canvas";
 
@@ -109,8 +110,10 @@ const overrideFaqs = (
   seoOverridesJson as { aeo?: { faqs?: Partial<Record<FaqPageKey, FaqCollection>> } }
 )?.aeo?.faqs;
 
-export const faqContent: Record<FaqPageKey, FaqCollection> = {
+const BASE_faqContent: Record<FaqPageKey, FaqCollection> = {
   home: overrideFaqs?.home?.items ? overrideFaqs.home : DEFAULT_FAQ_CONTENT.home,
   training: overrideFaqs?.training?.items ? overrideFaqs.training : DEFAULT_FAQ_CONTENT.training,
   canvas: overrideFaqs?.canvas?.items ? overrideFaqs.canvas : DEFAULT_FAQ_CONTENT.canvas,
 };
+
+export const faqContent = withSiteOverrides("faqContent", BASE_faqContent);

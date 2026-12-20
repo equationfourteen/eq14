@@ -1,3 +1,5 @@
+import { withSiteOverrides } from "@/lib/siteBuilderMerge";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -5,7 +7,7 @@ export interface NavItem {
   divisionTag?: string;
 }
 
-export const primaryNavigation: NavItem[] = [
+const BASE_primaryNavigation: NavItem[] = [
   {
     label: "Home",
     href: "/",
@@ -28,7 +30,7 @@ export const primaryNavigation: NavItem[] = [
   },
 ];
 
-export const footerColumns = [
+const BASE_footerColumns = [
   {
     title: "Independent Divisions",
     links: [
@@ -47,3 +49,6 @@ export const footerColumns = [
     ],
   },
 ];
+
+export const primaryNavigation = withSiteOverrides("primaryNavigation", BASE_primaryNavigation);
+export const footerColumns = withSiteOverrides("footerColumns", BASE_footerColumns);

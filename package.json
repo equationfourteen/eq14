@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "sync-seo": "node scripts/sync-seo.mjs",
-    "prebuild": "node scripts/sync-seo.mjs",
+    "prebuild": "node scripts/sync-seo.mjs && node scripts/sync-content.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

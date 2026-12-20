@@ -14,6 +14,7 @@ import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { cn } from "@/lib/utils";
+import { siteImages } from "@/lib/siteBuilderMerge";
 
 const SKILL_RINGS = [
   { label: "Leadership", accent: "#244F91", pct: 88 },
@@ -45,7 +46,7 @@ export function TrainingExperience() {
           className="pointer-events-none absolute inset-0 lg:hidden"
         >
           <Image
-            src="/images/training-workshop-sm.webp"
+            src={siteImages.trainingWorkshop}
             alt=""
             fill
             preload
@@ -171,7 +172,7 @@ export function TrainingExperience() {
             <div className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
               <div className="relative aspect-[16/10] w-full">
                 <Image
-                  src="/images/training-workshop-sm.webp"
+                  src={siteImages.trainingWorkshop}
                   alt="Corporate team collaborating during an EQ14 leadership workshop"
                   fill
                   loading="lazy"

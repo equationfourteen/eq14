@@ -1,3 +1,5 @@
+import { withSiteOverrides } from "@/lib/siteBuilderMerge";
+
 export interface TrainingCategory {
   id: string;
   index: string;
@@ -27,7 +29,7 @@ export interface TrainingMethodStep {
   deliverable: string;
 }
 
-export const corporateTrainingData = {
+const BASE_corporateTrainingData = {
   divisionName: "EQ14 Corporate Training",
   divisionNumber: "01",
   tagline: "Developing People Strengthening Performance",
@@ -308,7 +310,7 @@ export interface IdeaToExecuteStage {
   deliverables: string[];
 }
 
-export const corporateCanvasData = {
+const BASE_corporateCanvasData = {
   divisionName: "EQ14 Corporate Canvas",
   divisionNumber: "02",
   tagline: "Conceptualising Experiences Creating Connections Delivering Impact",
@@ -639,7 +641,7 @@ export interface TrainingPracticeTrack {
   accent: string;
 }
 
-export const corporateTrainingExtendedData = {
+const BASE_corporateTrainingExtendedData = {
   heading: "Developing Capabilities Elevating Performance",
   visionStatement:
     "With a vision to serve organisations across India and international markets, we provide comprehensive corporate training, skill development, capacity-building and professional development solutions.",
@@ -726,7 +728,7 @@ export interface CanvasEventPortfolioCategory {
   note?: string;
 }
 
-export const corporateCanvasEventsData = {
+const BASE_corporateCanvasEventsData = {
   heading: "Conceptualising Experiences Creating Connections Delivering Impact",
   intro:
     "We specialise in conceptualising, planning, organising, managing and executing corporate events, business gatherings and destination experiences across India and international markets.",
@@ -827,3 +829,17 @@ export const corporateCanvasEventsData = {
       "We bring ideas to life and create experiences worth remembering.",
   },
 };
+
+export const corporateTrainingData = withSiteOverrides(
+  "corporateTrainingData",
+  BASE_corporateTrainingData
+);
+export const corporateCanvasData = withSiteOverrides("corporateCanvasData", BASE_corporateCanvasData);
+export const corporateTrainingExtendedData = withSiteOverrides(
+  "corporateTrainingExtendedData",
+  BASE_corporateTrainingExtendedData
+);
+export const corporateCanvasEventsData = withSiteOverrides(
+  "corporateCanvasEventsData",
+  BASE_corporateCanvasEventsData
+);

@@ -1,4 +1,6 @@
-export const heroContent = {
+import { withSiteOverrides } from "@/lib/siteBuilderMerge";
+
+const BASE_heroContent = {
   eyebrow: "CORPORATE GROWTH & INNOVATION",
   headlineLines: [
     "Developing People",
@@ -15,3 +17,5 @@ export const heroContent = {
     href: "/corporate-canvas",
   },
 };
+
+export const heroContent = withSiteOverrides("heroContent", BASE_heroContent);
