@@ -1,10 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, BookOpen, Calendar, Sparkles } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { ScrollReveal } from "../animations/ScrollReveal";
-import { usePublicContent } from "../providers/PublicContentProvider";
+import {
+  type PublicDocsCategory,
+  type PublicDocsItem,
+  usePublicContent,
+} from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
 
 type IconProps = { className?: string };
@@ -205,10 +211,86 @@ const FAYOL_PRINCIPLES: FayolPrinciple[] = [
   { step: "14", title: "Esprit de Corps", icon: EspritHandshakeIcon },
 ];
 
+const DOC_BADGE_TONE: Record<PublicDocsCategory, string> = {
+  Article: "border-[#244F91]/25 bg-[#244F91]/8 text-[#244F91]",
+  Blog: "border-[#087F82]/25 bg-[#087F82]/8 text-[#087F82]",
+  News: "border-[#101B33]/20 bg-[#101B33]/6 text-[#101B33]",
+  Achievement: "border-[#FFCA20]/50 bg-[#FFCA20]/18 text-[#735922]",
+};
+
+function formatTickerDate(raw: string): string {
+  if (!raw) return "Recent";
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return parsed.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function DocsTickerRow({ doc }: { doc: PublicDocsItem }) {
+  const badgeClass = DOC_BADGE_TONE[doc.category] ?? DOC_BADGE_TONE.Article;
+  return (
+    <Link
+      href={`/docs?post=${encodeURIComponent(doc.slug || doc.id)}`}
+      className="group block border-b border-[#101B33]/8 px-4 py-3.5 transition-colors hover:bg-[#F7F9FC] sm:px-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <span
+            className={cn(
+              "inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold",
+              badgeClass
+            )}
+          >
+            {doc.category}
+          </span>
+          {doc.featured && (
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFCA20]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#735922]">
+              <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+              <span>Featured</span>
+            </span>
+          )}
+        </div>
+        <span className="inline-flex items-center gap-1 text-[11px] text-[#66748A]">
+          <Calendar className="h-3 w-3" aria-hidden="true" />
+          <span>{formatTickerDate(doc.publishedDate)}</span>
+        </span>
+      </div>
+
+      <h3 className="mt-1.5 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#101B33] group-hover:text-[#244F91]">
+        {doc.title}
+      </h3>
+      <p className="mt-1 line-clamp-1 text-xs text-[#435066]">{doc.summary}</p>
+    </Link>
+  );
+}
+
 export function AboutSection() {
   const {
     siteContent: { about },
+    docs,
   } = usePublicContent();
+
+  const updatesEnabled = about.updatesEnabled !== false;
+  const updatesHeading = about.updatesHeading?.trim() || "Latest Updates";
+  const categoryFilter = about.updatesCategoryFilter || "All";
+  const maxItems = Math.max(1, Math.min(20, Number(about.updatesMaxItems || 8)));
+  const speedSeconds = Math.max(6, Math.min(60, Number(about.updatesSpeedSeconds || 22)));
+
+  const feedDocs = useMemo(() => {
+    return docs
+      .filter((doc) => {
+        if (doc.status !== "Published") return false;
+        if (doc.showInUpdates === false) return false;
+        if (categoryFilter !== "All" && doc.category !== categoryFilter) return false;
+        return true;
+      })
+      .slice(0, maxItems);
+  }, [docs, categoryFilter, maxItems]);
+
+  const shouldScroll = feedDocs.length >= 2;
 
   return (
     <section
@@ -216,11 +298,91 @@ export function AboutSection() {
       className="scroll-mt-20 bg-[#F4F6F9] pt-8 text-[#202A39] sm:pt-10 lg:pt-12"
     >
       <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10 lg:pb-12">
-        <SectionHeader
-          eyebrow={about.eyebrow}
-          title={about.title}
-          subtitle={about.statementParagraphs}
-        />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className={updatesEnabled ? "lg:col-span-7" : "lg:col-span-12"}>
+            <SectionHeader
+              eyebrow={about.eyebrow}
+              title={about.title}
+              subtitle={about.statementParagraphs}
+            />
+          </div>
+
+          {updatesEnabled && (
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#101B33]/12 bg-white shadow-[0_14px_34px_-22px_rgba(16,27,51,0.22)]">
+                <div className="flex items-center justify-between border-b border-[#101B33]/10 bg-[#F7F9FC] px-4 py-3 sm:px-5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full bg-[#FFCA20] ring-2 ring-[#FFCA20]/30"
+                    />
+                    <span className="font-[family-name:var(--font-sora)] text-xs font-semibold text-[#101B33] sm:text-sm">
+                      {updatesHeading}
+                    </span>
+                  </div>
+                </div>
+
+                {feedDocs.length === 0 ? (
+                  <div className="flex h-[220px] flex-col items-center justify-center px-6 text-center sm:h-[250px]">
+                    <BookOpen
+                      strokeWidth={1.5}
+                      className="h-7 w-7 text-[#66748A]"
+                      aria-hidden="true"
+                    />
+                    <p className="mt-3 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">
+                      Fresh updates from EQ14 Docs
+                    </p>
+                    <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#435066]">
+                      New articles, blogs, company news, and achievements appear here automatically once published.
+                    </p>
+                    <Link
+                      href="/docs"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#101B33]/15 bg-[#F7F9FC] px-3.5 py-2 text-xs font-semibold text-[#101B33] hover:border-[#244F91]/40"
+                    >
+                      <span>Open EQ14 Docs</span>
+                      <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 text-[#244F91]" />
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="eq14-updates-viewport relative h-[240px] overflow-hidden sm:h-[268px]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-4 bg-gradient-to-b from-white to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 bg-gradient-to-t from-white to-transparent"
+                    />
+
+                    {shouldScroll ? (
+                      <div
+                        className="eq14-updates-track"
+                        style={{ animationDuration: `${speedSeconds}s` }}
+                      >
+                        <div>
+                          {feedDocs.map((doc) => (
+                            <DocsTickerRow key={`a-${doc.id}`} doc={doc} />
+                          ))}
+                        </div>
+                        <div aria-hidden="true">
+                          {feedDocs.map((doc) => (
+                            <DocsTickerRow key={`b-${doc.id}`} doc={doc} />
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        {feedDocs.map((doc) => (
+                          <DocsTickerRow key={doc.id} doc={doc} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Henri Fayol's 14 Principles over The value we Aim to Create background */}

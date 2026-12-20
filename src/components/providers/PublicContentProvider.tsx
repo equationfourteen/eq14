@@ -150,7 +150,7 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
       title: "Building Capabilities Creating Possibilities",
       statementParagraphs: siteConfig.brandStatementParagraphs,
       updatesEnabled: true,
-      updatesHeading: "Latest Updates & Docs",
+      updatesHeading: "Latest Updates",
       updatesCategoryFilter: "All",
       updatesMaxItems: 8,
       updatesSpeedSeconds: 22,
