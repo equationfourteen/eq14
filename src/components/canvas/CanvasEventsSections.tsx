@@ -123,7 +123,7 @@ export function CanvasEventsSections() {
           <div className="mt-10 sm:mt-14">
             <div className="mb-4 flex items-center justify-between">
               <span className="text-xs font-medium text-[#087F82] sm:text-[13px]">
-                Our event &amp; experience portfolio
+                Every Event Has a Purpose Every Experience Has an Impact
               </span>
               <span className="eq14-metric-num text-[11px] text-[#58667B] sm:text-xs">
                 01 — 05 verticals
