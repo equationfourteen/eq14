@@ -44,7 +44,7 @@ const DEFAULT_FAQ_CONTENT: Record<FaqPageKey, FaqCollection> = {
     eyebrow: "Training questions",
     heading: "Questions about EQ14 Corporate Training",
     subheading:
-      "Key details on our twelve training domains, specialized practice tracks, and Idea to Execute pipeline.",
+      "Key details on our twelve training domains, specialized practice tracks, and five-stage engagement methodology.",
     path: "/corporate-training/",
     items: [
       {
@@ -58,9 +58,9 @@ const DEFAULT_FAQ_CONTENT: Record<FaqPageKey, FaqCollection> = {
           "The division is organized into two specialized practice tracks: CXO ETHOS for executive and C-suite development across nine focus areas including strategic leadership, coaching, governance, and AI transformation; and Corporate & Workforce Development for employee teams across twelve focus areas spanning communication, soft skills, sales, productivity, and digital literacy.",
       },
       {
-        question: "How does the EQ14 Idea to Execute pipeline work?",
+        question: "How does EQ14 structure Corporate Training delivery from assessment to impact?",
         answer:
-          "EQ14 Idea to Execute is a six-stage framework moving concepts from Ideate and Validate through Design, Develop, Execute, and Measure. Each stage pairs structured activities with canvas tools such as the Innovation Canvas, Value Proposition Canvas, Business Model Canvas, Customer Experience Canvas, AI Transformation Canvas, and Project Execution Canvas.",
+          "Corporate Training engagements follow a five-stage engagement methodology—Assess, Design, Deliver, Evaluate, and Improve—moving from stakeholder interviews and skill-gap diagnostics to tailored program blueprinting, facilitated cohorts, workplace application evaluation, and continuous improvement.",
       },
       {
         question: "How can an organisation request a customised training cohort?",
@@ -73,13 +73,18 @@ const DEFAULT_FAQ_CONTENT: Record<FaqPageKey, FaqCollection> = {
     eyebrow: "Corporate Canvas questions",
     heading: "Questions about EQ14 Corporate Canvas",
     subheading:
-      "How EQ14 plans end-to-end corporate events, destination retreats, strategic canvases, and delivery stages.",
+      "How EQ14 plans end-to-end corporate events, destination retreats, strategic canvases, and the Idea to Execute pipeline.",
     path: "/corporate-canvas/",
     items: [
       {
         question: "What types of corporate events does EQ14 Corporate Canvas deliver?",
         answer:
           "EQ14 Corporate Canvas delivers five event and experience verticals across India and international markets: Corporate Conferences & Business Gatherings, Corporate Planning & Leadership Retreats, Destination Retreats & Experiences, Employee Engagement & Team Experiences, and Brand & Business Experiences including product launches and activations.",
+      },
+      {
+        question: "How does the EQ14 Idea to Execute pipeline work?",
+        answer:
+          "EQ14 Idea to Execute is a five-stage framework moving concepts from Ideate and Design through Validate, Develop, and Execute. Each stage pairs structured activities with canvas tools such as the Innovation Canvas, Business Model Canvas, Customer Experience Canvas, Value Proposition Canvas, AI Transformation Canvas, and Project Execution Canvas.",
       },
       {
         question: "What is included in EQ14's End-to-End Event Management?",
@@ -92,9 +97,9 @@ const DEFAULT_FAQ_CONTENT: Record<FaqPageKey, FaqCollection> = {
           "The explorer organizes twelve structured canvases across four categories: Foundation (Business Model, Value Proposition, Startup), Growth & Market (Innovation, Product Strategy, Marketing, Customer Experience), Organization & AI (Leadership, Employee Development, AI Transformation), and Execution (Project Execution, Event Planning).",
       },
       {
-        question: "What methodology guides EQ14 Corporate Canvas engagements?",
+        question: "How can organisations plan a custom event or retreat with EQ14 Corporate Canvas?",
         answer:
-          "Corporate Canvas engagements follow a five-stage delivery cycle—Assess, Design, Deliver, Evaluate, and Improve—moving from stakeholder interviews and skill-gap or context diagnostics to custom program blueprinting, facilitated delivery, cohort or engagement evaluation, and continuous improvement.",
+          "Organisations can share event objectives, attendee profile, destination preferences, and timelines through the Corporate Canvas inquiry desk (/contact/?division=canvas) to receive a curated experience concept and execution plan.",
       },
     ],
   },

@@ -11,7 +11,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
-import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
+import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { cn } from "@/lib/utils";
 
@@ -298,8 +298,13 @@ export function TrainingExperience() {
         </div>
       </section>
 
-      {/* EQ14 Idea to Execute: From Concept to Business Reality */}
-      <IdeaToExecuteSection tone="training" />
+      {/* Assess. Design. Deliver. Evaluate. Improve. */}
+      <DeliveryMethodologySection
+        id="delivery-methodology"
+        tone="training"
+        eyebrow="Engagement methodology"
+        description="Select any stage to see how EQ14 moves corporate training engagements from diagnostic assessment through sustained workplace improvement."
+      />
 
       {/* Dynamic Published Catalog from Admin API (Google Sheets) */}
       <LiveCatalogBand division="Corporate Training" />

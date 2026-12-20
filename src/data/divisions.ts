@@ -570,7 +570,7 @@ export const corporateCanvasData = {
   ] as CanvasFramework[],
   ideaToExecute: {
     programName: "EQ14 Idea to Execute",
-    headline: "From Concept to Business Reality.",
+    headline: "From Concept to Completion",
     status: "proposed" as const,
     stages: [
       {
@@ -583,19 +583,19 @@ export const corporateCanvasData = {
       },
       {
         step: "02",
-        title: "Validate",
-        summary: "Test problem urgency, buyer willingness, and operational feasibility before heavy build.",
-        activities: ["Customer discovery interviews", "Market & competitor sizing", "Assumption stress-testing"],
-        tools: ["Value Proposition Canvas", "Feasibility Matrix"],
-        deliverables: ["Evidence-Backed Validation Brief"],
-      },
-      {
-        step: "03",
         title: "Design",
         summary: "Architect the business model, customer journey, and technical/operational blueprint.",
         activities: ["Operating model design", "Unit economics modeling", "UX & service blueprinting"],
         tools: ["Business Model Canvas", "Customer Experience Canvas"],
         deliverables: ["Complete Strategic & Experience Blueprint"],
+      },
+      {
+        step: "03",
+        title: "Validate",
+        summary: "Test problem urgency, buyer willingness, and operational feasibility before heavy build.",
+        activities: ["Customer discovery interviews", "Market & competitor sizing", "Assumption stress-testing"],
+        tools: ["Value Proposition Canvas", "Feasibility Matrix"],
+        deliverables: ["Evidence-Backed Validation Brief"],
       },
       {
         step: "04",
@@ -612,14 +612,6 @@ export const corporateCanvasData = {
         activities: ["Phased market/internal rollout", "Team coordination cadences", "Bottleneck resolution"],
         tools: ["Project Execution Canvas", "Milestone Trackers"],
         deliverables: ["Live Deployment & Delivery Governance"],
-      },
-      {
-        step: "06",
-        title: "Measure",
-        summary: "Evaluate verified KPIs, capture operational learnings, and scale what works.",
-        activities: ["KPI dashboard reviews", "Outcome evaluation audits", "Iteration planning"],
-        tools: ["Business Intelligence Dashboards", "Outcome Reviews"],
-        deliverables: ["Verified Outcome Report & Scale Roadmap"],
       },
     ] as IdeaToExecuteStage[],
   },

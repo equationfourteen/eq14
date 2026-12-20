@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { corporateCanvasData } from "@/data/divisions";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { CanvasEventsSections } from "./CanvasEventsSections";
-import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
+import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 
 export function CanvasExperience() {
@@ -92,13 +92,8 @@ export function CanvasExperience() {
 
       <CanvasEventsSections />
 
-      {/* 3. Assess. Design. Deliver. Evaluate. Improve. */}
-      <DeliveryMethodologySection
-        id="delivery-methodology"
-        tone="canvas"
-        eyebrow="Engagement methodology"
-        description="Select any stage to see how EQ14 moves canvas engagements from diagnostic assessment through sustained improvement."
-      />
+      {/* EQ14 Idea to Execute: From Concept to Completion */}
+      <IdeaToExecuteSection tone="canvas" />
 
       {/* Dynamic Published Catalog from Admin API (Google Sheets) */}
       <LiveCatalogBand division="Corporate Canvas" />

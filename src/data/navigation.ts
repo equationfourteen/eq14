@@ -30,7 +30,7 @@ export const footerColumns = [
     links: [
       { label: "EQ14 Corporate Training", href: "/corporate-training" },
       { label: "EQ14 Corporate Canvas", href: "/corporate-canvas" },
-      { label: "Idea to Execute", href: "/corporate-training#idea-to-execute" },
+      { label: "Idea to Execute", href: "/corporate-canvas#idea-to-execute" },
       { label: "Practice Tracks", href: "/corporate-training#practice-tracks" },
     ],
   },

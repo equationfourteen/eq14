@@ -75,14 +75,14 @@ export function IdeaToExecuteSection({
             </h2>
           </div>
           <span className={cn("text-xs", styles.sequence)}>
-            Ideate → Validate → Design → Develop → Execute → Measure
+            Ideate → Design → Validate → Develop → Execute
           </span>
         </div>
 
         <div
           role="tablist"
           aria-label="Idea to Execute stages"
-          className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
+          className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
         >
           {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
             const active = idx === activeStageIdx;

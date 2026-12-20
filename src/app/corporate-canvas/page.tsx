@@ -4,7 +4,6 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import {
   corporateCanvasData,
   corporateCanvasEventsData,
-  corporateTrainingData,
 } from "@/data/divisions";
 import {
   buildBreadcrumbSchema,
@@ -31,6 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
     "Destination Retreats",
     "Business Model Canvas",
     "AI Transformation Canvas",
+    "Idea to Execute",
   ],
 });
 
@@ -74,9 +74,9 @@ const canvasSchemaGraph = {
     ),
     buildItemListSchema(
       "/corporate-canvas/",
-      "engagement-methodology",
-      "EQ14 Engagement Methodology",
-      corporateTrainingData.methodology.map((stage) => ({
+      "idea-to-execute",
+      "EQ14 Idea to Execute Pipeline",
+      corporateCanvasData.ideaToExecute.stages.map((stage) => ({
         name: `${stage.step}. ${stage.title}`,
         description: stage.summary,
       }))

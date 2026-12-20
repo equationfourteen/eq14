@@ -20,13 +20,13 @@ const RECOVERY_LINKS = [
   },
   {
     label: "Corporate Training",
-    detail: "12 training domains, CXO ETHOS, and Idea to Execute.",
+    detail: "12 training domains, CXO ETHOS, and engagement methodology.",
     href: "/corporate-training",
     icon: Users,
   },
   {
     label: "Corporate Canvas",
-    detail: "Events, retreats, and 12 business strategy canvases.",
+    detail: "Events, retreats, Idea to Execute, and strategic canvases.",
     href: "/corporate-canvas",
     icon: Compass,
   },

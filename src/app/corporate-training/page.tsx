@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { TrainingExperience } from "@/components/training/TrainingExperience";
 import { FaqSection } from "@/components/sections/FaqSection";
 import {
-  corporateCanvasData,
   corporateTrainingData,
   corporateTrainingExtendedData,
 } from "@/data/divisions";
@@ -17,7 +16,7 @@ import {
 } from "@/lib/seo";
 
 const PAGE_DESCRIPTION =
-  "Develop People. Build Potential. Drive Performance. Transform workplace capabilities through EQ14 Corporate Training—12 specialized programs, CXO ETHOS and Workforce Development tracks, and the Idea to Execute pipeline.";
+  "Develop People. Build Potential. Drive Performance. Transform workplace capabilities through EQ14 Corporate Training—12 specialized programs, CXO ETHOS and Workforce Development tracks, and our 5-stage engagement methodology.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "EQ14 Corporate Training",
@@ -30,7 +29,6 @@ export const metadata: Metadata = buildPageMetadata({
     "CXO ETHOS",
     "Corporate & Workforce Development",
     "AI and Digital Skills Training",
-    "Idea to Execute",
   ],
 });
 
@@ -74,9 +72,9 @@ const trainingSchemaGraph = {
     ),
     buildItemListSchema(
       "/corporate-training/",
-      "idea-to-execute",
-      "EQ14 Idea to Execute Pipeline",
-      corporateCanvasData.ideaToExecute.stages.map((stage) => ({
+      "delivery-methodology",
+      "EQ14 Engagement Methodology",
+      corporateTrainingData.methodology.map((stage) => ({
         name: `${stage.step}. ${stage.title}`,
         description: stage.summary,
       }))
