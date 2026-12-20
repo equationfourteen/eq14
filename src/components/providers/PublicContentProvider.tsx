@@ -19,6 +19,7 @@ export interface PublicDocsItem {
   coverImageUrl: string;
   publishedDate: string;
   featured: boolean;
+  showInUpdates?: boolean;
   status: "Published" | "Draft" | "Archived";
   createdAt?: string;
   updatedAt?: string;
@@ -47,10 +48,11 @@ export interface PublicSiteContent {
     eyebrow: string;
     title: string;
     statementParagraphs: string[];
-    visionTitle: string;
-    visionBody: string;
-    missionTitle: string;
-    missionBody: string;
+    updatesEnabled?: boolean;
+    updatesHeading?: string;
+    updatesCategoryFilter?: "All" | PublicDocsCategory;
+    updatesMaxItems?: number;
+    updatesSpeedSeconds?: number;
   };
   contact: {
     email: string;
@@ -147,12 +149,11 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
       eyebrow: "Who We Are",
       title: "Building Capabilities Creating Possibilities",
       statementParagraphs: siteConfig.brandStatementParagraphs,
-      visionTitle: "Where learning, strategy, and execution operate as one",
-      visionBody:
-        "To stand as a trusted partner for organizations seeking measurable workforce growth, structured strategic clarity, and disciplined execution of bold business ideas.",
-      missionTitle: "Empower Evolve Execute",
-      missionBody:
-        "To equip leaders, professionals, and organizations with practical capability programs and structured strategy canvases that turn concepts into sustained operational impact.",
+      updatesEnabled: true,
+      updatesHeading: "Latest Updates & Docs",
+      updatesCategoryFilter: "All",
+      updatesMaxItems: 8,
+      updatesSpeedSeconds: 22,
     },
     contact: {
       email: siteConfig.contact.emailPlaceholder,

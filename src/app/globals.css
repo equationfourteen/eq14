@@ -286,6 +286,27 @@ body {
   animation: eq14CaretBlink 1.05s steps(1, end) infinite;
 }
 
+@keyframes eq14VerticalUpdatesScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.eq14-updates-track {
+  display: flex;
+  flex-direction: column;
+  animation: eq14VerticalUpdatesScroll 22s linear infinite;
+  will-change: transform;
+}
+
+.eq14-updates-viewport:hover .eq14-updates-track,
+.eq14-updates-viewport:focus-within .eq14-updates-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
