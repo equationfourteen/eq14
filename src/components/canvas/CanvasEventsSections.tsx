@@ -302,9 +302,6 @@ export function CanvasEventsSections() {
                 <span className="h-[1px] w-4 bg-[#FFCA20]" />
                 <span>{corporateCanvasEventsData.endToEnd.heading}</span>
               </div>
-              <h2 className="eq14-section-title mt-2 text-white">
-                {corporateCanvasEventsData.endToEnd.tagline}
-              </h2>
               <p className="mt-2.5 max-w-xl text-xs leading-relaxed text-[#D7E6E2] sm:mt-3 sm:text-sm">
                 {corporateCanvasEventsData.endToEnd.description}
               </p>
