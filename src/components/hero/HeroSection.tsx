@@ -67,6 +67,7 @@ export function HeroSection() {
           preload="auto"
           aria-hidden="true"
           tabIndex={-1}
+          suppressHydrationWarning
         >
           <source src="/hero.mp4" type="video/mp4" />
         </video>
