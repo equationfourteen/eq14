@@ -12,6 +12,7 @@ const DEFAULT_ROUTES: Array<{ path: string; changeFrequency: ChangeFreq; priorit
   { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/corporate-training", changeFrequency: "monthly", priority: 1.0 },
   { path: "/corporate-canvas", changeFrequency: "monthly", priority: 1.0 },
+  { path: "/docs", changeFrequency: "weekly", priority: 0.9 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy", changeFrequency: "monthly", priority: 0.3 },
   { path: "/cookies", changeFrequency: "monthly", priority: 0.3 },

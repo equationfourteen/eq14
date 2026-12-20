@@ -54,8 +54,8 @@ export function ContactWorkspace({ intro, details }: ContactWorkspaceProps) {
           <ContactForm />
         </div>
 
-        <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
-          <ContactDetailsCards className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-1" />
+        <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <ContactDetailsCards className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:mt-5 lg:grid-cols-1" />
         </div>
       </div>
     );

@@ -5,6 +5,25 @@ import { heroContent } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
 import { setRuntimeSubmitInterval } from "@/components/forms/form-utils";
 
+export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement";
+
+export interface PublicDocsItem {
+  id: string;
+  category: PublicDocsCategory;
+  slug: string;
+  title: string;
+  summary: string;
+  content: string;
+  author: string;
+  tag: string;
+  coverImageUrl: string;
+  publishedDate: string;
+  featured: boolean;
+  status: "Published" | "Draft" | "Archived";
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface PublicCatalogItem {
   id: string;
   division: "Corporate Training" | "Corporate Canvas";
@@ -109,6 +128,7 @@ export interface PublicSeoConfig {
 interface PublicContentBundle {
   siteContent: PublicSiteContent;
   catalog: PublicCatalogItem[];
+  docs: PublicDocsItem[];
   weeklyVelocity: PublicDailyActivityPoint[];
   publicSettings: PublicSettings;
   seoConfig?: PublicSeoConfig;
@@ -141,6 +161,7 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
     },
   },
   catalog: [],
+  docs: [],
   weeklyVelocity: [],
   publicSettings: {
     contactEmail: siteConfig.contact.emailPlaceholder,
@@ -154,7 +175,7 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
 
 const PublicContentContext = createContext<PublicContentBundle>(DEFAULT_BUNDLE);
 
-function resolveApiOrigin(): string | null {
+export function resolvePublicApiOrigin(): string | null {
   const explicit = process.env.NEXT_PUBLIC_PUBLIC_API_URL?.trim();
   if (explicit) return explicit.replace(/\/+$/, "");
 
@@ -168,11 +189,22 @@ function resolveApiOrigin(): string | null {
   }
 }
 
+export function resolvePublicMediaUrl(url: string): string {
+  const value = String(url || "").trim();
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value) || value.startsWith("data:")) return value;
+  if (value.startsWith("/api/")) {
+    const origin = resolvePublicApiOrigin();
+    return origin ? `${origin}${value}` : value;
+  }
+  return value;
+}
+
 export function PublicContentProvider({ children }: { children: React.ReactNode }) {
   const [bundle, setBundle] = useState<PublicContentBundle>(DEFAULT_BUNDLE);
 
   useEffect(() => {
-    const origin = resolveApiOrigin();
+    const origin = resolvePublicApiOrigin();
     if (!origin) return;
 
     let activeController: AbortController | null = null;
@@ -196,6 +228,7 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
           setBundle({
             siteContent: data.siteContent ?? DEFAULT_BUNDLE.siteContent,
             catalog: Array.isArray(data.catalog) ? data.catalog : [],
+            docs: Array.isArray(data.docs) ? data.docs : [],
             weeklyVelocity: Array.isArray(data.weeklyVelocity) ? data.weeklyVelocity : [],
             publicSettings: data.publicSettings ?? DEFAULT_BUNDLE.publicSettings,
             seoConfig: data.seoConfig,

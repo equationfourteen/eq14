@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Compass, Home, Mail, Users } from "lucide-react";
+import { ArrowRight, Compass, FileText, Home, Mail, Users } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -29,6 +29,12 @@ const RECOVERY_LINKS = [
     detail: "Events, retreats, Idea to Execute, and strategic canvases.",
     href: "/corporate-canvas",
     icon: Compass,
+  },
+  {
+    label: "Docs",
+    detail: "Articles, blogs, company news, and achievements.",
+    href: "/docs",
+    icon: FileText,
   },
   {
     label: "Contact EQ14",

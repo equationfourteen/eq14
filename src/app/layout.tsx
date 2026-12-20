@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Sora, Manrope, Inter } from "next/font/google";
+import { Sora, Manrope, Inter, Montserrat, Lato } from "next/font/google";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { LiveAnnouncementBanner } from "@/components/layout/LiveAnnouncementBanner";
@@ -36,6 +36,20 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const lato = Lato({
+  subsets: ["latin"],
+  variable: "--font-lato",
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -89,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${manrope.variable} ${inter.variable} h-full antialiased`}
+      className={`${sora.variable} ${manrope.variable} ${inter.variable} ${montserrat.variable} ${lato.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body

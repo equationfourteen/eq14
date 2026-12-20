@@ -22,6 +22,10 @@ export const primaryNavigation: NavItem[] = [
     accentHex: "#087F82",
     divisionTag: "Division 02",
   },
+  {
+    label: "Docs",
+    href: "/docs",
+  },
 ];
 
 export const footerColumns = [
@@ -38,6 +42,7 @@ export const footerColumns = [
     title: "Organization",
     links: [
       { label: "About EQ14", href: "/#about" },
+      { label: "Docs", href: "/docs" },
       { label: "Contact", href: "/contact" },
     ],
   },
