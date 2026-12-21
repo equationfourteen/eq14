@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { useFormIntent } from "./useFormIntent";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 
 interface FormAsideMediaProps {
   className?: string;
@@ -34,13 +35,15 @@ export function FormAsideMedia({
       className={`overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_22px_55px_-32px_rgba(16,27,51,0.55)] ${fill ? "relative" : ""} ${className ?? ""}`}
     >
       {fill ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
-          className={imgClassName ?? "object-cover object-[50%_46%]"}
-        />
+        <ParallaxLayer fill speed={38} scaleRange={[1.05, 1.01]}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
+            className={imgClassName ?? "object-cover object-[50%_46%]"}
+          />
+        </ParallaxLayer>
       ) : (
         <Image
           src={src}

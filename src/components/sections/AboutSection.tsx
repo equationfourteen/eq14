@@ -9,6 +9,7 @@ import { ArrowRight, BookOpen, Calendar, Sparkles } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { FayolAnimatedBackdrop } from "./FayolAnimatedBackdrop";
 import { SectionBackdrop } from "./SectionBackdrop";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EQ14_EASE, EQ14_VIEWPORT } from "@/lib/animations";
 import {
@@ -340,15 +341,18 @@ export function AboutSection() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10 lg:pb-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className={updatesEnabled ? "lg:col-span-7" : "lg:col-span-12"}>
-            <SectionHeader
-              eyebrow={about.eyebrow}
-              title={about.title}
-              subtitle={about.statementParagraphs}
-            />
+            <ParallaxLayer speed={-24}>
+              <SectionHeader
+                eyebrow={about.eyebrow}
+                title={about.title}
+                subtitle={about.statementParagraphs}
+              />
+            </ParallaxLayer>
           </div>
 
           {updatesEnabled && (
             <div className="lg:col-span-5">
+              <ParallaxLayer speed={28}>
               <div
                 onClick={() => router.push("/docs")}
                 className="cursor-pointer overflow-hidden rounded-2xl border border-[#101B33]/12 bg-white shadow-[0_14px_34px_-22px_rgba(16,27,51,0.22)] transition-colors hover:border-[#244F91]/35"
@@ -432,6 +436,7 @@ export function AboutSection() {
                   </div>
                 )}
               </div>
+              </ParallaxLayer>
             </div>
           )}
         </div>

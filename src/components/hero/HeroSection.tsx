@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { MagneticButton } from "../animations/MagneticButton";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { TypewriterPhrases } from "./TypewriterPhrases";
 import { resolvePublicMediaUrl, usePublicContent } from "../providers/PublicContentProvider";
 import { siteImages } from "@/lib/siteBuilderMerge";
@@ -58,22 +59,24 @@ export function HeroSection() {
             className="eq14-skeleton-dark absolute inset-0"
           />
         )}
-        <video
-          ref={videoRef}
-          onLoadedData={() => setVideoReady(true)}
-          className="absolute inset-0 h-full w-full object-cover object-[72%_25%] opacity-85 sm:object-right sm:opacity-95"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={resolvePublicMediaUrl(siteImages.heroPoster)}
-          aria-hidden="true"
-          tabIndex={-1}
-          suppressHydrationWarning
-        >
-          <source src={resolvePublicMediaUrl(siteImages.heroVideo)} type="video/mp4" />
-        </video>
+        <ParallaxLayer fill hero speed={120} scaleRange={[1.04, 1.2]}>
+          <video
+            ref={videoRef}
+            onLoadedData={() => setVideoReady(true)}
+            className="h-full w-full object-cover object-[72%_25%] opacity-85 sm:object-right sm:opacity-95"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={resolvePublicMediaUrl(siteImages.heroPoster)}
+            aria-hidden="true"
+            tabIndex={-1}
+            suppressHydrationWarning
+          >
+            <source src={resolvePublicMediaUrl(siteImages.heroVideo)} type="video/mp4" />
+          </video>
+        </ParallaxLayer>
         {/* Mobile vertical cinema scrim: even contrast for top tagline, centered headline, and bottom CTAs */}
         <div
           className="absolute inset-0 sm:hidden"
@@ -107,7 +110,7 @@ export function HeroSection() {
           <TypewriterPhrases className="text-xs font-medium text-[#D0DAE8] sm:text-sm" />
         </div>
 
-        <div className="my-auto max-w-2xl py-4 sm:py-8">
+        <ParallaxLayer hero speed={-54} className="my-auto max-w-2xl py-4 sm:py-8">
           <SplitTextReveal
             as="h1"
             lines={hero.headlineLines}
@@ -125,7 +128,7 @@ export function HeroSection() {
           <div className="eq14-hero-rise mt-8 hidden flex-wrap items-center gap-3 sm:flex">
             {renderButtons(false)}
           </div>
-        </div>
+        </ParallaxLayer>
 
         <div className="eq14-hero-rise flex flex-col gap-2.5 sm:hidden">
           {renderButtons(true)}

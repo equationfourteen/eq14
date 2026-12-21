@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, Compass, Users } from "lucide-react";
 import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "./SectionBackdrop";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 
 export function DivisionsStripSection() {
   return (
@@ -37,15 +38,17 @@ export function DivisionsStripSection() {
             href="/corporate-training"
             className="group relative grid grid-cols-1 overflow-hidden rounded-xl border border-[#367DEB]/35 bg-[#172542] shadow-[0_14px_32px_-18px_rgba(16,27,51,0.45)] transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#367DEB] hover:bg-[#1B2D50] sm:grid-cols-12 sm:rounded-2xl"
           >
-            <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
-              <Image
-                src={siteImages.trainingWorkshop}
-                alt="Corporate leadership workshop"
-                fill
-                loading="lazy"
-                sizes="(max-width: 639px) 50vw, 220px"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
+              <ParallaxLayer fill speed={42} scaleRange={[1.05, 1.01]}>
+                <Image
+                  src={siteImages.trainingWorkshop}
+                  alt="Corporate leadership workshop"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 639px) 50vw, 220px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </ParallaxLayer>
             </div>
 
             <div className="flex flex-col justify-between p-3 sm:col-span-8 sm:p-6">
@@ -74,15 +77,17 @@ export function DivisionsStripSection() {
             href="/corporate-canvas"
             className="group relative grid grid-cols-1 overflow-hidden rounded-xl border border-[#12A88A]/35 bg-[#142D3D] shadow-[0_14px_32px_-18px_rgba(20,45,61,0.45)] transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#12A88A] hover:bg-[#163649] sm:grid-cols-12 sm:rounded-2xl"
           >
-            <div className="relative aspect-[16/10] w-full border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
-              <Image
-                src={siteImages.canvasCard}
-                alt="Contemporary corporate summit and executive retreat pavilion at dusk"
-                fill
-                loading="lazy"
-                sizes="(max-width: 639px) 50vw, 220px"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
+              <ParallaxLayer fill speed={42} scaleRange={[1.05, 1.01]}>
+                <Image
+                  src={siteImages.canvasCard}
+                  alt="Contemporary corporate summit and executive retreat pavilion at dusk"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 639px) 50vw, 220px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </ParallaxLayer>
             </div>
 
             <div className="flex flex-col justify-between p-3 sm:col-span-8 sm:p-6">

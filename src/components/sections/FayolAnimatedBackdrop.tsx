@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { m, useScroll, useTransform } from "motion/react";
 
 interface FayolAnimatedBackdropProps {
   reducedMotion: boolean;
@@ -41,12 +42,20 @@ const EQUATION_GLYPHS = [
   "Order · Equity",
 ];
 
-const DIAL_ANGLES = Array.from({ length: 14 }, (_, i) => ({
-  idx: i,
-  step: String(i + 1).padStart(2, "0"),
-  angleDeg: -90 + (i * 360) / 14,
-  angleRad: ((-90 + (i * 360) / 14) * Math.PI) / 180,
-}));
+const roundSvg = (n: number) => Math.round(n * 100) / 100;
+
+const DIAL_ANGLES = Array.from({ length: 14 }, (_, i) => {
+  const angleDeg = -90 + (i * 360) / 14;
+  const angleRad = (angleDeg * Math.PI) / 180;
+  return {
+    idx: i,
+    step: String(i + 1).padStart(2, "0"),
+    x1: roundSvg(Math.cos(angleRad) * 165),
+    y1: roundSvg(Math.sin(angleRad) * 165),
+    x2: roundSvg(Math.cos(angleRad) * 390),
+    y2: roundSvg(Math.sin(angleRad) * 390),
+  };
+});
 
 /**
  * Tailored animated backdrop combining Equation 14 mathematical glyphs,
@@ -57,8 +66,16 @@ export function FayolAnimatedBackdrop({
   reducedMotion,
   activeIndex,
 }: FayolAnimatedBackdropProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeIdxRef = useRef(activeIndex);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const auraY = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+  const wheelY = useTransform(scrollYProgress, [0, 1], [150, -150]);
 
   useEffect(() => {
     activeIdxRef.current = activeIndex;
@@ -285,35 +302,48 @@ export function FayolAnimatedBackdrop({
   }, [reducedMotion]);
 
   const activeDial = DIAL_ANGLES[activeIndex % 14] ?? DIAL_ANGLES[0];
-  const rayX = Math.cos(activeDial.angleRad) * 390;
-  const rayY = Math.sin(activeDial.angleRad) * 390;
+  const rayX = activeDial.x2;
+  const rayY = activeDial.y2;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[#060E1F]">
-      {/* Subtle drifting royal-blue and canvas-teal aura fields */}
-      <div
-        className={
-          reducedMotion
-            ? "absolute -top-28 -left-24 h-[440px] w-[440px] rounded-full opacity-25 blur-3xl"
-            : "eq14-aurora-a absolute -top-28 -left-24 h-[440px] w-[440px] rounded-full opacity-30 blur-3xl"
-        }
-        style={{ background: "radial-gradient(circle, #244F91 0%, transparent 70%)" }}
-      />
-      <div
-        className={
-          reducedMotion
-            ? "absolute -right-24 bottom-0 h-[460px] w-[460px] rounded-full opacity-25 blur-3xl"
-            : "eq14-aurora-b absolute -right-24 bottom-0 h-[460px] w-[460px] rounded-full opacity-30 blur-3xl"
-        }
-        style={{ background: "radial-gradient(circle, #087F82 0%, transparent 70%)" }}
-      />
-
-      {/* Precision 14-Principle Orbital Wheel synced to active card */}
-      <svg
-        viewBox="0 0 1000 1000"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full opacity-45"
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#060E1F]"
+    >
+      {/* Subtle drifting royal-blue and canvas-teal aura fields with scroll depth */}
+      <m.div
+        style={reducedMotion ? undefined : { y: auraY }}
+        className="absolute -inset-x-0 -inset-y-28 will-change-transform"
       >
+        <div
+          className={
+            reducedMotion
+              ? "absolute -top-28 -left-24 h-[440px] w-[440px] rounded-full opacity-25 blur-3xl"
+              : "eq14-aurora-a absolute -top-28 -left-24 h-[440px] w-[440px] rounded-full opacity-30 blur-3xl"
+          }
+          style={{ background: "radial-gradient(circle, #244F91 0%, transparent 70%)" }}
+        />
+        <div
+          className={
+            reducedMotion
+              ? "absolute -right-24 bottom-0 h-[460px] w-[460px] rounded-full opacity-25 blur-3xl"
+              : "eq14-aurora-b absolute -right-24 bottom-0 h-[460px] w-[460px] rounded-full opacity-30 blur-3xl"
+          }
+          style={{ background: "radial-gradient(circle, #087F82 0%, transparent 70%)" }}
+        />
+      </m.div>
+
+      {/* Precision 14-Principle Orbital Wheel synced to active card + scroll parallax */}
+      <m.div
+        style={reducedMotion ? undefined : { y: wheelY }}
+        className="absolute -inset-x-0 -inset-y-40 will-change-transform"
+      >
+        <svg
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="xMidYMid slice"
+          className="h-full w-full opacity-70"
+        >
         <g transform="translate(500 500)">
           <circle
             r={390}
@@ -340,24 +370,20 @@ export function FayolAnimatedBackdrop({
 
           {/* 14 Principle radial spokes around the Equation 14 wheel */}
           {DIAL_ANGLES.map((spoke) => {
-            const x1 = Math.cos(spoke.angleRad) * 165;
-            const y1 = Math.sin(spoke.angleRad) * 165;
-            const x2 = Math.cos(spoke.angleRad) * 390;
-            const y2 = Math.sin(spoke.angleRad) * 390;
             const active = spoke.idx === activeIndex;
             return (
               <g key={spoke.step}>
                 <line
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
+                  x1={spoke.x1}
+                  y1={spoke.y1}
+                  x2={spoke.x2}
+                  y2={spoke.y2}
                   stroke={active ? "rgba(255, 202, 32, 0.65)" : "rgba(148, 163, 184, 0.14)"}
                   strokeWidth={active ? 1.8 : 0.8}
                 />
                 <circle
-                  cx={x2}
-                  cy={y2}
+                  cx={spoke.x2}
+                  cy={spoke.y2}
                   r={active ? 5 : 2.5}
                   fill={active ? "#FFCA20" : "rgba(148, 197, 255, 0.4)"}
                 />
@@ -391,6 +417,7 @@ export function FayolAnimatedBackdrop({
           </text>
         </g>
       </svg>
+      </m.div>
 
       {/* Scalar Chain + Mathematical Equation Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />

@@ -8,6 +8,7 @@ import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 
 export function CanvasEventsSections() {
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
@@ -102,14 +103,16 @@ export function CanvasEventsSections() {
 
             <div className="lg:col-span-6">
               <figure className="overflow-hidden rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] sm:rounded-2xl">
-                <div className="relative aspect-[16/10] w-full">
-                  <Image
-                    src={siteImages.canvasRetreat}
-                    alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover"
-                  />
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
+                    <Image
+                      src={siteImages.canvasRetreat}
+                      alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </ParallaxLayer>
                 </div>
                 <figcaption className="flex items-center justify-between gap-3 border-t border-[#142D3D]/8 bg-white px-4 py-3 text-[11px] text-[#435066] sm:px-5 sm:py-3.5 sm:text-xs">
                   <span className="flex items-center gap-2 font-medium text-[#142D3D]">

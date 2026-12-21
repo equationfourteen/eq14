@@ -10,6 +10,7 @@ import { EQ14_EASE } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ScrollReveal } from "../animations/ScrollReveal";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
@@ -46,16 +47,18 @@ export function TrainingExperience() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 lg:hidden"
         >
-          <Image
-            src={siteImages.trainingWorkshop}
-            alt=""
-            fill
-            preload
-            fetchPriority="high"
-            decoding="sync"
-            sizes="100vw"
-            className="object-cover object-[55%_center]"
-          />
+          <ParallaxLayer fill hero speed={90} scaleRange={[1.04, 1.18]}>
+            <Image
+              src={siteImages.trainingWorkshop}
+              alt=""
+              fill
+              preload
+              fetchPriority="high"
+              decoding="sync"
+              sizes="100vw"
+              className="object-cover object-[55%_center]"
+            />
+          </ParallaxLayer>
           <div
             className="absolute inset-0"
             style={{
@@ -162,15 +165,17 @@ export function TrainingExperience() {
 
           <div className="hidden lg:block lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src={siteImages.trainingWorkshop}
-                  alt="Corporate team collaborating during an EQ14 leadership workshop"
-                  fill
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
+                  <Image
+                    src={siteImages.trainingWorkshop}
+                    alt="Corporate team collaborating during an EQ14 leadership workshop"
+                    fill
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </ParallaxLayer>
               </div>
             </div>
           </div>

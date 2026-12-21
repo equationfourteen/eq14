@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { corporateCanvasData } from "@/data/divisions";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { CanvasEventsSections } from "./CanvasEventsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
@@ -17,16 +18,18 @@ export function CanvasExperience() {
       {/* 1. Architectural Dusk Event Scene Hero */}
       <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#142D3D] pt-16 text-[#F5F8F6] md:min-h-dvh sm:justify-center sm:pt-24 sm:pb-12">
         <div className="pointer-events-none absolute inset-0">
-          <Image
-            src={siteImages.canvasHero}
-            alt="Contemporary waterfront corporate summit and executive retreat pavilion at dusk"
-            fill
-            preload
-            fetchPriority="high"
-            decoding="sync"
-            sizes="100vw"
-            className="object-cover object-[75%_center] sm:object-right"
-          />
+          <ParallaxLayer fill hero speed={110} scaleRange={[1.04, 1.2]}>
+            <Image
+              src={siteImages.canvasHero}
+              alt="Contemporary waterfront corporate summit and executive retreat pavilion at dusk"
+              fill
+              preload
+              fetchPriority="high"
+              decoding="sync"
+              sizes="100vw"
+              className="object-cover object-[75%_center] sm:object-right"
+            />
+          </ParallaxLayer>
           {/* Mobile vertical cinema scrim matching Home hero contrast */}
           <div
             className="absolute inset-0 sm:hidden"
@@ -60,7 +63,7 @@ export function CanvasExperience() {
               <span>EQ14 Corporate Canvas · India &amp; International</span>
             </div>
 
-            <div className="my-auto py-3 sm:my-0 sm:py-0">
+            <ParallaxLayer hero speed={-48} className="my-auto py-3 sm:my-0 sm:py-0">
               <SplitTextReveal
                 as="h1"
                 lines={corporateCanvasData.hero.headlineLines}
@@ -72,7 +75,7 @@ export function CanvasExperience() {
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#D7E6E2] sm:mt-6 sm:text-lg">
                 {corporateCanvasData.hero.supportingCopy}
               </p>
-            </div>
+            </ParallaxLayer>
 
             <div className="flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
