@@ -6,6 +6,7 @@ import { MagneticButton } from "../animations/MagneticButton";
 import { TypewriterPhrases } from "./TypewriterPhrases";
 import { resolvePublicMediaUrl, usePublicContent } from "../providers/PublicContentProvider";
 import { siteImages } from "@/lib/siteBuilderMerge";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 export function HeroSection() {
   const {
@@ -97,6 +98,8 @@ export function HeroSection() {
           }}
         />
       </div>
+
+      <SectionBackdrop theme="hero" />
 
       {/* Main Editorial Content — Mobile: Typewriter under logo, Headline+Copy centered in middle, CTAs at bottom */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-3 pb-7 sm:px-8 sm:pt-5 sm:pb-12">

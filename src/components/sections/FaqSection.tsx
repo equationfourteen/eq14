@@ -6,6 +6,7 @@ import { usePublicContent } from "@/components/providers/PublicContentProvider";
 import { faqContent, type FaqPageKey } from "@/data/faq";
 import { buildFaqPageSchema, serializeJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 const TONE_CLASSES: Record<
   FaqPageKey,
@@ -71,19 +72,23 @@ export function FaqSection({ page, id = "faq" }: FaqSectionProps) {
   const styles = TONE_CLASSES[page];
   const faqSchema = buildFaqPageSchema(collection.path, collection.items);
 
+  const backdropTheme =
+    page === "training" ? "faq-training" : page === "canvas" ? "faq-canvas" : "faq-home";
+
   return (
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-20 py-10 sm:py-12 lg:py-14", styles.section)}
+      className={cn("relative scroll-mt-20 overflow-hidden py-10 sm:py-12 lg:py-14", styles.section)}
     >
+      <SectionBackdrop theme={backdropTheme} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(faqSchema),
         }}
       />
-      <div className="mx-auto max-w-5xl px-4 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-8">
         <div className="max-w-2xl">
           <p
             className={cn(

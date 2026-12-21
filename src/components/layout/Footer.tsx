@@ -7,6 +7,7 @@ import { footerColumns } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { EQ14Logo } from "./EQ14Logo";
 import { usePublicContent } from "../providers/PublicContentProvider";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 export function Footer() {
   const {
@@ -14,8 +15,9 @@ export function Footer() {
   } = usePublicContent();
 
   return (
-    <footer className="border-t border-white/10 bg-[#101B33] text-[#F4F6F9]">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-12 lg:py-14">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#101B33] text-[#F4F6F9]">
+      <SectionBackdrop theme="footer" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <EQ14Logo variant="light" />

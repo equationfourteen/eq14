@@ -5,24 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Compass, Users } from "lucide-react";
 import { siteImages } from "@/lib/siteBuilderMerge";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 export function DivisionsStripSection() {
   return (
     <section
       id="divisions"
-      className="texture-training-dots relative scroll-mt-20 overflow-hidden border-b border-[#244F91]/10 bg-[#F7F8FC] py-8 text-[#202A39] sm:py-10 lg:py-12"
+      className="relative scroll-mt-20 overflow-hidden border-b border-[#244F91]/10 bg-[#F7F8FC] py-8 text-[#202A39] sm:py-10 lg:py-12"
     >
-      {/* Subtle Corporate Training theme atmospheric accents */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-10 h-72 w-72 rounded-full opacity-15 blur-3xl"
-        style={{ background: "radial-gradient(circle, #367DEB 0%, transparent 70%)" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full opacity-15 blur-3xl"
-        style={{ background: "radial-gradient(circle, #F29A38 0%, transparent 70%)" }}
-      />
+      <SectionBackdrop theme="divisions-dual" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="mb-5 flex flex-col justify-between gap-2 sm:mb-8 sm:flex-row sm:items-end sm:gap-4">

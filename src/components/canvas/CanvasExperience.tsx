@@ -9,6 +9,7 @@ import { CanvasEventsSections } from "./CanvasEventsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { siteImages } from "@/lib/siteBuilderMerge";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 export function CanvasExperience() {
   return (
@@ -49,6 +50,8 @@ export function CanvasExperience() {
             }}
           />
         </div>
+
+        <SectionBackdrop theme="canvas-hero" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-3 pb-7 sm:my-auto sm:block sm:flex-none sm:px-8 sm:py-0">
           <div className="flex flex-1 flex-col justify-between sm:block sm:max-w-3xl">

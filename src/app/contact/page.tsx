@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ContactWorkspace } from "@/components/forms/ContactWorkspace";
 import { ContactDetailsCards } from "@/components/forms/ContactDetailsCards";
 import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
+import { SectionBackdrop } from "@/components/sections/SectionBackdrop";
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
@@ -96,15 +97,8 @@ export default function ContactPage() {
           __html: serializeJsonLd(contactSchemaGraph),
         }}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#FFCA20]/12 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-[#367DEB]/8 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <SectionBackdrop theme="contact" />
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <ContactWorkspace intro={inquiryIntro} details={inquiryDetails} />
       </div>
     </div>

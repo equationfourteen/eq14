@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { usePublicContent } from "../providers/PublicContentProvider";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 interface LiveCatalogBandProps {
   division: "Corporate Training" | "Corporate Canvas";
@@ -24,9 +25,10 @@ export function LiveCatalogBand({ division }: LiveCatalogBandProps) {
   return (
     <section
       aria-label={`${division} live offerings`}
-      className="border-t border-[#101B33]/8 bg-[#F4F6F9]/75 py-8 text-[#202A39] sm:py-10"
+      className="relative overflow-hidden border-t border-[#101B33]/8 bg-[#F4F6F9]/75 py-8 text-[#202A39] sm:py-10"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <SectionBackdrop theme="catalog" tone={isTraining ? "training" : "canvas"} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p

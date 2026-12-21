@@ -307,6 +307,102 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes eq14OrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.eq14-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eq14OrbitSpin 65s linear infinite;
+}
+
+.eq14-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eq14OrbitSpin 48s linear infinite reverse;
+}
+
+.eq14-orbit-cw-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eq14OrbitSpin 90s linear infinite;
+}
+
+@keyframes eq14AuroraDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(48px, 32px, 0) scale(1.12);
+  }
+}
+
+@keyframes eq14AuroraDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-44px, -28px, 0) scale(1.1);
+  }
+}
+
+.eq14-aurora-a {
+  animation: eq14AuroraDriftA 14s ease-in-out infinite;
+}
+
+.eq14-aurora-b {
+  animation: eq14AuroraDriftB 17s ease-in-out infinite;
+}
+
+@keyframes eq14DashFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+.eq14-dash-flow {
+  animation: eq14DashFlow 14s linear infinite;
+}
+
+@keyframes eq14SoftPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+}
+
+.eq14-soft-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eq14SoftPulse 7s ease-in-out infinite;
+}
+
+.texture-home-grid {
+  background-image: radial-gradient(rgba(16, 27, 51, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.texture-dark-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

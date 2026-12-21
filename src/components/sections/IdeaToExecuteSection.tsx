@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { corporateCanvasData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 type IdeaToExecuteTone = "canvas" | "training";
 
@@ -55,11 +56,12 @@ export function IdeaToExecuteSection({
     <section
       id={id}
       className={cn(
-        "scroll-mt-20 py-8 text-white sm:py-10 lg:py-12",
+        "relative scroll-mt-20 overflow-hidden py-8 text-white sm:py-10 lg:py-12",
         styles.section
       )}
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionBackdrop theme="idea-to-execute" tone={tone} activeIndex={activeStageIdx} />
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className={cn("flex items-center gap-2 text-[13px] font-medium", styles.eyebrow)}>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { corporateTrainingExtendedData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 interface TrainingSolutionsSectionsProps {
   activeTrackId: string;
@@ -22,9 +23,10 @@ export function TrainingSolutionsSections({
       {/* CXO ETHOS & Corporate Workforce Development */}
       <section
         id="practice-tracks"
-        className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
+        className="relative scroll-mt-20 overflow-hidden bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionBackdrop theme="training-tracks" accentColor={activeTrack.accent} />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-2xl">
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
               <span

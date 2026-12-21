@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { m } from "motion/react";
 import { ArrowRight, BookOpen, Calendar, Sparkles } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
-import { ScrollReveal } from "../animations/ScrollReveal";
+import { FayolAnimatedBackdrop } from "./FayolAnimatedBackdrop";
+import { SectionBackdrop } from "./SectionBackdrop";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { EQ14_EASE, EQ14_VIEWPORT } from "@/lib/animations";
 import {
   type PublicDocsCategory,
   type PublicDocsItem,
@@ -14,7 +18,6 @@ import {
   usePublicContent,
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
-import { siteImages } from "@/lib/siteBuilderMerge";
 
 type IconProps = { className?: string };
 
@@ -291,10 +294,22 @@ function DocsTickerRow({ doc }: { doc: PublicDocsItem }) {
 
 export function AboutSection() {
   const router = useRouter();
+  const reducedMotion = useReducedMotion();
+  const [activePrincipleIdx, setActivePrincipleIdx] = useState(0);
+  const [hoverPaused, setHoverPaused] = useState(false);
+
   const {
     siteContent: { about },
     docs,
   } = usePublicContent();
+
+  useEffect(() => {
+    if (reducedMotion || hoverPaused) return;
+    const timer = window.setInterval(() => {
+      setActivePrincipleIdx((prev) => (prev + 1) % FAYOL_PRINCIPLES.length);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion, hoverPaused]);
 
   const updatesEnabled = about.updatesEnabled !== false;
   const updatesHeading = about.updatesHeading?.trim() || "Latest Updates";
@@ -318,9 +333,11 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-[#F4F6F9] pt-8 text-[#202A39] sm:pt-10 lg:pt-12"
+      className="relative scroll-mt-20 overflow-hidden bg-[#F4F6F9] pt-8 text-[#202A39] sm:pt-10 lg:pt-12"
     >
-      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10 lg:pb-12">
+      <div className="relative overflow-hidden">
+        <SectionBackdrop theme="about-capabilities" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 sm:px-8 sm:pb-10 lg:pb-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className={updatesEnabled ? "lg:col-span-7" : "lg:col-span-12"}>
             <SectionHeader
@@ -418,63 +435,87 @@ export function AboutSection() {
             </div>
           )}
         </div>
+        </div>
       </div>
 
-      {/* Henri Fayol's 14 Principles over The value we Aim to Create background */}
-      <div className="relative flex w-full items-center overflow-hidden bg-[#0A162B] py-10 text-white sm:py-12 lg:min-h-[42.85vw] lg:py-8">
-        <Image
-          src={siteImages.about}
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#071122]/75 via-[#071122]/60 to-[#071122]/80"
-        />
+      {/* Henri Fayol's 14 Principles with Equation 14 & 14-Principle interactive backdrop */}
+      <div className="relative flex w-full items-center overflow-hidden bg-[#060E1F] py-12 text-white sm:py-16 lg:min-h-[42.85vw] lg:py-12">
+        <FayolAnimatedBackdrop reducedMotion={reducedMotion} activeIndex={activePrincipleIdx} />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8">
-          <ScrollReveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="font-[family-name:var(--font-sora)] text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                Henri Fayol&apos;s{" "}
-                <span className="text-[#FFCA20]">14 Principles</span>
-              </h2>
-              <p className="mt-2 text-xs text-slate-300 sm:text-sm">
-                Foundational management principles shaping people, structure, and execution
-              </p>
-            </div>
+          <m.div
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={EQ14_VIEWPORT}
+            transition={{ duration: 0.45, ease: EQ14_EASE.executive }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="font-[family-name:var(--font-sora)] text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Henri Fayol&apos;s{" "}
+              <span className="text-[#FFCA20]">14 Principles</span>
+            </h2>
+            <p className="mt-2 text-xs text-slate-300 sm:text-sm">
+              Foundational management principles shaping people, structure, and execution
+            </p>
+          </m.div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-3.5 lg:grid-cols-12 lg:gap-4">
-              {FAYOL_PRINCIPLES.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <article
-                    key={item.step}
-                    className={cn(
-                      "group flex flex-col justify-between rounded-xl border border-[#FFCA20]/35 bg-[#0A162B]/55 p-3.5 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFCA20]/80 hover:bg-[#0A162B]/70 sm:rounded-2xl sm:p-4 lg:col-span-3",
-                      idx === 12 && "lg:col-start-4"
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#FFCA20]/35 bg-[#FFCA20]/10 text-[#FFCA20] transition-colors group-hover:bg-[#FFCA20]/18">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="font-[family-name:var(--font-mono)] text-[11px] font-semibold text-[#FFCA20]/85">
-                        {item.step}
-                      </span>
-                    </div>
+          <div
+            onMouseLeave={() => setHoverPaused(false)}
+            className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:gap-3.5 lg:grid-cols-12 lg:gap-4"
+          >
+            {FAYOL_PRINCIPLES.map((item, idx) => {
+              const Icon = item.icon;
+              const isHighlighted = !reducedMotion && idx === activePrincipleIdx;
+              return (
+                <m.article
+                  key={item.step}
+                  initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={EQ14_VIEWPORT}
+                  transition={{
+                    duration: reducedMotion ? 0.01 : 0.42,
+                    delay: reducedMotion ? 0 : idx * 0.045,
+                    ease: EQ14_EASE.executive,
+                  }}
+                  onMouseEnter={() => {
+                    setHoverPaused(true);
+                    setActivePrincipleIdx(idx);
+                  }}
+                  onFocus={() => {
+                    setHoverPaused(true);
+                    setActivePrincipleIdx(idx);
+                  }}
+                  className={cn(
+                    "group flex flex-col justify-between rounded-xl border p-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 sm:rounded-2xl sm:p-4 lg:col-span-3",
+                    isHighlighted
+                      ? "border-[#FFCA20]/85 bg-[#0C1C38]/80 shadow-[0_0_24px_-6px_rgba(255,202,32,0.42)]"
+                      : "border-[#FFCA20]/30 bg-[#0A162B]/60 hover:border-[#FFCA20]/75 hover:bg-[#0A162B]/75",
+                    idx === 12 && "lg:col-start-4"
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-300",
+                        isHighlighted
+                          ? "scale-105 border-[#FFCA20]/75 bg-[#FFCA20]/22 text-[#FFCA20]"
+                          : "border-[#FFCA20]/35 bg-[#FFCA20]/10 text-[#FFCA20] group-hover:bg-[#FFCA20]/18"
+                      )}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-[family-name:var(--font-mono)] text-[11px] font-semibold text-[#FFCA20]/90">
+                      {item.step}
+                    </span>
+                  </div>
 
-                    <h3 className="mt-3 font-[family-name:var(--font-sora)] text-xs font-semibold leading-snug text-white sm:text-sm">
-                      {item.title}
-                    </h3>
-                  </article>
-                );
-              })}
-            </div>
-          </ScrollReveal>
+                  <h3 className="mt-3 font-[family-name:var(--font-sora)] text-xs font-semibold leading-snug text-white sm:text-sm">
+                    {item.title}
+                  </h3>
+                </m.article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

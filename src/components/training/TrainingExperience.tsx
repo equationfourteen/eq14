@@ -13,6 +13,7 @@ import { ScrollReveal } from "../animations/ScrollReveal";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { LiveCatalogBand } from "../sections/LiveCatalogBand";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { cn } from "@/lib/utils";
 import { siteImages } from "@/lib/siteBuilderMerge";
 
@@ -64,16 +65,7 @@ export function TrainingExperience() {
           />
         </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 hidden h-[440px] w-[440px] rounded-full opacity-20 blur-3xl lg:block"
-          style={{ background: "radial-gradient(circle, #367DEB 0%, transparent 70%)" }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/4 hidden h-[320px] w-[320px] rounded-full opacity-15 blur-3xl lg:block"
-          style={{ background: "radial-gradient(circle, #F29A38 0%, transparent 70%)" }}
-        />
+        <SectionBackdrop theme="training-hero" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-3 pb-7 sm:px-8 sm:pt-5 sm:pb-10 lg:my-auto lg:grid lg:flex-none lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-0">
           <div className="flex flex-1 flex-col justify-between lg:col-span-6 lg:block">
@@ -188,8 +180,9 @@ export function TrainingExperience() {
       <TrainingSolutionsSections activeTrackId={activeTrackId} />
 
       {/* 2. 16 Training Service Categories — 2-col grid on mobile */}
-      <section className="bg-white py-8 sm:py-10 lg:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-12">
+        <SectionBackdrop theme="training-matrix" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div>
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
               <span aria-hidden="true" className="eq14-accent-mark" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Building2, UserPlus } from "lucide-react";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 const ENGAGEMENT_ROUTES = [
   {
@@ -29,8 +30,9 @@ const ENGAGEMENT_ROUTES = [
 
 export function FinalCTASection() {
   return (
-    <section className="bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12">
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-8">
+    <section className="relative overflow-hidden bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12">
+      <SectionBackdrop theme="final-cta" />
+      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-8">
         <ScrollReveal>
           <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">
             From ideas to impact

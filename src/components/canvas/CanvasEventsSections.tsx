@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { siteImages } from "@/lib/siteBuilderMerge";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 export function CanvasEventsSections() {
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
@@ -23,9 +24,10 @@ export function CanvasEventsSections() {
       {/* 1. Corporate Canvas Editorial Overview + Retreat Spotlight + 5-Category Portfolio */}
       <section
         id="events-portfolio"
-        className="scroll-mt-20 bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
+        className="relative scroll-mt-20 overflow-hidden bg-white py-8 text-[#202A39] sm:py-10 lg:py-12"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <SectionBackdrop theme="canvas-events" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           {/* Editorial Opening Split: Copy Left + Architectural Retreat Scene Right */}
           <div className="grid grid-cols-1 items-center gap-6 border-b border-[#142D3D]/10 pb-8 sm:gap-10 sm:pb-10 lg:grid-cols-12">
             <div className="lg:col-span-6">

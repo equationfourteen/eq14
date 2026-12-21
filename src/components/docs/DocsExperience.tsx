@@ -24,6 +24,7 @@ import {
   usePublicContent,
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
+import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 const CATEGORIES: PublicDocsCategory[] = ["Article", "Blog", "News", "Achievement", "Update"];
 
@@ -416,7 +417,8 @@ export function DocsExperience() {
         : CATEGORY_META[activeCategory].plural;
 
   return (
-    <div className="min-h-screen bg-white pt-16 text-[#202A39]">
+    <div className="relative min-h-screen overflow-x-clip bg-white pt-16 text-[#202A39]">
+      <SectionBackdrop theme="catalog" tone="training" className="opacity-45" />
       {/* Sticky Search Sub-Bar */}
       <div className="sticky top-16 z-30 border-b border-[#101B33]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -468,7 +470,7 @@ export function DocsExperience() {
       )}
 
       {/* Clean Sidebar + Posts Feed / Reader */}
-      <div className="mx-auto flex max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <aside className="hidden w-60 shrink-0 border-r border-[#101B33]/10 py-8 pr-5 lg:block">
           <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">
             {sidebarContent}
