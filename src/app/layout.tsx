@@ -68,6 +68,9 @@ export const metadata: Metadata = {
     apple: "/icon-192.png",
   },
   description: siteConfig.brandStatement,
+  other: {
+    "strix-verification": "strix-verify-ded04691636b3e14b3f338247ef05c28",
+  },
   keywords: [
     "Corporate Training Company",
     "Business Consulting Services",
