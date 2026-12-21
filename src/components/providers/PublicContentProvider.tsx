@@ -5,7 +5,7 @@ import { heroContent } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
 import { setRuntimeSubmitInterval } from "@/components/forms/form-utils";
 
-export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement";
+export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement" | "Update";
 
 export interface PublicDocsItem {
   id: string;

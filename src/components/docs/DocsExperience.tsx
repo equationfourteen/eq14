@@ -9,6 +9,7 @@ import {
   BookOpen,
   Calendar,
   FileText,
+  Image as ImageIcon,
   Menu,
   Newspaper,
   Search,
@@ -24,50 +25,46 @@ import {
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES: PublicDocsCategory[] = ["Article", "Blog", "News", "Achievement"];
+const CATEGORIES: PublicDocsCategory[] = ["Article", "Blog", "News", "Achievement", "Update"];
 
 const CATEGORY_META: Record<
   PublicDocsCategory,
   {
     plural: string;
-    shortDesc: string;
     icon: React.ComponentType<{ className?: string }>;
     badgeClass: string;
     iconBoxClass: string;
-    accentHex: string;
   }
 > = {
   Article: {
     plural: "Articles",
-    shortDesc: "In-depth research, executive frameworks, and capability playbooks.",
     icon: FileText,
     badgeClass: "border-[#244F91]/25 bg-[#244F91]/8 text-[#244F91]",
     iconBoxClass: "border-[#244F91]/20 bg-[#244F91]/8 text-[#244F91]",
-    accentHex: "#244F91",
   },
   Blog: {
     plural: "Blogs",
-    shortDesc: "Practitioner perspectives on leadership, culture, and workforce growth.",
     icon: BookOpen,
     badgeClass: "border-[#087F82]/25 bg-[#087F82]/8 text-[#087F82]",
     iconBoxClass: "border-[#087F82]/20 bg-[#087F82]/8 text-[#087F82]",
-    accentHex: "#087F82",
   },
   News: {
     plural: "News",
-    shortDesc: "Program launches, strategic partnerships, and EQ14 announcements.",
     icon: Newspaper,
     badgeClass: "border-[#101B33]/20 bg-[#101B33]/6 text-[#101B33]",
     iconBoxClass: "border-[#101B33]/15 bg-[#101B33]/6 text-[#101B33]",
-    accentHex: "#101B33",
   },
   Achievement: {
     plural: "Achievements",
-    shortDesc: "Verified client outcomes, cohort milestones, and industry recognitions.",
     icon: Award,
     badgeClass: "border-[#FFCA20]/50 bg-[#FFCA20]/18 text-[#735922]",
     iconBoxClass: "border-[#FFCA20]/45 bg-[#FFCA20]/18 text-[#8A6D2F]",
-    accentHex: "#8A6D2F",
+  },
+  Update: {
+    plural: "Updates",
+    icon: ImageIcon,
+    badgeClass: "border-emerald-600/25 bg-emerald-600/10 text-emerald-700",
+    iconBoxClass: "border-emerald-600/25 bg-emerald-600/10 text-emerald-700",
   },
 };
 
@@ -203,7 +200,8 @@ export function DocsExperience() {
       catParam === "Article" ||
       catParam === "Blog" ||
       catParam === "News" ||
-      catParam === "Achievement"
+      catParam === "Achievement" ||
+      catParam === "Update"
         ? catParam
         : "All";
     return {
@@ -270,6 +268,7 @@ export function DocsExperience() {
       Blog: [],
       News: [],
       Achievement: [],
+      Update: [],
     };
     for (const item of docs) {
       if (grouped[item.category]) grouped[item.category].push(item);
@@ -308,26 +307,28 @@ export function DocsExperience() {
   );
 
   const sidebarContent = (
-    <nav aria-label="Docs navigation" className="space-y-6 text-[13px]">
-      <div>
-        <p className="px-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-semibold tracking-[0.14em] text-[#66748A] uppercase">
-          Getting Started
-        </p>
-        <ul className="mt-2 space-y-0.5">
-          <li>
-            <button
-              type="button"
-              onClick={() => selectOverview(false)}
-              className={cn(
-                "flex w-full cursor-pointer items-center rounded-lg px-2.5 py-2 text-left transition-colors",
-                !selectedDoc && activeCategory === "All" && !onlyFeatured
-                  ? "border-l-2 border-[#244F91] bg-[#244F91]/8 font-semibold text-[#101B33]"
-                  : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
-              )}
-            >
-              Overview
-            </button>
-          </li>
+    <nav aria-label="Docs navigation" className="space-y-5 text-[13px]">
+      <ul className="space-y-0.5">
+        <li>
+          <button
+            type="button"
+            onClick={() => selectOverview(false)}
+            className={cn(
+              "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left transition-colors",
+              !selectedDoc && activeCategory === "All" && !onlyFeatured
+                ? "border-l-2 border-[#244F91] bg-[#244F91]/8 font-semibold text-[#101B33]"
+                : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
+            )}
+          >
+            <span>All Posts</span>
+            {docs.length > 0 && (
+              <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#66748A]">
+                {docs.length}
+              </span>
+            )}
+          </button>
+        </li>
+        {docs.some((d) => d.featured) && (
           <li>
             <button
               type="button"
@@ -339,15 +340,15 @@ export function DocsExperience() {
                   : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
               )}
             >
-              Featured Highlights
+              Featured
             </button>
           </li>
-        </ul>
-      </div>
+        )}
+      </ul>
 
       <div>
         <p className="px-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-semibold tracking-[0.14em] text-[#66748A] uppercase">
-          Publications
+          Categories
         </p>
         <ul className="mt-2 space-y-0.5">
           {CATEGORIES.map((category) => {
@@ -406,9 +407,17 @@ export function DocsExperience() {
     </nav>
   );
 
+  const sectionHeading = searchQuery.trim()
+    ? `Search Results (${filteredDocs.length})`
+    : onlyFeatured
+      ? "Featured"
+      : activeCategory === "All"
+        ? "Docs"
+        : CATEGORY_META[activeCategory].plural;
+
   return (
     <div className="min-h-screen bg-white pt-16 text-[#202A39]">
-      {/* Sticky Documentation Utility Sub-Bar */}
+      {/* Sticky Search Sub-Bar */}
       <div className="sticky top-16 z-30 border-b border-[#101B33]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center">
@@ -423,11 +432,11 @@ export function DocsExperience() {
               ) : (
                 <Menu strokeWidth={1.5} className="h-4 w-4" />
               )}
-              <span>Browse Docs</span>
+              <span>Categories</span>
             </button>
           </div>
 
-          <div className="flex flex-1 items-center justify-end gap-2.5 sm:max-w-md">
+          <div className="flex flex-1 items-center justify-end sm:max-w-sm">
             <div className="relative w-full">
               <Search
                 aria-hidden="true"
@@ -442,7 +451,7 @@ export function DocsExperience() {
                     updateQueryParams((params) => params.delete("post"));
                   }
                 }}
-                placeholder="Search docs, articles, news..."
+                placeholder="Search posts..."
                 aria-label="Search Docs"
                 className="h-9 w-full rounded-lg border border-[#101B33]/12 bg-[#F7F9FC] pr-3 pl-9 text-xs text-[#101B33] placeholder:text-[#66748A] focus:border-[#244F91] focus:bg-white focus:outline-none focus-visible:outline-none"
               />
@@ -451,24 +460,22 @@ export function DocsExperience() {
         </div>
       </div>
 
-      {/* Mobile Docs Navigation Drawer */}
+      {/* Mobile Categories Drawer */}
       {mobileNavOpen && (
         <div className="border-b border-[#101B33]/10 bg-[#F7F9FC] px-4 py-5 lg:hidden">
           {sidebarContent}
         </div>
       )}
 
-      {/* 3-Column Mintlify / Blog-Doc Inspired Workspace */}
-      <div className="mx-auto flex max-w-[1440px] gap-0 px-4 sm:px-6 lg:px-8">
-        {/* Left Navigation Sidebar */}
-        <aside className="hidden w-64 shrink-0 border-r border-[#101B33]/10 py-8 pr-5 lg:block">
+      {/* Clean Sidebar + Posts Feed / Reader */}
+      <div className="mx-auto flex max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <aside className="hidden w-60 shrink-0 border-r border-[#101B33]/10 py-8 pr-5 lg:block">
           <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">
             {sidebarContent}
           </div>
         </aside>
 
-        {/* Main Documentation Content Area */}
-        <main className="min-w-0 flex-1 py-8 lg:px-10 xl:px-14">
+        <main className="min-w-0 flex-1 py-8 lg:px-10 xl:px-12">
           {selectedDoc ? (
             /* ============================================================
                DOCUMENT READER VIEW
@@ -503,7 +510,7 @@ export function DocsExperience() {
                   className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#244F91] hover:underline"
                 >
                   <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
-                  <span>All Docs</span>
+                  <span>Back</span>
                 </button>
               </div>
 
@@ -542,272 +549,197 @@ export function DocsExperience() {
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   {formatDisplayDate(selectedDoc.publishedDate)}
                 </span>
-                <span>{estimateReadMinutes(selectedDoc.content)} min read</span>
+                {selectedDoc.content.trim() ? (
+                  <span>{estimateReadMinutes(selectedDoc.content)} min read</span>
+                ) : null}
               </div>
 
               {selectedDoc.coverImageUrl && (
-                <div className="relative mt-6 h-56 w-full overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] sm:h-80">
+                <div
+                  className={cn(
+                    "relative mt-6 w-full overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]",
+                    selectedDoc.category === "Update"
+                      ? "aspect-[16/10] sm:min-h-[380px]"
+                      : "h-56 sm:h-80"
+                  )}
+                >
                   <Image
                     src={resolvePublicMediaUrl(selectedDoc.coverImageUrl)}
                     alt={selectedDoc.title}
                     fill
                     unoptimized
-                    className="object-cover"
+                    className={
+                      selectedDoc.category === "Update"
+                        ? "object-contain p-2"
+                        : "object-cover"
+                    }
                   />
                 </div>
               )}
 
-              {/* Summary Callout */}
-              <div
-                id="doc-summary"
-                className="mt-6 scroll-mt-32 rounded-xl border border-[#244F91]/20 bg-[#F7F9FC] p-4 sm:p-5"
-              >
-                <p className="font-[family-name:var(--font-mono)] text-[10.5px] font-semibold tracking-[0.14em] text-[#244F91] uppercase">
-                  Executive Summary
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#202A39] sm:text-[15px]">
+              {selectedDoc.summary.trim() && (
+                <p
+                  id="doc-summary"
+                  className="mt-6 scroll-mt-32 rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-sm leading-relaxed text-[#202A39] sm:p-5 sm:text-[15px]"
+                >
                   {selectedDoc.summary}
                 </p>
-              </div>
+              )}
 
-              {/* Body */}
-              <div className="mt-6">{renderFormattedBody(selectedDoc.content)}</div>
+              {selectedDoc.content.trim() && (
+                <div className="mt-6">{renderFormattedBody(selectedDoc.content)}</div>
+              )}
 
-              {/* Previous / Next Docs Navigation */}
-              <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[#101B33]/10 pt-6 sm:grid-cols-2">
-                {prevDoc ? (
-                  <button
-                    type="button"
-                    onClick={() => openDoc(prevDoc)}
-                    className="group flex cursor-pointer flex-col items-start rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-left transition-colors hover:border-[#244F91]/40 hover:bg-white"
-                  >
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66748A]">
-                      <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-                      <span>Previous · {prevDoc.category}</span>
-                    </span>
-                    <span className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33] group-hover:text-[#244F91]">
-                      {prevDoc.title}
-                    </span>
-                  </button>
-                ) : (
-                  <div />
-                )}
+              {(prevDoc || nextDoc) && (
+                <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[#101B33]/10 pt-6 sm:grid-cols-2">
+                  {prevDoc ? (
+                    <button
+                      type="button"
+                      onClick={() => openDoc(prevDoc)}
+                      className="group flex cursor-pointer flex-col items-start rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-left transition-colors hover:border-[#244F91]/40 hover:bg-white"
+                    >
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66748A]">
+                        <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+                        <span>Previous · {prevDoc.category}</span>
+                      </span>
+                      <span className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33] group-hover:text-[#244F91]">
+                        {prevDoc.title}
+                      </span>
+                    </button>
+                  ) : (
+                    <div />
+                  )}
 
-                {nextDoc && (
-                  <button
-                    type="button"
-                    onClick={() => openDoc(nextDoc)}
-                    className="group flex cursor-pointer flex-col items-end rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-right transition-colors hover:border-[#244F91]/40 hover:bg-white"
-                  >
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66748A]">
-                      <span>Next · {nextDoc.category}</span>
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </span>
-                    <span className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33] group-hover:text-[#244F91]">
-                      {nextDoc.title}
-                    </span>
-                  </button>
-                )}
-              </div>
+                  {nextDoc && (
+                    <button
+                      type="button"
+                      onClick={() => openDoc(nextDoc)}
+                      className="group flex cursor-pointer flex-col items-end rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-right transition-colors hover:border-[#244F91]/40 hover:bg-white"
+                    >
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66748A]">
+                        <span>Next · {nextDoc.category}</span>
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                      <span className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33] group-hover:text-[#244F91]">
+                        {nextDoc.title}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              )}
             </article>
           ) : (
             /* ============================================================
-               STRUCTURED DOCUMENTATION OVERVIEW & CATEGORY INDEX
+               CLEAN POSTS FEED — ONLY PUBLISHED POSTS
                ============================================================ */
-            <div className="mx-auto max-w-4xl space-y-10">
-              {/* 1. Simple Documentation Hero Block */}
-              <section id="overview-hero" className="scroll-mt-32">
-                <p className="font-[family-name:var(--font-mono)] text-[11px] font-semibold tracking-[0.16em] text-[#244F91] uppercase">
-                  Documentation &amp; Publications
-                </p>
-                <h1 className="mt-2 font-[family-name:var(--font-sora)] text-3xl font-semibold tracking-tight text-[#101B33] sm:text-4xl">
-                  {activeCategory === "All"
-                    ? onlyFeatured
-                      ? "Featured Highlights"
-                      : "EQ14 Docs"
-                    : `EQ14 ${CATEGORY_META[activeCategory].plural}`}
+            <div className="mx-auto max-w-5xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101B33]/10 pb-4">
+                <h1 className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#101B33] sm:text-3xl">
+                  {sectionHeading}
                 </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#435066] sm:text-base">
-                  {activeCategory === "All"
-                    ? "Articles, leadership blogs, company news, and verified achievements from EQ14 Corporate Training and Corporate Canvas."
-                    : CATEGORY_META[activeCategory].shortDesc}
-                </p>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                {(activeCategory !== "All" || onlyFeatured || searchQuery.trim()) && (
                   <button
                     type="button"
                     onClick={() => {
-                      if (filteredDocs[0]) openDoc(filteredDocs[0]);
+                      setSearchQuery("");
+                      selectOverview(false);
                     }}
-                    disabled={filteredDocs.length === 0}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#101B33] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#244F91] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer text-xs font-semibold text-[#244F91] hover:underline"
                   >
-                    <span>Read Latest</span>
-                    <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 text-[#FFCA20]" />
+                    Show all
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => selectCategory(activeCategory === "All" ? "Article" : "All")}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#101B33]/15 bg-white px-4 text-xs font-semibold text-[#101B33] transition-colors hover:border-[#244F91]/40"
-                  >
-                    <span>{activeCategory === "All" ? "Browse Articles" : "All Categories"}</span>
-                  </button>
+                )}
+              </div>
+
+              {filteredDocs.length === 0 ? (
+                <div className="py-20 text-center">
+                  <p className="font-[family-name:var(--font-sora)] text-base font-medium text-[#101B33]">
+                    {searchQuery.trim() ? "No matching posts found." : "No posts published yet."}
+                  </p>
                 </div>
-              </section>
-
-              {/* Published Cards Grid (Matches "What's included" compact grid) */}
-              <section id="publications-grid" className="scroll-mt-32 border-t border-[#101B33]/10 pt-8">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="font-[family-name:var(--font-sora)] text-lg font-semibold text-[#101B33]">
-                    {searchQuery.trim()
-                      ? `Search Results (${filteredDocs.length})`
-                      : activeCategory === "All"
-                        ? "Published Articles, Blogs, News & Achievements"
-                        : `${CATEGORY_META[activeCategory].plural} (${filteredDocs.length})`}
-                  </h2>
-
-                  {activeCategory !== "All" || onlyFeatured || searchQuery.trim() ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery("");
-                        selectOverview(false);
-                      }}
-                      className="cursor-pointer text-xs font-semibold text-[#244F91] hover:underline"
-                    >
-                      Reset filters
-                    </button>
-                  ) : null}
-                </div>
-
-                {filteredDocs.length === 0 ? (
-                  <div className="mt-4 rounded-xl border border-dashed border-[#101B33]/15 bg-[#F7F9FC] p-8 text-center">
-                    <p className="font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">
-                      {searchQuery.trim()
-                        ? "No publications match your search query."
-                        : "Ready for publications from the Admin Console."}
-                    </p>
-                    <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#66748A]">
-                      {searchQuery.trim()
-                        ? "Try a different keyword or clear the search filter."
-                        : "Once Articles, Blogs, News, or Achievements are set to Published in Admin -> Docs & Publications, they appear cleanly in this grid."}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                    {filteredDocs.map((item) => {
-                      const meta = CATEGORY_META[item.category] ?? CATEGORY_META.Article;
-                      const CatIcon = meta.icon;
-                      const coverSrc = resolvePublicMediaUrl(item.coverImageUrl);
-                      return (
-                        <article
-                          key={item.id}
-                          onClick={() => openDoc(item)}
-                          className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/60 p-4 transition-all duration-150 hover:border-[#244F91]/40 hover:bg-white hover:shadow-xs"
-                        >
-                          <div>
-                            {coverSrc && (
-                              <div className="relative mb-3.5 h-32 w-full overflow-hidden rounded-lg border border-[#101B33]/8 bg-white">
-                                <Image
-                                  src={coverSrc}
-                                  alt={item.title}
-                                  fill
-                                  unoptimized
-                                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                />
-                              </div>
-                            )}
-
-                            <div className="flex items-center justify-between gap-2">
-                              <span
-                                className={cn(
-                                  "inline-flex h-7 w-7 items-center justify-center rounded-lg border",
-                                  meta.iconBoxClass
-                                )}
-                              >
-                                <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                              </span>
-                              <span className="font-[family-name:var(--font-mono)] text-[10.5px] text-[#66748A]">
-                                {formatDisplayDate(item.publishedDate)}
-                              </span>
+              ) : (
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredDocs.map((item) => {
+                    const meta = CATEGORY_META[item.category] ?? CATEGORY_META.Article;
+                    const CatIcon = meta.icon;
+                    const coverSrc = resolvePublicMediaUrl(item.coverImageUrl);
+                    return (
+                      <article
+                        key={item.id}
+                        onClick={() => openDoc(item)}
+                        className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/60 p-4 transition-all duration-150 hover:border-[#244F91]/40 hover:bg-white hover:shadow-xs"
+                      >
+                        <div>
+                          {coverSrc && (
+                            <div className="relative mb-3.5 h-36 w-full overflow-hidden rounded-lg border border-[#101B33]/8 bg-white">
+                              <Image
+                                src={coverSrc}
+                                alt={item.title}
+                                fill
+                                unoptimized
+                                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
                             </div>
+                          )}
 
-                            <h3 className="mt-3 line-clamp-2 font-[family-name:var(--font-sora)] text-sm font-semibold leading-snug text-[#101B33] group-hover:text-[#244F91]">
-                              {item.title}
-                            </h3>
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={cn(
+                                "inline-flex h-7 w-7 items-center justify-center rounded-lg border",
+                                meta.iconBoxClass
+                              )}
+                            >
+                              <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            </span>
+                            <span className="font-[family-name:var(--font-mono)] text-[10.5px] text-[#66748A]">
+                              {formatDisplayDate(item.publishedDate)}
+                            </span>
+                          </div>
+
+                          <h2 className="mt-3 line-clamp-2 font-[family-name:var(--font-sora)] text-sm font-semibold leading-snug text-[#101B33] group-hover:text-[#244F91]">
+                            {item.title}
+                          </h2>
+                          {item.summary.trim() && (
                             <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#435066]">
                               {item.summary}
                             </p>
-                          </div>
+                          )}
+                        </div>
 
-                          <div className="mt-4 flex items-center justify-between border-t border-[#101B33]/8 pt-2.5 text-[11px]">
-                            <span className="font-medium text-[#66748A]">
-                              {item.category}
-                              {item.tag ? ` · ${item.tag}` : ""}
-                            </span>
-                            <span className="inline-flex items-center gap-1 font-semibold text-[#244F91]">
-                              <span>Open</span>
-                              <ArrowRight
-                                strokeWidth={1.5}
-                                className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-                              />
-                            </span>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
-
-              {/* 3. Explore by Category */}
-              <section id="explore-docs" className="scroll-mt-32 border-t border-[#101B33]/10 pt-8">
-                <h2 className="font-[family-name:var(--font-sora)] text-lg font-semibold text-[#101B33]">
-                  Explore by Category
-                </h2>
-
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {CATEGORIES.map((category) => {
-                    const meta = CATEGORY_META[category];
-                    return (
-                      <button
-                        key={category}
-                        type="button"
-                        onClick={() => selectCategory(category)}
-                        className="group cursor-pointer rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/70 p-4 text-left transition-all hover:border-[#244F91]/40 hover:bg-white"
-                      >
-                        <p
-                          className="font-[family-name:var(--font-mono)] text-[10px] font-semibold tracking-[0.14em] uppercase"
-                          style={{ color: meta.accentHex }}
-                        >
-                          {category}
-                        </p>
-                        <p className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#101B33] group-hover:text-[#244F91]">
-                          {meta.plural}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-[#435066]">
-                          {meta.shortDesc}
-                        </p>
-                      </button>
+                        <div className="mt-4 flex items-center justify-between border-t border-[#101B33]/8 pt-2.5 text-[11px]">
+                          <span className="font-medium text-[#66748A]">
+                            {item.category}
+                            {item.tag ? ` · ${item.tag}` : ""}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#244F91]">
+                            <span>Read</span>
+                            <ArrowRight
+                              strokeWidth={1.5}
+                              className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                            />
+                          </span>
+                        </div>
+                      </article>
                     );
                   })}
                 </div>
-              </section>
+              )}
             </div>
           )}
         </main>
 
-        {/* Right Table of Contents ("On This Page") */}
-        <aside className="hidden w-52 shrink-0 py-8 pl-4 xl:block">
-          <div className="sticky top-36 space-y-3 border-l border-[#101B33]/10 pl-4 text-xs">
-            <p className="font-[family-name:var(--font-mono)] text-[10.5px] font-semibold tracking-[0.14em] text-[#66748A] uppercase">
-              On This Page
-            </p>
-            {selectedDoc ? (
+        {/* Right Table of Contents — only shown when viewing a post with subheadings */}
+        {selectedDoc && postHeadings.length > 0 && (
+          <aside className="hidden w-52 shrink-0 py-8 pl-4 xl:block">
+            <div className="sticky top-36 space-y-3 border-l border-[#101B33]/10 pl-4 text-xs">
+              <p className="font-[family-name:var(--font-mono)] text-[10.5px] font-semibold tracking-[0.14em] text-[#66748A] uppercase">
+                On This Page
+              </p>
               <ul className="space-y-2 text-[#435066]">
                 <li>
                   <a href="#doc-summary" className="block hover:text-[#244F91]">
-                    Executive Summary
+                    Summary
                   </a>
                 </li>
                 {postHeadings.map((h) => (
@@ -818,27 +750,9 @@ export function DocsExperience() {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <ul className="space-y-2 text-[#435066]">
-                <li>
-                  <a href="#overview-hero" className="block hover:text-[#244F91]">
-                    EQ14 Docs
-                  </a>
-                </li>
-                <li>
-                  <a href="#publications-grid" className="block hover:text-[#244F91]">
-                    Published Feed
-                  </a>
-                </li>
-                <li>
-                  <a href="#explore-docs" className="block hover:text-[#244F91]">
-                    Explore by Category
-                  </a>
-                </li>
-              </ul>
-            )}
-          </div>
-        </aside>
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   );

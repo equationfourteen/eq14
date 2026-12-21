@@ -3,12 +3,14 @@
 import React, { useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, Calendar, Sparkles } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import {
   type PublicDocsCategory,
   type PublicDocsItem,
+  resolvePublicMediaUrl,
   usePublicContent,
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
@@ -217,6 +219,7 @@ const DOC_BADGE_TONE: Record<PublicDocsCategory, string> = {
   Blog: "border-[#087F82]/25 bg-[#087F82]/8 text-[#087F82]",
   News: "border-[#101B33]/20 bg-[#101B33]/6 text-[#101B33]",
   Achievement: "border-[#FFCA20]/50 bg-[#FFCA20]/18 text-[#735922]",
+  Update: "border-emerald-600/25 bg-emerald-600/10 text-emerald-700",
 };
 
 function formatTickerDate(raw: string): string {
@@ -232,43 +235,62 @@ function formatTickerDate(raw: string): string {
 
 function DocsTickerRow({ doc }: { doc: PublicDocsItem }) {
   const badgeClass = DOC_BADGE_TONE[doc.category] ?? DOC_BADGE_TONE.Article;
+  const coverSrc = resolvePublicMediaUrl(doc.coverImageUrl);
   return (
     <Link
       href={`/docs?post=${encodeURIComponent(doc.slug || doc.id)}`}
-      className="group block border-b border-[#101B33]/8 px-4 py-3.5 transition-colors hover:bg-[#F7F9FC] sm:px-5"
+      onClick={(e) => e.stopPropagation()}
+      className="group flex items-start gap-3 border-b border-[#101B33]/8 px-4 py-3.5 transition-colors hover:bg-[#F7F9FC] sm:px-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold",
-              badgeClass
-            )}
-          >
-            {doc.category}
-          </span>
-          {doc.featured && (
-            <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFCA20]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#735922]">
-              <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-              <span>Featured</span>
-            </span>
-          )}
+      {coverSrc && (
+        <div className="relative mt-0.5 h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-[#101B33]/10 bg-[#F4F6F9]">
+          <Image
+            src={coverSrc}
+            alt={doc.title}
+            fill
+            unoptimized
+            className="object-cover transition-transform duration-200 group-hover:scale-105"
+          />
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] text-[#66748A]">
-          <Calendar className="h-3 w-3" aria-hidden="true" />
-          <span>{formatTickerDate(doc.publishedDate)}</span>
-        </span>
-      </div>
+      )}
 
-      <h3 className="mt-1.5 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#101B33] group-hover:text-[#244F91]">
-        {doc.title}
-      </h3>
-      <p className="mt-1 line-clamp-1 text-xs text-[#435066]">{doc.summary}</p>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <span
+              className={cn(
+                "inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold",
+                badgeClass
+              )}
+            >
+              {doc.category}
+            </span>
+            {doc.featured && (
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFCA20]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#735922]">
+                <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                <span>Featured</span>
+              </span>
+            )}
+          </div>
+          <span className="inline-flex items-center gap-1 text-[11px] text-[#66748A]">
+            <Calendar className="h-3 w-3" aria-hidden="true" />
+            <span>{formatTickerDate(doc.publishedDate)}</span>
+          </span>
+        </div>
+
+        <h3 className="mt-1.5 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#101B33] group-hover:text-[#244F91]">
+          {doc.title}
+        </h3>
+        {doc.summary.trim() && (
+          <p className="mt-1 line-clamp-1 text-xs text-[#435066]">{doc.summary}</p>
+        )}
+      </div>
     </Link>
   );
 }
 
 export function AboutSection() {
+  const router = useRouter();
   const {
     siteContent: { about },
     docs,
@@ -310,7 +332,10 @@ export function AboutSection() {
 
           {updatesEnabled && (
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#101B33]/12 bg-white shadow-[0_14px_34px_-22px_rgba(16,27,51,0.22)]">
+              <div
+                onClick={() => router.push("/docs")}
+                className="cursor-pointer overflow-hidden rounded-2xl border border-[#101B33]/12 bg-white shadow-[0_14px_34px_-22px_rgba(16,27,51,0.22)] transition-colors hover:border-[#244F91]/35"
+              >
                 <div className="flex items-center justify-between border-b border-[#101B33]/10 bg-[#F7F9FC] px-4 py-3 sm:px-5">
                   <div className="flex items-center gap-2">
                     <span
@@ -321,6 +346,14 @@ export function AboutSection() {
                       {updatesHeading}
                     </span>
                   </div>
+                  <Link
+                    href="/docs"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#244F91] hover:underline"
+                  >
+                    <span>Open Docs</span>
+                    <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
 
                 {feedDocs.length === 0 ? (
@@ -334,10 +367,11 @@ export function AboutSection() {
                       Fresh updates from EQ14 Docs
                     </p>
                     <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#435066]">
-                      New articles, blogs, company news, and achievements appear here automatically once published.
+                      New articles, blogs, news, achievements, and image updates appear here once published.
                     </p>
                     <Link
                       href="/docs"
+                      onClick={(e) => e.stopPropagation()}
                       className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#101B33]/15 bg-[#F7F9FC] px-3.5 py-2 text-xs font-semibold text-[#101B33] hover:border-[#244F91]/40"
                     >
                       <span>Open EQ14 Docs</span>
@@ -387,7 +421,7 @@ export function AboutSection() {
       </div>
 
       {/* Henri Fayol's 14 Principles over The value we Aim to Create background */}
-      <div className="relative flex w-full items-center overflow-hidden bg-[#0A162B] py-10 text-white sm:py-12 lg:min-h-[56.25vw] lg:py-8">
+      <div className="relative flex w-full items-center overflow-hidden bg-[#0A162B] py-10 text-white sm:py-12 lg:min-h-[42.85vw] lg:py-8">
         <Image
           src={siteImages.about}
           alt=""

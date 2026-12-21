@@ -24,10 +24,6 @@ const BASE_primaryNavigation: NavItem[] = [
     accentHex: "#087F82",
     divisionTag: "Division 02",
   },
-  {
-    label: "Docs",
-    href: "/docs",
-  },
 ];
 
 const BASE_footerColumns = [

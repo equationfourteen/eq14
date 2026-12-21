@@ -20,7 +20,7 @@ const RECOVERY_LINKS = [
   },
   {
     label: "Corporate Training",
-    detail: "12 training domains, CXO ETHOS, and engagement methodology.",
+    detail: "16 training domains, CXO ETHOS, and engagement methodology.",
     href: "/corporate-training",
     icon: Users,
   },

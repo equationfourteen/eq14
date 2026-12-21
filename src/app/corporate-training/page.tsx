@@ -16,7 +16,7 @@ import {
 } from "@/lib/seo";
 
 const PAGE_DESCRIPTION =
-  "Develop People. Build Potential. Drive Performance. Transform workplace capabilities through EQ14 Corporate Training—12 specialized programs, CXO ETHOS and Workforce Development tracks, and our 5-stage engagement methodology.";
+  "Develop People. Build Potential. Drive Performance. Transform workplace capabilities through EQ14 Corporate Training—16 specialized programs, CXO ETHOS and Workforce Development tracks, and our 5-stage engagement methodology.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "EQ14 Corporate Training",

@@ -45,13 +45,13 @@ const DEFAULT_FAQ_CONTENT: Record<FaqPageKey, FaqCollection> = {
     eyebrow: "Training questions",
     heading: "Questions about EQ14 Corporate Training",
     subheading:
-      "Key details on our twelve training domains, specialized practice tracks, and five-stage engagement methodology.",
+      "Key details on our sixteen training domains, specialized practice tracks, and five-stage engagement methodology.",
     path: "/corporate-training/",
     items: [
       {
         question: "Which capability domains does EQ14 Corporate Training cover?",
         answer:
-          "EQ14 Corporate Training covers twelve specialized corporate training programs: Leadership Development, Management Development, Communication Skills, Soft Skills, Technical Training, Sales Excellence, Team Collaboration, Workplace Productivity, Employee Development, AI and Digital Skills, Corporate Behavioral Training, and Industry Readiness Programs.",
+          "EQ14 Corporate Training covers sixteen specialized corporate training programs: Artificial Intelligence, Compliance, Content Development, Diversity, Equity and Inclusion, IT and Technical Training, Leadership, Learning Services and Outsourcing, Learning Technologies, Measurement and Analytics, Onboarding, Performance Management, Personalization and Learning Pathways, Professional Development, Sales, Strategy, Alignment and Planning, and Workforce Development.",
       },
       {
         question: "What are the two practice tracks in EQ14 Corporate Training?",

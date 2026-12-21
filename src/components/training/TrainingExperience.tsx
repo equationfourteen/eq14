@@ -187,7 +187,7 @@ export function TrainingExperience() {
 
       <TrainingSolutionsSections activeTrackId={activeTrackId} />
 
-      {/* 2. 12 Training Service Categories — 2-col grid on mobile */}
+      {/* 2. 16 Training Service Categories — 2-col grid on mobile */}
       <section className="bg-white py-8 sm:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div>
@@ -196,7 +196,7 @@ export function TrainingExperience() {
               <span>Training capability directory</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-              Twelve specialized corporate training programs
+              Sixteen specialized corporate training programs
             </h2>
           </div>
 
