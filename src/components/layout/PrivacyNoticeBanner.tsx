@@ -2,6 +2,7 @@
 
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { uiContent } from "@/data/ui";
 import {
   getPrivacyChoice,
   setPrivacyChoice,
@@ -20,28 +21,26 @@ export function PrivacyNoticeBanner() {
   return (
     <aside
       role="region"
-      aria-label="Privacy Policy and Cookie Notice"
+      aria-label={uiContent.privacyBanner.ariaLabel}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 text-slate-700 shadow-[0_-8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 pr-20 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-3.5 sm:pr-24">
         <p className="text-xs leading-relaxed text-slate-600">
-          We use essential session storage and internal diagnostic technologies to ensure optimal
-          platform performance, maintain system security, and evaluate aggregate browsing metrics.
-          By continuing to browse this website, you acknowledge our{" "}
+          {uiContent.privacyBanner.messageBeforePrivacy}
           <Link
             href="/privacy"
             className="font-medium text-slate-900 underline underline-offset-2 hover:text-slate-600"
           >
-            Privacy Policy
-          </Link>{" "}
-          and{" "}
+            {uiContent.privacyBanner.privacyLinkLabel}
+          </Link>
+          {uiContent.privacyBanner.middleText}
           <Link
             href="/cookies"
             className="font-medium text-slate-900 underline underline-offset-2 hover:text-slate-600"
           >
-            Cookie &amp; Tracking Notice
+            {uiContent.privacyBanner.cookieLinkLabel}
           </Link>
-          .
+          {uiContent.privacyBanner.messageAfterCookie}
         </p>
 
         <button
@@ -49,7 +48,7 @@ export function PrivacyNoticeBanner() {
           onClick={() => setPrivacyChoice("accepted")}
           className="inline-flex min-h-[44px] w-fit shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#101B33] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1B2C52]"
         >
-          Accept
+          {uiContent.privacyBanner.acceptLabel}
         </button>
       </div>
     </aside>

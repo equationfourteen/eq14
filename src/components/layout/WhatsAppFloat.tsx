@@ -3,9 +3,7 @@
 import React from "react";
 import { usePublicContent } from "@/components/providers/PublicContentProvider";
 import { siteConfig } from "@/data/siteConfig";
-
-const WHATSAPP_PREFILL =
-  "Hello EQ14 team, I would like to connect regarding your programs.";
+import { uiContent } from "@/data/ui";
 
 function toWhatsAppDigits(rawPhone: string): string {
   const digits = rawPhone.replace(/\D/g, "");
@@ -23,17 +21,17 @@ export function WhatsAppFloat() {
 
   if (!digits) return null;
 
-  const href = `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`;
+  const href = `https://wa.me/${digits}?text=${encodeURIComponent(uiContent.whatsapp.prefillMessage)}`;
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with EQ14 on WhatsApp"
+      aria-label={uiContent.whatsapp.ariaLabel}
       className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_28px_-6px_rgba(37,211,102,0.55)] ring-1 ring-white/40 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-105 hover:bg-[#1FB858] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:right-6 sm:bottom-6 sm:h-14 sm:w-14"
     >
-      <span className="sr-only">Chat with EQ14 on WhatsApp</span>
+      <span className="sr-only">{uiContent.whatsapp.srLabel}</span>
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"

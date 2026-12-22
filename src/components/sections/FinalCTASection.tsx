@@ -3,55 +3,48 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, UserPlus } from "lucide-react";
+import { uiContent } from "@/data/ui";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { SectionBackdrop } from "./SectionBackdrop";
 
-const ENGAGEMENT_ROUTES = [
-  {
-    label: "Share your Training requirements",
-    description: "Share your requirements",
-    detail: "Tell us about your team, goals, and timeline.",
-    href: "/contact?intent=industry",
-    icon: Building2,
-    accent: "#7FA8FF",
-    accentSoft: "rgba(127,168,255,0.12)",
-  },
-  {
-    label: "Apply as Resource Person",
-    description: "Join our expert network",
-    detail: "Bring your domain expertise to EQ14 engagements.",
-    href: "/contact?intent=resource",
-    icon: UserPlus,
-    accent: "#7FD9C4",
-    accentSoft: "rgba(127,217,196,0.12)",
-  },
+const ICONS = [Building2, UserPlus];
+const ACCENTS = [
+  { accent: "#7FA8FF", accentSoft: "rgba(127,168,255,0.12)" },
+  { accent: "#7FD9C4", accentSoft: "rgba(127,217,196,0.12)" },
 ];
 
 export function FinalCTASection() {
+  const cta = uiContent.finalCta;
+  const routes = cta.cards.map((card, idx) => ({
+    ...card,
+    icon: ICONS[idx] || Building2,
+    ...(ACCENTS[idx] || ACCENTS[0]),
+  }));
+
   return (
     <section className="relative overflow-hidden bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12">
       <SectionBackdrop theme="final-cta" />
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-8">
         <ScrollReveal>
           <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">
-            From ideas to impact
+            {cta.eyebrow}
           </p>
         </ScrollReveal>
 
         <SplitTextReveal
-          lines={["Let's create what's next"]}
+          lines={[cta.heading]}
           className="eq14-section-title mt-3 text-[#F4F6F9] sm:mt-4"
         />
 
         <ScrollReveal delay={0.1}>
           <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-[#B4C0D3] sm:mt-4 sm:text-base">
-            Whether you are building workforce capability, aligning corporate strategy, assessing AI readiness, or launching an execution roadmap, EQ14 is structured to partner with your organization.
+            {cta.description}
           </p>
         </ScrollReveal>
 
         <div className="mx-auto mt-6 grid max-w-3xl grid-cols-1 gap-2.5 text-left sm:mt-8 sm:grid-cols-2 sm:gap-4">
-          {ENGAGEMENT_ROUTES.map((route, idx) => {
+          {routes.map((route, idx) => {
             const Icon = route.icon;
             return (
               <ScrollReveal key={route.label} delay={0.15 + idx * 0.06} className="h-full">

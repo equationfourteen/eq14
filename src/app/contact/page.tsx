@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { uiContent } from "@/data/ui";
 import { ContactWorkspace } from "@/components/forms/ContactWorkspace";
 import { ContactDetailsCards } from "@/components/forms/ContactDetailsCards";
 import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
@@ -34,7 +35,7 @@ const contactSchemaGraph = {
     }),
     buildBreadcrumbSchema("/contact/", [
       { name: "Home", path: "/" },
-      { name: "Contact", path: "/contact/" },
+      { name: uiContent.contactPage.breadcrumbLabel, path: "/contact/" },
     ]),
   ],
 };
@@ -47,10 +48,10 @@ export default function ContactPage() {
         <span>Executive inquiry desk</span>
       </p>
       <h1 className="eq14-section-title mt-2 text-[#101B33]">
-        Start a conversation with EQ14
+        {uiContent.contactPage.heading}
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-[#435066] lg:mt-4">
-        Reach out to tailor a workforce cohort through EQ14 Corporate Training, facilitate a strategic framework with EQ14 Corporate Canvas, or explore advisory and events.
+        {uiContent.contactPage.intro}
       </p>
     </>
   );
