@@ -557,21 +557,84 @@ export function SiteBuilderPreviewBridge() {
         }
       }
 
-      // 2) Tag media elements (img & video) matching draft.images slots
-      const draftImages =
-        draft.images && typeof draft.images === "object" && !Array.isArray(draft.images)
-          ? (draft.images as Record<string, JsonValue>)
-          : {};
+      // 2) Tag media elements (img & video) and patch them live.
+      // Every image-like value in the config is indexed, so any section image
+      // can be selected in the preview, not just the images slots.
+      const normalizeSrc = (raw: string): string => {
+        const value = String(raw || "").trim();
+        if (!value) return "";
+        try {
+          return new URL(value, window.location.origin).pathname.replace(/\/+$/, "");
+        } catch {
+          return value.split("?")[0].replace(/\/+$/, "");
+        }
+      };
 
-      const resolveSlotForSrc = (rawSrc: string): string | null => {
-        if (!rawSrc) return null;
-        for (const [slot, val] of Object.entries(draftImages)) {
-          if (typeof val === "string" && val && rawSrc.includes(val)) return slot;
+      const isMediaValue = (value: string): boolean =>
+        /^(?:https?:)?\//.test(value) &&
+        (/\.(png|jpe?g|webp|avif|gif|svg|mp4|webm|mov)(\?|$)/i.test(value) ||
+          value.includes("/api/public/media/") ||
+          value.includes("/images/"));
+
+      type MediaMatch = { pathStr: string; section: string };
+      const mediaIndex = new Map<string, MediaMatch>();
+
+      const indexMedia = (
+        node: JsonValue | undefined,
+        path: Array<string | number>,
+        section: string,
+        out: Map<string, MediaMatch> = mediaIndex
+      ) => {
+        if (typeof node === "string") {
+          if (!isMediaValue(node)) return;
+          const key = normalizeSrc(node);
+          if (key && !out.has(key)) {
+            out.set(key, { pathStr: path.map(String).join("."), section });
+          }
+          return;
+        }
+        if (Array.isArray(node)) {
+          node.forEach((child, idx) => indexMedia(child, [...path, idx], section, out));
+          return;
+        }
+        if (node && typeof node === "object") {
+          for (const [key, child] of Object.entries(node as Record<string, JsonValue>)) {
+            indexMedia(child, [...path, key], section, out);
+          }
+        }
+      };
+
+      for (const [section, value] of Object.entries(draft)) {
+        if (section === "rebuildWebhookUrl") continue;
+        indexMedia(value, [section], section);
+      }
+      // Stale deploys may still show previously published media.
+      for (const source of [publishedBaselineRef.current, baselineRef.current]) {
+        if (!source) continue;
+        for (const [section, value] of Object.entries(source)) {
+          if (section === "rebuildWebhookUrl") continue;
+          const scratch = new Map<string, MediaMatch>();
+          indexMedia(value, [section], section, scratch);
+          for (const [key, match] of scratch) {
+            if (!mediaIndex.has(key)) mediaIndex.set(key, match);
+          }
+        }
+      }
+
+      const findMediaMatch = (rawSrc: string): MediaMatch | undefined => {
+        const key = normalizeSrc(rawSrc);
+        if (!key) return undefined;
+        const direct = mediaIndex.get(key);
+        if (direct) return direct;
+        for (const [indexed, match] of mediaIndex) {
+          if (key.endsWith(indexed) || indexed.endsWith(key)) return match;
         }
         for (const [slot, hints] of Object.entries(DEFAULT_MEDIA_HINTS)) {
-          if (hints.some((hint) => rawSrc.includes(hint))) return slot;
+          if (hints.some((hint) => rawSrc.includes(hint))) {
+            return { pathStr: `images.${slot}`, section: "images" };
+          }
         }
-        return null;
+        return undefined;
       };
 
       document.querySelectorAll("img").forEach((img) => {
@@ -579,18 +642,16 @@ export function SiteBuilderPreviewBridge() {
           mediaOriginalSrcRef.current.set(img, img.getAttribute("src") || "");
         }
         const origSrc = mediaOriginalSrcRef.current.get(img) || "";
-        const slot = img.dataset.sbSlot || resolveSlotForSrc(origSrc);
-        if (!slot) return;
-        img.dataset.sbSlot = slot;
-        const targetEl = (img.closest("a, figure, div.relative") as HTMLElement) || img;
-        if (!targetEl.dataset.sbPath) {
-          targetEl.dataset.sbPath = `images.${slot}`;
-          targetEl.dataset.sbSection = "images";
-          targetEl.dataset.sbLabel = `Image · ${slot}`;
-          targetEl.dataset.sbKind = "image";
+        const match = findMediaMatch(origSrc);
+        if (!match) return;
+        if (!img.dataset.sbPath) {
+          img.dataset.sbPath = match.pathStr;
+          img.dataset.sbSection = match.section;
+          img.dataset.sbLabel = `Image · ${match.pathStr.split(".").slice(-1)[0]}`;
+          img.dataset.sbKind = "image";
         }
-        const nextVal = draftImages[slot];
-        if (typeof nextVal === "string" && nextVal.trim()) {
+        const nextVal = getValueAtPath(draft, img.dataset.sbPath || match.pathStr);
+        if (typeof nextVal === "string" && nextVal.trim() && !nextVal.startsWith("data:")) {
           const resolved = resolvePublicMediaUrl(nextVal.trim());
           if (img.getAttribute("src") !== resolved) {
             img.setAttribute("src", resolved);
@@ -601,36 +662,39 @@ export function SiteBuilderPreviewBridge() {
 
       document.querySelectorAll("video").forEach((video) => {
         const source = video.querySelector("source");
-        const initialSrc =
-          video.getAttribute("src") || source?.getAttribute("src") || "";
+        const initialSrc = video.getAttribute("src") || source?.getAttribute("src") || "";
         if (!mediaOriginalSrcRef.current.has(video)) {
           mediaOriginalSrcRef.current.set(video, initialSrc);
         }
-        const slot =
-          video.dataset.sbSlot ||
-          resolveSlotForSrc(mediaOriginalSrcRef.current.get(video) || "");
-        if (!slot) return;
-        video.dataset.sbSlot = slot;
-        const host = video.closest("section") || video.parentElement;
-        if (host && !host.dataset.sbPath) {
-          video.dataset.sbPath = `images.${slot}`;
-          video.dataset.sbSection = "images";
-          video.dataset.sbLabel = `Media · ${slot}`;
+        const origSrc = mediaOriginalSrcRef.current.get(video) || "";
+        const match = findMediaMatch(origSrc);
+        const posterMatch = findMediaMatch(video.getAttribute("poster") || "");
+        const effective = match || posterMatch;
+        if (!effective) return;
+        if (!video.dataset.sbPath) {
+          video.dataset.sbPath = effective.pathStr;
+          video.dataset.sbSection = effective.section;
+          video.dataset.sbLabel = `Media · ${effective.pathStr.split(".").slice(-1)[0]}`;
           video.dataset.sbKind = "image";
         }
-        const nextVal = draftImages[slot];
+        const nextVal = getValueAtPath(draft, video.dataset.sbPath || effective.pathStr);
         if (typeof nextVal === "string" && nextVal.trim()) {
           const resolved = resolvePublicMediaUrl(nextVal.trim());
           if (source && source.getAttribute("src") !== resolved) {
             source.setAttribute("src", resolved);
             video.load();
+          } else if (!source && video.getAttribute("src") !== resolved) {
+            video.setAttribute("src", resolved);
+            video.load();
           }
         }
-        const nextPoster = draftImages.heroPoster;
-        if (typeof nextPoster === "string" && nextPoster.trim()) {
-          const resolvedPoster = resolvePublicMediaUrl(nextPoster.trim());
-          if (video.getAttribute("poster") !== resolvedPoster) {
-            video.setAttribute("poster", resolvedPoster);
+        if (posterMatch) {
+          const nextPoster = getValueAtPath(draft, posterMatch.pathStr);
+          if (typeof nextPoster === "string" && nextPoster.trim()) {
+            const resolvedPoster = resolvePublicMediaUrl(nextPoster.trim());
+            if (video.getAttribute("poster") !== resolvedPoster) {
+              video.setAttribute("poster", resolvedPoster);
+            }
           }
         }
       });
