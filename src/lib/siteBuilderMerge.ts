@@ -36,6 +36,8 @@ export interface SiteImageSlots {
   canvasCard: string;
   canvasRetreat: string;
   trainingWorkshop: string;
+  contactTrainingImage: string;
+  contactEventImage: string;
   ogDefault: string;
 }
 
@@ -49,6 +51,8 @@ const DEFAULT_IMAGES: SiteImageSlots = {
   canvasCard: "/images/canvas-events-hero-sm.webp",
   canvasRetreat: "/images/canvas-retreat-spotlight.jpg",
   trainingWorkshop: "/images/training-workshop-sm.webp",
+  contactTrainingImage: "/corporate_training.webp",
+  contactEventImage: "/plan-event.webp",
   ogDefault: "/eq14-logo.webp",
 };
 

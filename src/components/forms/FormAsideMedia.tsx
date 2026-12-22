@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { useFormIntent } from "./useFormIntent";
+import { resolvePublicMediaUrl, useSiteImages } from "../providers/PublicContentProvider";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 
 interface FormAsideMediaProps {
@@ -18,6 +19,7 @@ export function FormAsideMedia({
   intent: forcedIntent,
   fill = false,
 }: FormAsideMediaProps) {
+  const siteImages = useSiteImages();
   const detectedIntent = useFormIntent();
   const intent = forcedIntent ?? detectedIntent;
 
@@ -25,7 +27,9 @@ export function FormAsideMedia({
   if (intent === "resource") return null;
 
   const isEvent = intent === "event";
-  const src = isEvent ? "/plan-event.webp" : "/corporate_training.webp";
+  const src = resolvePublicMediaUrl(
+    isEvent ? siteImages.contactEventImage : siteImages.contactTrainingImage
+  );
   const alt = isEvent
     ? "Do you want to experience more? EQ14 event planning overview"
     : "Do you know your training needs? EQ14 corporate training programme overview";
