@@ -236,9 +236,6 @@ export function TrainingExperience() {
                       <div className="text-[11px] font-semibold leading-snug text-[#202A39] sm:text-sm">
                         {cat.title}
                       </div>
-                      <div className="mt-0.5 text-[10px] text-[#66748A] sm:text-[11px]">
-                        {cat.index}
-                      </div>
                     </div>
                   </div>
                 </ScrollReveal>
