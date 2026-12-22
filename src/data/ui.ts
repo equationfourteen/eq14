@@ -72,6 +72,48 @@ const BASE_ui = {
     intro:
       "Reach out to tailor a workforce cohort through EQ14 Corporate Training, facilitate a strategic framework with EQ14 Corporate Canvas, or explore advisory and events.",
   },
+  heroTypewriter: {
+    fixedLine: "Learning that builds leaders",
+    rotatingLines: [
+      "Corporate Training",
+      "Corporate Canvas",
+      "CXO ETHOS",
+      "Corporate & Workforce Development",
+      "From Concept to Completion",
+    ],
+  },
+  aboutSection: {
+    eyebrow: "Who We Are",
+    heading: "Building Capabilities Creating Possibilities",
+    updatesHeading: "Latest Updates",
+  },
+  fayolSection: {
+    headingPrefix: "Henri Fayol's",
+    headingHighlight: "14 Principles",
+    subheading:
+      "Foundational management principles shaping people, structure, and execution",
+  },
+  trainingSections: {
+    heroBadge: "Division 01 · EQ14 Corporate Training",
+    tracksEyebrow: "Specialised practice tracks",
+    tracksHeading: "Executive leadership and workforce excellence",
+    focusAreasLabel: "Key focus areas",
+    directoryEyebrow: "Training capability directory",
+    directoryHeading: "Sixteen specialized corporate training programs",
+    ctaHeading: "Ready to tailor a workforce track around your team's goals?",
+    ctaDescription:
+      "Share your training objectives and our team will design a custom learning cohort.",
+    ctaButtonLabel: "Customize a Training Track",
+    methodologyEyebrow: "Engagement methodology",
+    methodologyHeading: "Assess Design Deliver Evaluate Improve",
+  },
+  canvasSections: {
+    eyebrow: "Corporate Canvas · Experiences & Gatherings",
+    retreatCaption: "Destination Retreats & Executive Offsites",
+    retreatTag: "Curated environments",
+    portfolioBanner: "Every Event Has a Purpose Every Experience Has an Impact",
+    ideaEyebrow: "Signature program · Proposed framework",
+  },
 };
 
 export const uiContent = withSiteOverrides("ui", BASE_ui);

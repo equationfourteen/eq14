@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { heroContent } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
+import { uiContent } from "@/data/ui";
 import { setRuntimeSubmitInterval } from "@/components/forms/form-utils";
 
 export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement" | "Update";
@@ -23,18 +24,6 @@ export interface PublicDocsItem {
   status: "Published" | "Draft" | "Archived";
   createdAt?: string;
   updatedAt?: string;
-}
-
-export interface PublicCatalogItem {
-  id: string;
-  division: "Corporate Training" | "Corporate Canvas";
-  code: string;
-  title: string;
-  trackOrCategory: string;
-  formatOrScope: string;
-  summary: string;
-  featured: boolean;
-  status: "Active" | "Draft" | "Paused";
 }
 
 export interface PublicSiteContent {
@@ -59,14 +48,6 @@ export interface PublicSiteContent {
     phone: string;
     address: string;
   };
-}
-
-export interface PublicDailyActivityPoint {
-  dateKey: string;
-  label: string;
-  training: number;
-  events: number;
-  faculty: number;
 }
 
 export interface PublicSettings {
@@ -129,9 +110,7 @@ export interface PublicSeoConfig {
 
 interface PublicContentBundle {
   siteContent: PublicSiteContent;
-  catalog: PublicCatalogItem[];
   docs: PublicDocsItem[];
-  weeklyVelocity: PublicDailyActivityPoint[];
   publicSettings: PublicSettings;
   seoConfig?: PublicSeoConfig;
   isLiveSynced: boolean;
@@ -146,11 +125,11 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
       secondaryCtaLabel: heroContent.secondaryCta.label,
     },
     about: {
-      eyebrow: "Who We Are",
-      title: "Building Capabilities Creating Possibilities",
+      eyebrow: uiContent.aboutSection.eyebrow,
+      title: uiContent.aboutSection.heading,
       statementParagraphs: siteConfig.brandStatementParagraphs,
       updatesEnabled: true,
-      updatesHeading: "Latest Updates",
+      updatesHeading: uiContent.aboutSection.updatesHeading,
       updatesCategoryFilter: "All",
       updatesMaxItems: 8,
       updatesSpeedSeconds: 22,
@@ -161,9 +140,7 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
       address: siteConfig.contact.locationPlaceholder,
     },
   },
-  catalog: [],
   docs: [],
-  weeklyVelocity: [],
   publicSettings: {
     contactEmail: siteConfig.contact.emailPlaceholder,
     enableHoneypot: true,
@@ -228,9 +205,7 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
           }
           setBundle({
             siteContent: data.siteContent ?? DEFAULT_BUNDLE.siteContent,
-            catalog: Array.isArray(data.catalog) ? data.catalog : [],
             docs: Array.isArray(data.docs) ? data.docs : [],
-            weeklyVelocity: Array.isArray(data.weeklyVelocity) ? data.weeklyVelocity : [],
             publicSettings: data.publicSettings ?? DEFAULT_BUNDLE.publicSettings,
             seoConfig: data.seoConfig,
             isLiveSynced: true,

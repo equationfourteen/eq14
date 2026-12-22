@@ -1,0 +1,673 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { resolvePublicMediaUrl } from "./PublicContentProvider";
+
+type JsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
+type DraftConfig = Record<string, JsonValue>;
+
+interface IndexedField {
+  pathStr: string;
+  path: Array<string | number>;
+  section: string;
+  label: string;
+  value: string;
+  normalized: string;
+  contextPathStr?: string;
+  kind: "text" | "link" | "faq" | "object";
+}
+
+interface SyncMessage {
+  type: "EQ14_SB_SYNC";
+  draft?: DraftConfig;
+  baselineDefaults?: DraftConfig;
+  editMode?: boolean;
+  selectedPath?: string;
+}
+
+const STYLE_ELEMENT_ID = "eq14-sb-preview-style";
+const BADGE_ELEMENT_ID = "eq14-sb-hover-pill";
+
+const DEFAULT_MEDIA_HINTS: Record<string, string[]> = {
+  logo: ["/logo.webp"],
+  logoSmall: ["/logo-sm.webp"],
+  heroVideo: ["/hero.mp4"],
+  heroPoster: ["/images/canvas-events-hero.webp"],
+  canvasHero: ["/images/canvas-events-hero.webp"],
+  canvasCard: ["/images/canvas-events-hero-sm.webp"],
+  canvasRetreat: ["/images/canvas-retreat-spotlight.jpg"],
+  trainingWorkshop: ["/images/training-workshop-sm.webp"],
+  ogDefault: ["/eq14-logo.webp"],
+};
+
+function isTrustedAdminOrigin(origin: string): boolean {
+  if (!origin || origin === "null") return false;
+  if (typeof window !== "undefined" && origin === window.location.origin) return true;
+  const configured = process.env.NEXT_PUBLIC_ADMIN_URL?.trim();
+  if (configured) {
+    try {
+      if (origin === new URL(configured).origin) return true;
+    } catch {
+      // Ignore invalid env URL
+    }
+  }
+  try {
+    const parsed = new URL(origin);
+    if (
+      parsed.hostname === "localhost" ||
+      parsed.hostname === "127.0.0.1" ||
+      parsed.hostname.endsWith(".equation14.com") ||
+      parsed.hostname === "equation14.com" ||
+      parsed.hostname.endsWith(".vercel.app")
+    ) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+function normalizeText(raw: string): string {
+  return raw.replace(/\s+/g, " ").trim();
+}
+
+function formatFriendlyLabel(path: Array<string | number>): string {
+  return path
+    .slice(1)
+    .map((part) =>
+      typeof part === "number"
+        ? `#${part + 1}`
+        : part.replace(/([A-Z])/g, " $1").trim()
+    )
+    .join(" · ");
+}
+
+function classifyField(
+  path: Array<string | number>,
+  parentObj: Record<string, JsonValue> | null
+): { kind: IndexedField["kind"]; contextPathStr?: string } {
+  const section = String(path[0] || "");
+  if (section === "faqContent" && path.length >= 2) {
+    const last = String(path[path.length - 1]);
+    if (last === "question" || last === "answer") {
+      return {
+        kind: "faq",
+        contextPathStr: path.slice(0, -1).map(String).join("."),
+      };
+    }
+  }
+  if (parentObj && typeof parentObj.href === "string") {
+    return {
+      kind: "link",
+      contextPathStr: path.slice(0, -1).map(String).join("."),
+    };
+  }
+  if (
+    parentObj &&
+    (typeof parentObj.cta === "string" ||
+      typeof parentObj.focus === "string" ||
+      typeof parentObj.summary === "string" ||
+      typeof parentObj.subtitle === "string")
+  ) {
+    return {
+      kind: "object",
+      contextPathStr: path.slice(0, -1).map(String).join("."),
+    };
+  }
+  return { kind: "text" };
+}
+
+function indexDraftFields(
+  draft: DraftConfig,
+  baselineDefaults?: DraftConfig | null
+): {
+  byExactText: Map<string, IndexedField[]>;
+  byPath: Map<string, string>;
+  fields: IndexedField[];
+} {
+  const fields: IndexedField[] = [];
+  const byPath = new Map<string, string>();
+  const byExactText = new Map<string, IndexedField[]>();
+  const seenPathText = new Set<string>();
+
+  const walk = (
+    node: JsonValue | undefined,
+    path: Array<string | number>,
+    parentObj: Record<string, JsonValue> | null,
+    isBaseline: boolean
+  ) => {
+    if (typeof node === "string") {
+      const pathStr = path.map(String).join(".");
+      if (!isBaseline) {
+        byPath.set(pathStr, node);
+      }
+      const key = String(path[path.length - 1] || "");
+      const section = String(path[0] || "");
+      if (
+        section === "images" ||
+        key === "href" ||
+        key === "id" ||
+        key === "slug" ||
+        key === "accent" ||
+        key === "accentHex" ||
+        key === "path" ||
+        key === "status" ||
+        section === "rebuildWebhookUrl"
+      ) {
+        return;
+      }
+      const norm = normalizeText(node);
+      if (norm.length < 2) return;
+      const dedupeKey = `${pathStr}::${norm}`;
+      if (seenPathText.has(dedupeKey)) return;
+      seenPathText.add(dedupeKey);
+
+      const meta = classifyField(path, parentObj);
+      const entry: IndexedField = {
+        pathStr,
+        path,
+        section,
+        label: formatFriendlyLabel(path) || section,
+        value: node,
+        normalized: norm,
+        contextPathStr: meta.contextPathStr,
+        kind: meta.kind,
+      };
+      fields.push(entry);
+      const list = byExactText.get(norm);
+      if (list) {
+        list.push(entry);
+      } else {
+        byExactText.set(norm, [entry]);
+      }
+      return;
+    }
+
+    if (Array.isArray(node)) {
+      node.forEach((child, idx) => walk(child, [...path, idx], null, isBaseline));
+      return;
+    }
+
+    if (node && typeof node === "object") {
+      const obj = node as Record<string, JsonValue>;
+      for (const [k, child] of Object.entries(obj)) {
+        walk(child, [...path, k], obj, isBaseline);
+      }
+    }
+  };
+
+  for (const [section, value] of Object.entries(draft)) {
+    if (section === "rebuildWebhookUrl") continue;
+    walk(value, [section], null, false);
+  }
+  if (baselineDefaults) {
+    for (const [section, value] of Object.entries(baselineDefaults)) {
+      if (section === "rebuildWebhookUrl") continue;
+      walk(value, [section], null, true);
+    }
+  }
+
+  return { byExactText, byPath, fields };
+}
+
+function pickBestMatch(candidates: IndexedField[] | undefined, host: HTMLElement): IndexedField | null {
+  if (!candidates || candidates.length === 0) return null;
+  if (candidates.length === 1) return candidates[0];
+
+  if (host.closest("header")) {
+    return (
+      candidates.find((c) => c.section === "primaryNavigation" || c.pathStr.startsWith("ui.navbar")) ??
+      candidates[0]
+    );
+  }
+  if (host.closest("footer")) {
+    return (
+      candidates.find((c) => c.section === "footerColumns" || c.section === "siteConfig") ??
+      candidates[0]
+    );
+  }
+  return (
+    candidates.find(
+      (c) =>
+        c.section !== "primaryNavigation" &&
+        c.section !== "footerColumns" &&
+        !c.pathStr.startsWith("siteConfig.contact.inquiryCategories")
+    ) ?? candidates[0]
+  );
+}
+
+function getValueAtPath(root: DraftConfig, pathStr: string): JsonValue | undefined {
+  if (!pathStr) return undefined;
+  const parts = pathStr.split(".");
+  let curr: JsonValue | undefined = root as JsonValue;
+  for (const part of parts) {
+    if (curr === null || typeof curr !== "object") return undefined;
+    if (Array.isArray(curr)) {
+      const idx = Number.parseInt(part, 10);
+      if (!Number.isFinite(idx)) return undefined;
+      curr = curr[idx];
+    } else {
+      curr = (curr as Record<string, JsonValue>)[part];
+    }
+  }
+  return curr;
+}
+
+function pickStampHost(textNode: Text): HTMLElement | null {
+  const el = textNode.parentElement;
+  if (!el) return null;
+  if (el.closest(`#${BADGE_ELEMENT_ID}`)) return null;
+  const tag = el.tagName;
+  if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "SVG" || tag === "PATH") {
+    return null;
+  }
+  if (el.getAttribute("aria-hidden") === "true" && !el.closest("svg")) {
+    // Allow decorative headline blocks only if they aren't typewriter carets/icons
+    if (el.classList.contains("eq14-type-caret") || el.classList.contains("eq14-accent-mark")) {
+      return null;
+    }
+  }
+  return el;
+}
+
+/**
+ * Activates only when loaded inside the Admin Full Site Builder iframe (`?sbEdit=1`).
+ * Connects via `postMessage` so admins can click text/links/images in Live Preview
+ * to open contextual editors and see edits/deletions update in real time.
+ */
+export function SiteBuilderPreviewBridge() {
+  const pathname = usePathname();
+  const isBridgeEnabledRef = useRef(false);
+  const parentOriginRef = useRef<string>("");
+  const draftRef = useRef<DraftConfig | null>(null);
+  const baselineRef = useRef<DraftConfig | null>(null);
+  const editModeRef = useRef(true);
+  const selectedPathRef = useRef("");
+
+  const stampedTextsRef = useRef<Map<string, Set<Text>>>(new Map());
+  const hostElementDefaultsRef = useRef<WeakMap<HTMLElement, string>>(new WeakMap());
+  const mediaOriginalSrcRef = useRef<WeakMap<Element, string>>(new WeakMap());
+  const textOriginalRef = useRef<WeakMap<Text, string>>(new WeakMap());
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.parent === window) return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("sbEdit") !== "1") return;
+
+    isBridgeEnabledRef.current = true;
+    if (document.referrer) {
+      try {
+        const refOrigin = new URL(document.referrer).origin;
+        if (isTrustedAdminOrigin(refOrigin)) {
+          parentOriginRef.current = refOrigin;
+        }
+      } catch {
+        // Ignore malformed referrer
+      }
+    }
+
+    const postToAdmin = (payload: Record<string, unknown>) => {
+      const target = parentOriginRef.current || "*";
+      window.parent.postMessage(payload, target);
+    };
+
+    const ensureStyleAndBadge = (enabled: boolean) => {
+      let styleEl = document.getElementById(STYLE_ELEMENT_ID) as HTMLStyleElement | null;
+      if (enabled) {
+        if (!styleEl) {
+          styleEl = document.createElement("style");
+          styleEl.id = STYLE_ELEMENT_ID;
+          styleEl.textContent = `
+            [data-sb-path] {
+              cursor: pointer !important;
+              transition: outline-color 140ms ease, background-color 140ms ease;
+              outline: 1px dashed rgba(54, 125, 235, 0.28);
+              outline-offset: 2px;
+              border-radius: 3px;
+            }
+            [data-sb-path]:hover {
+              outline: 2px solid #FFCA20 !important;
+              background-color: rgba(255, 202, 32, 0.12) !important;
+            }
+            [data-sb-selected="true"] {
+              outline: 2.5px solid #367DEB !important;
+              box-shadow: 0 0 0 4px rgba(54, 125, 235, 0.22) !important;
+            }
+            #${BADGE_ELEMENT_ID} {
+              position: fixed;
+              z-index: 999999;
+              pointer-events: none;
+              background: #101B33;
+              color: #FFCA20;
+              border: 1px solid rgba(255, 202, 32, 0.55);
+              border-radius: 6px;
+              padding: 3px 8px;
+              font-size: 11px;
+              font-weight: 600;
+              font-family: ui-sans-serif, system-ui, sans-serif;
+              box-shadow: 0 6px 18px rgba(16, 27, 51, 0.35);
+              white-space: nowrap;
+              display: none;
+            }
+          `;
+          document.head.appendChild(styleEl);
+        }
+        if (!document.getElementById(BADGE_ELEMENT_ID)) {
+          const badge = document.createElement("div");
+          badge.id = BADGE_ELEMENT_ID;
+          document.body.appendChild(badge);
+        }
+      } else {
+        styleEl?.remove();
+        const badge = document.getElementById(BADGE_ELEMENT_ID);
+        if (badge) badge.style.display = "none";
+      }
+    };
+
+    const syncDomWithDraft = () => {
+      const draft = draftRef.current;
+      if (!draft) return;
+
+      const { byExactText, byPath } = indexDraftFields(draft, baselineRef.current);
+
+      // 1) Scan and tag unmatched DOM text nodes
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const textNodes: Text[] = [];
+      let current = walker.nextNode();
+      while (current) {
+        textNodes.push(current as Text);
+        current = walker.nextNode();
+      }
+
+      for (const textNode of textNodes) {
+        const host = pickStampHost(textNode);
+        if (!host) continue;
+
+        if (!textOriginalRef.current.has(textNode)) {
+          textOriginalRef.current.set(textNode, textNode.nodeValue || "");
+        }
+        const rawOriginal = textOriginalRef.current.get(textNode) || "";
+        const norm = normalizeText(rawOriginal);
+        if (norm.length < 2) continue;
+
+        const match = pickBestMatch(byExactText.get(norm), host);
+        if (match) {
+          if (!host.dataset.sbPath) {
+            host.dataset.sbPath = match.pathStr;
+            host.dataset.sbSection = match.section;
+            host.dataset.sbLabel = match.label;
+            host.dataset.sbKind = match.kind;
+            if (match.contextPathStr) {
+              host.dataset.sbContext = match.contextPathStr;
+            }
+            if (!hostElementDefaultsRef.current.has(host)) {
+              hostElementDefaultsRef.current.set(host, host.style.display || "");
+            }
+          }
+          let set = stampedTextsRef.current.get(match.pathStr);
+          if (!set) {
+            set = new Set<Text>();
+            stampedTextsRef.current.set(match.pathStr, set);
+          }
+          set.add(textNode);
+        }
+      }
+
+      // 2) Tag media elements (img & video) matching draft.images slots
+      const draftImages =
+        draft.images && typeof draft.images === "object" && !Array.isArray(draft.images)
+          ? (draft.images as Record<string, JsonValue>)
+          : {};
+
+      const resolveSlotForSrc = (rawSrc: string): string | null => {
+        if (!rawSrc) return null;
+        for (const [slot, val] of Object.entries(draftImages)) {
+          if (typeof val === "string" && val && rawSrc.includes(val)) return slot;
+        }
+        for (const [slot, hints] of Object.entries(DEFAULT_MEDIA_HINTS)) {
+          if (hints.some((hint) => rawSrc.includes(hint))) return slot;
+        }
+        return null;
+      };
+
+      document.querySelectorAll("img").forEach((img) => {
+        if (!mediaOriginalSrcRef.current.has(img)) {
+          mediaOriginalSrcRef.current.set(img, img.getAttribute("src") || "");
+        }
+        const origSrc = mediaOriginalSrcRef.current.get(img) || "";
+        const slot = img.dataset.sbSlot || resolveSlotForSrc(origSrc);
+        if (!slot) return;
+        img.dataset.sbSlot = slot;
+        const targetEl = (img.closest("a, figure, div.relative") as HTMLElement) || img;
+        if (!targetEl.dataset.sbPath) {
+          targetEl.dataset.sbPath = `images.${slot}`;
+          targetEl.dataset.sbSection = "images";
+          targetEl.dataset.sbLabel = `Image · ${slot}`;
+          targetEl.dataset.sbKind = "image";
+        }
+        const nextVal = draftImages[slot];
+        if (typeof nextVal === "string" && nextVal.trim()) {
+          const resolved = resolvePublicMediaUrl(nextVal.trim());
+          if (img.getAttribute("src") !== resolved) {
+            img.setAttribute("src", resolved);
+            img.removeAttribute("srcset");
+          }
+        }
+      });
+
+      document.querySelectorAll("video").forEach((video) => {
+        const source = video.querySelector("source");
+        const initialSrc =
+          video.getAttribute("src") || source?.getAttribute("src") || "";
+        if (!mediaOriginalSrcRef.current.has(video)) {
+          mediaOriginalSrcRef.current.set(video, initialSrc);
+        }
+        const slot =
+          video.dataset.sbSlot ||
+          resolveSlotForSrc(mediaOriginalSrcRef.current.get(video) || "");
+        if (!slot) return;
+        video.dataset.sbSlot = slot;
+        const host = video.closest("section") || video.parentElement;
+        if (host && !host.dataset.sbPath) {
+          video.dataset.sbPath = `images.${slot}`;
+          video.dataset.sbSection = "images";
+          video.dataset.sbLabel = `Media · ${slot}`;
+          video.dataset.sbKind = "image";
+        }
+        const nextVal = draftImages[slot];
+        if (typeof nextVal === "string" && nextVal.trim()) {
+          const resolved = resolvePublicMediaUrl(nextVal.trim());
+          if (source && source.getAttribute("src") !== resolved) {
+            source.setAttribute("src", resolved);
+            video.load();
+          }
+        }
+        const nextPoster = draftImages.heroPoster;
+        if (typeof nextPoster === "string" && nextPoster.trim()) {
+          const resolvedPoster = resolvePublicMediaUrl(nextPoster.trim());
+          if (video.getAttribute("poster") !== resolvedPoster) {
+            video.setAttribute("poster", resolvedPoster);
+          }
+        }
+      });
+
+      // 3) Patch stamped text nodes & hide deleted entries live
+      for (const [pathStr, textSet] of stampedTextsRef.current.entries()) {
+        const liveValue = getValueAtPath(draft, pathStr);
+        const fallbackString = byPath.get(pathStr);
+        const resolvedString =
+          typeof liveValue === "string"
+            ? liveValue
+            : typeof fallbackString === "string"
+              ? fallbackString
+              : undefined;
+
+        for (const textNode of textSet) {
+          const host = textNode.parentElement;
+          if (!host) continue;
+          if (resolvedString === undefined) {
+            host.style.display = "none";
+          } else {
+            const defaultDisp = hostElementDefaultsRef.current.get(host) ?? "";
+            if (host.style.display === "none") {
+              host.style.display = defaultDisp;
+            }
+            const nextText = resolvedString;
+            if (nextText === "") {
+              textNode.nodeValue = "";
+              host.style.opacity = "0.25";
+            } else {
+              host.style.opacity = "";
+              if (textNode.nodeValue !== nextText) {
+                textNode.nodeValue = nextText;
+              }
+            }
+          }
+        }
+      }
+
+      // 4) Highlight active selected path
+      document.querySelectorAll<HTMLElement>("[data-sb-selected]").forEach((el) => {
+        el.removeAttribute("data-sb-selected");
+      });
+      if (selectedPathRef.current && editModeRef.current) {
+        document
+          .querySelectorAll<HTMLElement>(`[data-sb-path="${CSS.escape(selectedPathRef.current)}"]`)
+          .forEach((el) => {
+            el.setAttribute("data-sb-selected", "true");
+          });
+      }
+    };
+
+    let rescanTimer = 0;
+    const scheduleRescan = () => {
+      window.clearTimeout(rescanTimer);
+      rescanTimer = window.setTimeout(() => {
+        syncDomWithDraft();
+      }, 70);
+    };
+
+    const observer = new MutationObserver(() => {
+      scheduleRescan();
+    });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== window.parent) return;
+      if (!isTrustedAdminOrigin(event.origin)) return;
+      const data = event.data as SyncMessage | null;
+      if (!data || data.type !== "EQ14_SB_SYNC") return;
+
+      parentOriginRef.current = event.origin;
+      if (data.draft) draftRef.current = data.draft;
+      if (data.baselineDefaults) baselineRef.current = data.baselineDefaults;
+      if (typeof data.editMode === "boolean") editModeRef.current = data.editMode;
+      if (typeof data.selectedPath === "string") selectedPathRef.current = data.selectedPath;
+
+      ensureStyleAndBadge(editModeRef.current);
+      syncDomWithDraft();
+    };
+
+    const resolveEditableTarget = (raw: HTMLElement | null): HTMLElement | null => {
+      if (!raw) return null;
+      const direct = raw.closest<HTMLElement>("[data-sb-path]");
+      if (direct) return direct;
+      if (raw.matches("h1, h2, h3, h4")) {
+        return raw.querySelector<HTMLElement>("[data-sb-path]");
+      }
+      return null;
+    };
+
+    const onPointerMove = (event: MouseEvent) => {
+      if (!editModeRef.current) return;
+      const badge = document.getElementById(BADGE_ELEMENT_ID);
+      if (!badge) return;
+      const target = resolveEditableTarget(event.target as HTMLElement | null);
+      if (!target) {
+        badge.style.display = "none";
+        return;
+      }
+      const label = target.dataset.sbLabel || target.dataset.sbPath || "Editable item";
+      badge.textContent = `Edit · ${label}`;
+      badge.style.display = "block";
+      const rect = target.getBoundingClientRect();
+      const top = Math.max(8, rect.top - 26);
+      const left = Math.min(window.innerWidth - 220, Math.max(8, rect.left));
+      badge.style.top = `${top}px`;
+      badge.style.left = `${left}px`;
+    };
+
+    const onClickCapture = (event: MouseEvent) => {
+      if (!editModeRef.current) return;
+      const rawTarget = event.target as HTMLElement | null;
+      if (!rawTarget) return;
+
+      const editable = resolveEditableTarget(rawTarget);
+      const linkEl = rawTarget.closest("a[href]");
+      const formEl = rawTarget.closest("form");
+      const interactiveTabOrSummary = rawTarget.closest('[role="tab"], summary');
+
+      // Block external route navigation and form submits during Click-to-Edit mode,
+      // while allowing tabs and FAQ summaries to still switch so their contents become editable.
+      if (linkEl || formEl) {
+        event.preventDefault();
+      }
+      if (editable && !interactiveTabOrSummary) {
+        event.stopPropagation();
+      }
+
+      if (!editable) return;
+
+      const pathStr = editable.dataset.sbPath || "";
+      const section = editable.dataset.sbSection || "";
+      const label = editable.dataset.sbLabel || pathStr;
+      const kind = editable.dataset.sbKind || "text";
+      const contextPath = editable.dataset.sbContext || "";
+
+      selectedPathRef.current = pathStr;
+      syncDomWithDraft();
+
+      postToAdmin({
+        type: "EQ14_SB_SELECT",
+        path: pathStr,
+        section,
+        label,
+        kind,
+        contextPath,
+      });
+    };
+
+    ensureStyleAndBadge(editModeRef.current);
+    window.addEventListener("message", onMessage);
+    document.addEventListener("mousemove", onPointerMove, true);
+    document.addEventListener("click", onClickCapture, true);
+
+    postToAdmin({ type: "EQ14_SB_READY", pathname });
+
+    return () => {
+      window.clearTimeout(rescanTimer);
+      observer.disconnect();
+      window.removeEventListener("message", onMessage);
+      document.removeEventListener("mousemove", onPointerMove, true);
+      document.removeEventListener("click", onClickCapture, true);
+      document.getElementById(STYLE_ELEMENT_ID)?.remove();
+      document.getElementById(BADGE_ELEMENT_ID)?.remove();
+    };
+  }, [pathname]);
+
+  return null;
+}

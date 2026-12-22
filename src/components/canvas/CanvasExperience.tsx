@@ -8,7 +8,6 @@ import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { CanvasEventsSections } from "./CanvasEventsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
-import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 
@@ -101,9 +100,6 @@ export function CanvasExperience() {
 
       {/* EQ14 Idea to Execute: From Concept to Completion */}
       <IdeaToExecuteSection tone="canvas" />
-
-      {/* Dynamic Published Catalog from Admin API (Google Sheets) */}
-      <LiveCatalogBand division="Corporate Canvas" />
     </div>
   );
 }

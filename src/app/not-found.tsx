@@ -26,7 +26,7 @@ const RECOVERY_LINKS = [
   },
   {
     label: "Corporate Canvas",
-    detail: "Events, retreats, Idea to Execute, and strategic canvases.",
+    detail: "Events, retreats, and Idea to Execute.",
     href: "/corporate-canvas",
     icon: Compass,
   },

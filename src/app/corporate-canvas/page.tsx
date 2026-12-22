@@ -16,7 +16,7 @@ import {
 } from "@/lib/seo";
 
 const PAGE_DESCRIPTION =
-  "Conceptualising Experiences. Creating Connections. Delivering Impact. Corporate conferences, leadership and destination retreats, brand experiences, 9-phase event management, and 12 structured business strategy canvases.";
+  "Conceptualising Experiences. Creating Connections. Delivering Impact. Corporate conferences, leadership and destination retreats, brand experiences, and the 5-stage Idea to Execute framework.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "EQ14 Corporate Canvas",
@@ -61,15 +61,6 @@ const canvasSchemaGraph = {
       corporateCanvasEventsData.portfolio.map((cat) => ({
         name: cat.title,
         description: cat.items.join(", "),
-      }))
-    ),
-    buildItemListSchema(
-      "/corporate-canvas/",
-      "strategic-canvases",
-      "EQ14 Strategic Corporate Canvases",
-      corporateCanvasData.canvases.map((canvas) => ({
-        name: canvas.name,
-        description: canvas.purpose,
       }))
     ),
     buildItemListSchema(

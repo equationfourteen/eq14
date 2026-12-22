@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { corporateCanvasData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
+import { uiContent } from "@/data/ui";
 
 type IdeaToExecuteTone = "canvas" | "training";
 
@@ -69,7 +70,7 @@ export function IdeaToExecuteSection({
                 aria-hidden="true"
                 className="eq14-accent-mark"
               />
-              <span>Signature program · Proposed framework</span>
+              <span>{uiContent.canvasSections.ideaEyebrow}</span>
             </p>
             <h2 className="eq14-section-title mt-2 text-white">
               {corporateCanvasData.ideaToExecute.programName}:{" "}

@@ -28,12 +28,6 @@ const BASE_siteConfig = {
       "General Inquiry",
     ] as const,
   },
-  placeholders: {
-    leadershipNote:
-      "Leadership profiles, trainer network credentials, and verified client outcomes will be published as they are confirmed.",
-    statsPolicy:
-      "EQ14 presents architectural capabilities and program frameworks without fabricated metrics or unverified claims.",
-  },
 };
 
 export const siteConfig = withSiteOverrides("siteConfig", BASE_siteConfig);

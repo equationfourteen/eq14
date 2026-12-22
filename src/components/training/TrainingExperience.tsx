@@ -13,10 +13,10 @@ import { ScrollReveal } from "../animations/ScrollReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
-import { LiveCatalogBand } from "../sections/LiveCatalogBand";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { cn } from "@/lib/utils";
 import { siteImages } from "@/lib/siteBuilderMerge";
+import { uiContent } from "@/data/ui";
 
 const SKILL_RINGS = [
   { label: "Leadership", accent: "#244F91", pct: 88 },
@@ -75,7 +75,7 @@ export function TrainingExperience() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-lg border border-[#244F91]/20 bg-white px-2.5 py-1 text-[11px] font-medium text-[#244F91] shadow-xs sm:px-3 sm:py-1.5 sm:text-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FFCA20] sm:h-2 sm:w-2" />
-                <span>Division 01 · EQ14 Corporate Training</span>
+                <span>{uiContent.trainingSections.heroBadge}</span>
               </div>
             </div>
 
@@ -191,10 +191,10 @@ export function TrainingExperience() {
           <div>
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
               <span aria-hidden="true" className="eq14-accent-mark" />
-              <span>Training capability directory</span>
+              <span>{uiContent.trainingSections.directoryEyebrow}</span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-              Sixteen specialized corporate training programs
+              {uiContent.trainingSections.directoryHeading}
             </h2>
           </div>
 
@@ -248,17 +248,17 @@ export function TrainingExperience() {
           <div className="mt-8 flex flex-col items-start justify-between gap-3 rounded-xl border border-[#244F91]/15 bg-[#F7F8FC] px-4 py-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-7">
             <div>
               <h3 className="font-[family-name:var(--font-sora)] text-sm font-medium text-[#202A39] sm:text-lg">
-                Ready to tailor a workforce track around your team&apos;s goals?
+                {uiContent.trainingSections.ctaHeading}
               </h3>
               <p className="mt-1 text-xs text-[#435066] sm:text-sm">
-                Share your training objectives and our team will design a custom learning cohort.
+                {uiContent.trainingSections.ctaDescription}
               </p>
             </div>
             <Link
               href="/contact?division=training"
               className="eq14-btn-hover inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#244F91] hover:border-[#FFCA20] px-4 text-xs font-medium text-white transition-colors hover:bg-[#367DEB] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
             >
-              <span>Customize a Training Track</span>
+              <span>{uiContent.trainingSections.ctaButtonLabel}</span>
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
             </Link>
           </div>
@@ -269,12 +269,9 @@ export function TrainingExperience() {
       <DeliveryMethodologySection
         id="delivery-methodology"
         tone="training"
-        eyebrow="Engagement methodology"
+        eyebrow={uiContent.trainingSections.methodologyEyebrow}
         description="Select any stage to see how EQ14 moves corporate training engagements from diagnostic assessment through sustained workplace improvement."
       />
-
-      {/* Dynamic Published Catalog from Admin API (Google Sheets) */}
-      <LiveCatalogBand division="Corporate Training" />
     </div>
   );
 }

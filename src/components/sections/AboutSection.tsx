@@ -10,6 +10,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { FayolAnimatedBackdrop } from "./FayolAnimatedBackdrop";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { uiContent } from "@/data/ui";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EQ14_EASE, EQ14_VIEWPORT } from "@/lib/animations";
 import {
@@ -313,7 +314,7 @@ export function AboutSection() {
   }, [reducedMotion, hoverPaused]);
 
   const updatesEnabled = about.updatesEnabled !== false;
-  const updatesHeading = about.updatesHeading?.trim() || "Latest Updates";
+  const updatesHeading = about.updatesHeading?.trim() || uiContent.aboutSection.updatesHeading;
   const categoryFilter = about.updatesCategoryFilter || "All";
   const maxItems = Math.max(1, Math.min(20, Number(about.updatesMaxItems || 8)));
   const speedSeconds = Math.max(6, Math.min(60, Number(about.updatesSpeedSeconds || 22)));
@@ -456,11 +457,11 @@ export function AboutSection() {
             className="mx-auto max-w-2xl text-center"
           >
             <h2 className="font-[family-name:var(--font-sora)] text-2xl font-bold tracking-tight text-white sm:text-4xl">
-              Henri Fayol&apos;s{" "}
-              <span className="text-[#FFCA20]">14 Principles</span>
+              <span>{uiContent.fayolSection.headingPrefix}</span>{" "}
+              <span className="text-[#FFCA20]">{uiContent.fayolSection.headingHighlight}</span>
             </h2>
             <p className="mt-2 text-xs text-slate-300 sm:text-sm">
-              Foundational management principles shaping people, structure, and execution
+              {uiContent.fayolSection.subheading}
             </p>
           </m.div>
 

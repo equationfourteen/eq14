@@ -9,6 +9,7 @@ import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { PublicContentProvider } from "@/components/providers/PublicContentProvider";
+import { SiteBuilderPreviewBridge } from "@/components/providers/SiteBuilderPreviewBridge";
 import { SeoRuntimeSync } from "@/components/seo/SeoRuntimeSync";
 import { siteConfig } from "@/data/siteConfig";
 import {
@@ -130,6 +131,7 @@ gtag('js', new Date());`}
           }}
         />
         <PublicContentProvider>
+          <SiteBuilderPreviewBridge />
           <SeoRuntimeSync />
           <MotionProvider>
             <Navbar />

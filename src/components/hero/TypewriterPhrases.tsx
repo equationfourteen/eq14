@@ -2,16 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { uiContent } from "@/data/ui";
 
-const FIXED_LINE = "Learning that builds leaders";
+const FIXED_LINE = uiContent.heroTypewriter.fixedLine;
 
-const ROTATING_LINES = [
-  "Corporate Training",
-  "Corporate Canvas",
-  "CXO ETHOS",
-  "Corporate & Workforce Development",
-  "From Concept to Completion",
-];
+const ROTATING_LINES = uiContent.heroTypewriter.rotatingLines;
 
 const TYPE_MS = 55;
 const DELETE_MS = 26;

@@ -418,7 +418,7 @@ export function DocsExperience() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-white pt-16 text-[#202A39]">
-      <SectionBackdrop theme="catalog" tone="training" className="opacity-45" />
+      <SectionBackdrop theme="docs" tone="training" className="opacity-45" />
       {/* Sticky Search Sub-Bar */}
       <div className="sticky top-16 z-30 border-b border-[#101B33]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">

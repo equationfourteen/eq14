@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { corporateTrainingData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
+import { uiContent } from "@/data/ui";
 
 type MethodologyTone = "training" | "canvas";
 
@@ -69,7 +70,7 @@ export function DeliveryMethodologySection({
             <span>{eyebrow}</span>
           </p>
           <h2 className="eq14-section-title mt-2 text-white">
-            Assess Design Deliver Evaluate Improve
+            {uiContent.trainingSections.methodologyHeading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-white/80">
             {description}

@@ -20,7 +20,7 @@ export type SectionBackdropTheme =
   | "canvas-hero"
   | "canvas-events"
   | "idea-to-execute"
-  | "catalog"
+  | "docs"
   | "contact"
   | "footer";
 
@@ -705,7 +705,7 @@ export function SectionBackdrop({
         />
       </svg>
     );
-  } else if (theme === "catalog") {
+  } else if (theme === "docs") {
     const isTraining = tone === "training";
     const glow = isTraining ? "#367DEB" : "#087F82";
     textureClass = isTraining ? "texture-training-dots" : "texture-canvas-grid";
