@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 interface SplitTextRevealProps {
-  lines: string[];
+  lines: React.ReactNode[];
   className?: string;
   lineClassName?: string;
   delay?: number;

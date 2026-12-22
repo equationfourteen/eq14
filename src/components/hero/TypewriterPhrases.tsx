@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { uiContent } from "@/data/ui";
+import { stripColorTokens } from "@/lib/richText";
 
-const FIXED_LINE = uiContent.heroTypewriter.fixedLine;
+const FIXED_LINE = stripColorTokens(uiContent.heroTypewriter.fixedLine);
 
-const ROTATING_LINES = uiContent.heroTypewriter.rotatingLines;
+const ROTATING_LINES = uiContent.heroTypewriter.rotatingLines.map(stripColorTokens);
 
 const TYPE_MS = 55;
 const DELETE_MS = 26;

@@ -11,6 +11,8 @@ import { useIsScrolled } from "@/hooks/useIsScrolled";
 import { EQ14_EASE } from "@/lib/animations";
 import { EQ14Logo } from "../layout/EQ14Logo";
 import { cn } from "@/lib/utils";
+import { RichText } from "@/components/ui/RichText";
+import { stripColorTokens } from "@/lib/richText";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -98,7 +100,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
         <Link
           href="/"
-          aria-label={uiContent.navbar.homeAriaLabel}
+          aria-label={stripColorTokens(uiContent.navbar.homeAriaLabel)}
           className="transition-opacity duration-150 hover:opacity-85"
         >
           <EQ14Logo variant={useDarkNav ? "light" : "dark"} />
@@ -164,13 +166,13 @@ export function Navbar() {
                     : "bg-[#101B33] text-white hover:bg-[#243B60]"
             )}
           >
-            {uiContent.navbar.contactLabel}
+            <RichText text={uiContent.navbar.contactLabel} />
           </Link>
 
           <button
             ref={menuButtonRef}
             type="button"
-            aria-label={mobileOpen ? uiContent.navbar.closeMenuLabel : uiContent.navbar.openMenuLabel}
+            aria-label={stripColorTokens(mobileOpen ? uiContent.navbar.closeMenuLabel : uiContent.navbar.openMenuLabel)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -269,7 +271,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="eq14-btn-hover flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-[#101B33] text-sm font-medium text-white transition-colors hover:border-[#FFCA20] hover:bg-[#243B60]"
                   >
-                    <span>{uiContent.navbar.contactCta}</span>
+                    <span><RichText text={uiContent.navbar.contactCta} /></span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                   </Link>
                 </div>

@@ -7,6 +7,8 @@ import { uiContent } from "@/data/ui";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { SectionBackdrop } from "./SectionBackdrop";
+import { RichText } from "@/components/ui/RichText";
+import { stripColorTokens } from "@/lib/richText";
 
 const ICONS = [Building2, UserPlus];
 const ACCENTS = [
@@ -28,18 +30,18 @@ export function FinalCTASection() {
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-8">
         <ScrollReveal>
           <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">
-            {cta.eyebrow}
+            <RichText text={cta.eyebrow} />
           </p>
         </ScrollReveal>
 
         <SplitTextReveal
-          lines={[cta.heading]}
+          lines={[<RichText key="heading" text={cta.heading} />]}
           className="eq14-section-title mt-3 text-[#F4F6F9] sm:mt-4"
         />
 
         <ScrollReveal delay={0.1}>
           <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-[#B4C0D3] sm:mt-4 sm:text-base">
-            {cta.description}
+            <RichText text={cta.description} />
           </p>
         </ScrollReveal>
 
@@ -62,16 +64,16 @@ export function FinalCTASection() {
 
                   <span className="min-w-0 flex-1">
                     <span className="block font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-[#F4F6F9] sm:text-base">
-                      {route.label}
+                      <RichText text={route.label} />
                     </span>
                     <span
                       className="mt-0.5 block text-[11px] font-medium sm:text-xs"
                       style={{ color: route.accent }}
                     >
-                      {route.description}
+                      <RichText text={route.description} />
                     </span>
                     <span className="mt-1 hidden text-xs leading-relaxed text-[#B4C0D3] sm:block">
-                      {route.detail}
+                      <RichText text={route.detail} />
                     </span>
                   </span>
 

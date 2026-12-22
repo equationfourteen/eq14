@@ -8,6 +8,7 @@ import {
   setPrivacyChoice,
   subscribePrivacyChoice,
 } from "@/lib/visitorSession";
+import { RichText } from "@/components/ui/RichText";
 
 export function PrivacyNoticeBanner() {
   const choice = useSyncExternalStore(
@@ -26,21 +27,21 @@ export function PrivacyNoticeBanner() {
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 pr-20 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-3.5 sm:pr-24">
         <p className="text-xs leading-relaxed text-slate-600">
-          {uiContent.privacyBanner.messageBeforePrivacy}
+          <RichText text={uiContent.privacyBanner.messageBeforePrivacy} />
           <Link
             href="/privacy"
             className="font-medium text-slate-900 underline underline-offset-2 hover:text-slate-600"
           >
-            {uiContent.privacyBanner.privacyLinkLabel}
+            <RichText text={uiContent.privacyBanner.privacyLinkLabel} />
           </Link>
-          {uiContent.privacyBanner.middleText}
+          <RichText text={uiContent.privacyBanner.middleText} />
           <Link
             href="/cookies"
             className="font-medium text-slate-900 underline underline-offset-2 hover:text-slate-600"
           >
-            {uiContent.privacyBanner.cookieLinkLabel}
+            <RichText text={uiContent.privacyBanner.cookieLinkLabel} />
           </Link>
-          {uiContent.privacyBanner.messageAfterCookie}
+          <RichText text={uiContent.privacyBanner.messageAfterCookie} />
         </p>
 
         <button
@@ -48,7 +49,7 @@ export function PrivacyNoticeBanner() {
           onClick={() => setPrivacyChoice("accepted")}
           className="inline-flex min-h-[44px] w-fit shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#101B33] px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1B2C52]"
         >
-          {uiContent.privacyBanner.acceptLabel}
+          <RichText text={uiContent.privacyBanner.acceptLabel} />
         </button>
       </div>
     </aside>

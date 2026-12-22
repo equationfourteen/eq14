@@ -10,6 +10,7 @@ import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { uiContent } from "@/data/ui";
+import { RichText } from "@/components/ui/RichText";
 
 export function CanvasEventsSections() {
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
@@ -35,7 +36,7 @@ export function CanvasEventsSections() {
             <div className="lg:col-span-6">
               <div className="flex items-center gap-2 text-xs font-medium text-[#087F82] sm:text-[13px]">
                 <span className="h-[1px] w-4 bg-[#FFCA20]" />
-                <span>{uiContent.canvasSections.eyebrow}</span>
+                <span><RichText text={uiContent.canvasSections.eyebrow} /></span>
               </div>
               <h2 className="eq14-section-title mt-2.5 text-[#142D3D] sm:mt-3">
                 {corporateCanvasEventsData.heading}
@@ -118,9 +119,9 @@ export function CanvasEventsSections() {
                 <figcaption className="flex items-center justify-between gap-3 border-t border-[#142D3D]/8 bg-white px-4 py-3 text-[11px] text-[#435066] sm:px-5 sm:py-3.5 sm:text-xs">
                   <span className="flex items-center gap-2 font-medium text-[#142D3D]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
-                    <span>{uiContent.canvasSections.retreatCaption}</span>
+                    <span><RichText text={uiContent.canvasSections.retreatCaption} /></span>
                   </span>
-                  <span className="text-[#58667B]">{uiContent.canvasSections.retreatTag}</span>
+                  <span className="text-[#58667B]"><RichText text={uiContent.canvasSections.retreatTag} /></span>
                 </figcaption>
               </figure>
             </div>
@@ -130,7 +131,7 @@ export function CanvasEventsSections() {
           <div className="mt-10 sm:mt-14">
             <div className="mb-4 flex items-center justify-between">
               <span className="text-xs font-medium text-[#087F82] sm:text-[13px]">
-                {uiContent.canvasSections.portfolioBanner}
+                <RichText text={uiContent.canvasSections.portfolioBanner} />
               </span>
               <span className="eq14-metric-num text-[11px] text-[#58667B] sm:text-xs">
                 01 — 05 verticals

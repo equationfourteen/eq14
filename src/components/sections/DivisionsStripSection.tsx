@@ -8,6 +8,7 @@ import { uiContent } from "@/data/ui";
 import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { RichText } from "@/components/ui/RichText";
 
 export function DivisionsStripSection() {
   const ui = uiContent.divisionsStrip;
@@ -23,14 +24,14 @@ export function DivisionsStripSection() {
           <div>
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
               <span aria-hidden="true" className="eq14-accent-mark" />
-              <span>{ui.eyebrow}</span>
+              <span><RichText text={ui.eyebrow} /></span>
             </p>
             <h2 className="eq14-section-title mt-1 text-[#202A39] sm:mt-1.5">
-              {ui.heading}
+              <RichText text={ui.heading} />
             </h2>
           </div>
           <p className="max-w-md text-xs text-[#435066] sm:text-sm">
-            {ui.description}
+            <RichText text={ui.description} />
           </p>
         </div>
 
@@ -57,18 +58,18 @@ export function DivisionsStripSection() {
               <div>
                 <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#93C5FD] sm:gap-2 sm:text-xs">
                   <Users strokeWidth={1.5} className="h-3 w-3 shrink-0 text-[#FFCA20] sm:h-3.5 sm:w-3.5" />
-                  <span className="truncate">{ui.training.badge}</span>
+                  <span className="truncate"><RichText text={ui.training.badge} /></span>
                 </div>
                 <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-white sm:mt-2.5 sm:text-2xl">
-                  {ui.training.title}
+                  <RichText text={ui.training.title} />
                 </h3>
                 <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#B4C0D3] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
-                  {ui.training.description}
+                  <RichText text={ui.training.description} />
                 </p>
               </div>
 
               <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-white transition-transform duration-150 group-hover:translate-x-0.5 sm:mt-5 sm:min-h-[36px] sm:gap-1.5 sm:text-sm">
-                <span>{ui.training.cta}</span>
+                <span><RichText text={ui.training.cta} /></span>
                 <ArrowRight strokeWidth={1.5} className="h-3 w-3 shrink-0 text-[#FFCA20] sm:h-4 sm:w-4" />
               </div>
             </div>
@@ -96,18 +97,18 @@ export function DivisionsStripSection() {
               <div>
                 <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#A7E4D1] sm:gap-2 sm:text-xs">
                   <Compass strokeWidth={1.5} className="h-3 w-3 shrink-0 text-[#C5A66A] sm:h-3.5 sm:w-3.5" />
-                  <span className="truncate">{ui.canvas.badge}</span>
+                  <span className="truncate"><RichText text={ui.canvas.badge} /></span>
                 </div>
                 <h3 className="mt-1.5 font-[family-name:var(--font-sora)] text-sm font-medium leading-snug text-white sm:mt-2.5 sm:text-2xl">
-                  {ui.canvas.title}
+                  <RichText text={ui.canvas.title} />
                 </h3>
                 <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-[#B4C0D3] sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
-                  {ui.canvas.description}
+                  <RichText text={ui.canvas.description} />
                 </p>
               </div>
 
               <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-white transition-transform duration-150 group-hover:translate-x-0.5 sm:mt-5 sm:min-h-[36px] sm:gap-1.5 sm:text-sm">
-                <span>{ui.canvas.cta}</span>
+                <span><RichText text={ui.canvas.cta} /></span>
                 <ArrowRight strokeWidth={1.5} className="h-3 w-3 shrink-0 text-[#A7E4D1] sm:h-4 sm:w-4" />
               </div>
             </div>

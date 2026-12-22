@@ -7,6 +7,7 @@ import { corporateTrainingExtendedData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { uiContent } from "@/data/ui";
+import { RichText } from "@/components/ui/RichText";
 
 interface TrainingSolutionsSectionsProps {
   activeTrackId: string;
@@ -34,10 +35,10 @@ export function TrainingSolutionsSections({
                 aria-hidden="true"
                 className="eq14-accent-mark"
               />
-              <span>{uiContent.trainingSections.tracksEyebrow}</span>
+              <span><RichText text={uiContent.trainingSections.tracksEyebrow} /></span>
             </p>
             <h2 className="eq14-section-title mt-1.5 text-[#202A39] sm:mt-2">
-              {uiContent.trainingSections.tracksHeading}
+              <RichText text={uiContent.trainingSections.tracksHeading} />
             </h2>
           </div>
 
@@ -99,7 +100,7 @@ export function TrainingSolutionsSections({
                 <div className="rounded-xl border border-[#101B33]/10 bg-white p-4 sm:rounded-2xl sm:p-7 lg:col-span-7">
                   <div className="flex items-center justify-between border-b border-[#101B33]/10 pb-3 sm:pb-4">
                     <span className="font-[family-name:var(--font-sora)] text-sm font-medium text-[#202A39] sm:text-base">
-                      {uiContent.trainingSections.focusAreasLabel}
+                      <RichText text={uiContent.trainingSections.focusAreasLabel} />
                     </span>
                   </div>
 

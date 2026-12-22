@@ -5,6 +5,7 @@ import { corporateTrainingData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { uiContent } from "@/data/ui";
+import { RichText } from "@/components/ui/RichText";
 
 type MethodologyTone = "training" | "canvas";
 
@@ -67,10 +68,10 @@ export function DeliveryMethodologySection({
               aria-hidden="true"
               className="eq14-accent-mark"
             />
-            <span>{eyebrow}</span>
+            <span><RichText text={eyebrow} /></span>
           </p>
           <h2 className="eq14-section-title mt-2 text-white">
-            {uiContent.trainingSections.methodologyHeading}
+            <RichText text={uiContent.trainingSections.methodologyHeading} />
           </h2>
           <p className="mt-3 text-base leading-relaxed text-white/80">
             {description}

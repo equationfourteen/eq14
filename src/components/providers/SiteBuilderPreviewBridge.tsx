@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { resolvePublicMediaUrl } from "./PublicContentProvider";
+import { hasColorTokens, parseColorTokens, stripColorTokens } from "@/lib/richText";
 
 type JsonValue =
   | string
@@ -79,7 +80,7 @@ function isTrustedAdminOrigin(origin: string): boolean {
 }
 
 function normalizeText(raw: string): string {
-  return raw.replace(/\s+/g, " ").trim();
+  return stripColorTokens(raw).replace(/\s+/g, " ").trim();
 }
 
 function formatFriendlyLabel(path: Array<string | number>): string {
@@ -274,6 +275,7 @@ function getValueAtPath(root: DraftConfig, pathStr: string): JsonValue | undefin
 function pickStampHost(textNode: Text): HTMLElement | null {
   const el = textNode.parentElement;
   if (!el) return null;
+  if (el.closest('[data-sb-rich="1"]')) return null;
   if (el.closest(`#${BADGE_ELEMENT_ID}`)) return null;
   const tag = el.tagName;
   if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "SVG" || tag === "PATH") {
@@ -311,6 +313,7 @@ export function SiteBuilderPreviewBridge() {
   const hostElementDefaultsRef = useRef<WeakMap<HTMLElement, string>>(new WeakMap());
   const mediaOriginalSrcRef = useRef<WeakMap<Element, string>>(new WeakMap());
   const textOriginalRef = useRef<WeakMap<Text, string>>(new WeakMap());
+  const richHolderRef = useRef<WeakMap<Text, HTMLElement>>(new WeakMap());
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -386,6 +389,42 @@ export function SiteBuilderPreviewBridge() {
         styleEl?.remove();
         const badge = document.getElementById(BADGE_ELEMENT_ID);
         if (badge) badge.style.display = "none";
+      }
+    };
+
+    const paintRichText = (textNode: Text, value: string) => {
+      const parent = textNode.parentElement;
+      if (!parent) {
+        textNode.nodeValue = value;
+        return;
+      }
+      const existingHolder = richHolderRef.current.get(textNode);
+      if (!hasColorTokens(value)) {
+        if (existingHolder) {
+          existingHolder.remove();
+          richHolderRef.current.delete(textNode);
+        }
+        if (textNode.nodeValue !== value) textNode.nodeValue = value;
+        return;
+      }
+      if (textNode.nodeValue !== "") textNode.nodeValue = "";
+      let holder = existingHolder?.isConnected ? existingHolder : undefined;
+      if (!holder) {
+        holder = document.createElement("span");
+        holder.dataset.sbRich = "1";
+        parent.insertBefore(holder, textNode.nextSibling);
+        richHolderRef.current.set(textNode, holder);
+      }
+      holder.textContent = "";
+      for (const segment of parseColorTokens(value)) {
+        if (segment.color) {
+          const span = document.createElement("span");
+          span.style.color = segment.color;
+          span.textContent = segment.text;
+          holder.appendChild(span);
+        } else {
+          holder.appendChild(document.createTextNode(segment.text));
+        }
       }
     };
 
@@ -604,9 +643,7 @@ export function SiteBuilderPreviewBridge() {
               host.style.opacity = "0.25";
             } else {
               host.style.opacity = "";
-              if (textNode.nodeValue !== nextText) {
-                textNode.nodeValue = nextText;
-              }
+              paintRichText(textNode, nextText);
             }
           }
         }

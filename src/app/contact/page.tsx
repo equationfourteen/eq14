@@ -12,6 +12,8 @@ import {
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
+import { RichText } from "@/components/ui/RichText";
+import { stripColorTokens } from "@/lib/richText";
 
 const PAGE_DESCRIPTION =
   "Connect with EQ14 Corporate Training or EQ14 Corporate Canvas for workforce programs, corporate events, leadership retreats, strategic workshops, or resource person applications.";
@@ -35,7 +37,7 @@ const contactSchemaGraph = {
     }),
     buildBreadcrumbSchema("/contact/", [
       { name: "Home", path: "/" },
-      { name: uiContent.contactPage.breadcrumbLabel, path: "/contact/" },
+      { name: stripColorTokens(uiContent.contactPage.breadcrumbLabel), path: "/contact/" },
     ]),
   ],
 };
@@ -48,10 +50,10 @@ export default function ContactPage() {
         <span>Executive inquiry desk</span>
       </p>
       <h1 className="eq14-section-title mt-2 text-[#101B33]">
-        {uiContent.contactPage.heading}
+        <RichText text={uiContent.contactPage.heading} />
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-[#435066] lg:mt-4">
-        {uiContent.contactPage.intro}
+        <RichText text={uiContent.contactPage.intro} />
       </p>
     </>
   );

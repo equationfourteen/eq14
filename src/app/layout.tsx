@@ -10,6 +10,7 @@ import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { PublicContentProvider } from "@/components/providers/PublicContentProvider";
 import { SiteBuilderPreviewBridge } from "@/components/providers/SiteBuilderPreviewBridge";
+import { TextColorApplier } from "@/components/providers/TextColorApplier";
 import { SeoRuntimeSync } from "@/components/seo/SeoRuntimeSync";
 import { siteConfig } from "@/data/siteConfig";
 import {
@@ -132,6 +133,7 @@ gtag('js', new Date());`}
         />
         <PublicContentProvider>
           <SiteBuilderPreviewBridge />
+          <TextColorApplier />
           <SeoRuntimeSync />
           <MotionProvider>
             <Navbar />

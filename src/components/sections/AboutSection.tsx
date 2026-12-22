@@ -20,6 +20,7 @@ import {
   usePublicContent,
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
+import { RichText } from "@/components/ui/RichText";
 
 type IconProps = { className?: string };
 
@@ -365,7 +366,7 @@ export function AboutSection() {
                       className="h-2 w-2 rounded-full bg-[#FFCA20] ring-2 ring-[#FFCA20]/30"
                     />
                     <span className="font-[family-name:var(--font-sora)] text-xs font-semibold text-[#101B33] sm:text-sm">
-                      {updatesHeading}
+                      <RichText text={updatesHeading} />
                     </span>
                   </div>
                   <Link
@@ -457,11 +458,11 @@ export function AboutSection() {
             className="mx-auto max-w-2xl text-center"
           >
             <h2 className="font-[family-name:var(--font-sora)] text-2xl font-bold tracking-tight text-white sm:text-4xl">
-              <span>{uiContent.fayolSection.headingPrefix}</span>{" "}
-              <span className="text-[#FFCA20]">{uiContent.fayolSection.headingHighlight}</span>
+              <span><RichText text={uiContent.fayolSection.headingPrefix} /></span>{" "}
+              <span className="text-[#FFCA20]"><RichText text={uiContent.fayolSection.headingHighlight} /></span>
             </h2>
             <p className="mt-2 text-xs text-slate-300 sm:text-sm">
-              {uiContent.fayolSection.subheading}
+              <RichText text={uiContent.fayolSection.subheading} />
             </p>
           </m.div>
 
