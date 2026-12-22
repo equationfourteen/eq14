@@ -237,7 +237,7 @@ export function TrainingExperience() {
                         {cat.title}
                       </div>
                       <div className="mt-0.5 text-[10px] text-[#66748A] sm:text-[11px]">
-                        {cat.index} · Core track
+                        {cat.index}
                       </div>
                     </div>
                   </div>
