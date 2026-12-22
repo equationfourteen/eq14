@@ -32,6 +32,7 @@ interface SyncMessage {
   baselineDefaults?: DraftConfig;
   publishedBaseline?: DraftConfig;
   lastEdit?: { path: string; previousValue?: JsonValue } | null;
+  textOrigins?: Record<string, string>;
   editMode?: boolean;
   selectedPath?: string;
 }
@@ -303,6 +304,7 @@ export function SiteBuilderPreviewBridge() {
   const baselineRef = useRef<DraftConfig | null>(null);
   const publishedBaselineRef = useRef<DraftConfig | null>(null);
   const lastEditRef = useRef<SyncMessage["lastEdit"]>(null);
+  const textOriginsRef = useRef<Record<string, string>>({});
   const editModeRef = useRef(true);
   const selectedPathRef = useRef("");
 
@@ -447,6 +449,11 @@ export function SiteBuilderPreviewBridge() {
         baselineRef.current,
         publishedBaselineRef.current
       );
+      const originsByText = new Map<string, string>();
+      for (const [originPath, originText] of Object.entries(textOriginsRef.current)) {
+        const originNorm = normalizeText(originText);
+        if (originNorm && !originsByText.has(originNorm)) originsByText.set(originNorm, originPath);
+      }
       const lastEdit = lastEditRef.current;
       const lastEditPath = lastEdit?.path || "";
       const lastEditPrevNorm =
@@ -506,9 +513,9 @@ export function SiteBuilderPreviewBridge() {
         }
 
         // Text that was bound to a path on an earlier pass (possibly in a host
-        // that React has since replaced) keeps its binding.
+        // that React has since replaced, or after a preview reload) keeps its binding.
         if (!match) {
-          const remembered = pathByOriginalTextRef.current.get(norm);
+          const remembered = pathByOriginalTextRef.current.get(norm) || originsByText.get(norm);
           if (remembered) {
             match = {
               pathStr: remembered,
@@ -699,6 +706,7 @@ export function SiteBuilderPreviewBridge() {
       if (data.baselineDefaults) baselineRef.current = data.baselineDefaults;
       if (data.publishedBaseline) publishedBaselineRef.current = data.publishedBaseline;
       if (data.lastEdit !== undefined) lastEditRef.current = data.lastEdit;
+      if (data.textOrigins && typeof data.textOrigins === "object") textOriginsRef.current = data.textOrigins;
       if (typeof data.editMode === "boolean") editModeRef.current = data.editMode;
       if (typeof data.selectedPath === "string") selectedPathRef.current = data.selectedPath;
 
@@ -778,7 +786,20 @@ export function SiteBuilderPreviewBridge() {
       selectedPathRef.current = pathStr;
       syncDomWithDraft();
 
+      const hostTextWalker = document.createTreeWalker(editable, NodeFilter.SHOW_TEXT);
+      let hostOriginalText = "";
+      let hostTextNode = hostTextWalker.nextNode();
+      while (hostTextNode) {
+        const original = textOriginalRef.current.get(hostTextNode as Text);
+        if (original) {
+          hostOriginalText = original;
+          break;
+        }
+        hostTextNode = hostTextWalker.nextNode();
+      }
+
       postToAdmin({
+        originalText: hostOriginalText,
         type: "EQ14_SB_SELECT",
         path: pathStr,
         section,
