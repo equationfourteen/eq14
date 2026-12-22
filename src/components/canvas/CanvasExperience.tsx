@@ -8,10 +8,12 @@ import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { CanvasEventsSections } from "./CanvasEventsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
-import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
+import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 export function CanvasExperience() {
+  const siteImages = useSiteImages();
   return (
     <div className="bg-[#F5F8F6] text-[#202A39]">
       {/* 1. Architectural Dusk Event Scene Hero */}
@@ -19,7 +21,7 @@ export function CanvasExperience() {
         <div className="pointer-events-none absolute inset-0">
           <ParallaxLayer fill hero speed={110} scaleRange={[1.04, 1.2]}>
             <Image
-              src={siteImages.canvasHero}
+              src={resolvePublicMediaUrl(siteImages.canvasHero)}
               alt="Lakeside sunset corporate retreat pavilion with guests gathered around firepits and warm string lights"
               fill
               preload

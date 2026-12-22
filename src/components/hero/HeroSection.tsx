@@ -6,10 +6,11 @@ import { MagneticButton } from "../animations/MagneticButton";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { TypewriterPhrases } from "./TypewriterPhrases";
 import { resolvePublicMediaUrl, usePublicContent } from "../providers/PublicContentProvider";
-import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
+import { useSiteImages } from "@/components/providers/PublicContentProvider";
 
 export function HeroSection() {
+  const siteImages = useSiteImages();
   const {
     siteContent: { hero },
   } = usePublicContent();

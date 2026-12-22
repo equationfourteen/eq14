@@ -15,9 +15,10 @@ import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { cn } from "@/lib/utils";
-import { siteImages } from "@/lib/siteBuilderMerge";
 import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
+import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 const SKILL_RINGS = [
   { label: "Leadership", accent: "#244F91", pct: 88 },
@@ -26,6 +27,7 @@ const SKILL_RINGS = [
 ];
 
 export function TrainingExperience() {
+  const siteImages = useSiteImages();
   const [activeTrackId, setActiveTrackId] = useState<string>(
     corporateTrainingExtendedData.tracks[0].id
   );
@@ -50,7 +52,7 @@ export function TrainingExperience() {
         >
           <ParallaxLayer fill hero speed={90} scaleRange={[1.04, 1.18]}>
             <Image
-              src={siteImages.trainingWorkshop}
+              src={resolvePublicMediaUrl(siteImages.trainingWorkshop)}
               alt=""
               fill
               preload
@@ -169,7 +171,7 @@ export function TrainingExperience() {
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
                   <Image
-                    src={siteImages.trainingWorkshop}
+                    src={resolvePublicMediaUrl(siteImages.trainingWorkshop)}
                     alt="Corporate team collaborating during an EQ14 leadership workshop"
                     fill
                     loading="lazy"

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { heroContent } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
 import { uiContent } from "@/data/ui";
 import { setRuntimeSubmitInterval } from "@/components/forms/form-utils";
+import { siteImages, type SiteImageSlots } from "@/lib/siteBuilderMerge";
 
 export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement" | "Update";
 
@@ -113,6 +114,7 @@ interface PublicContentBundle {
   docs: PublicDocsItem[];
   publicSettings: PublicSettings;
   seoConfig?: PublicSeoConfig;
+  images?: Record<string, string>;
   isLiveSynced: boolean;
 }
 
@@ -208,6 +210,10 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
             docs: Array.isArray(data.docs) ? data.docs : [],
             publicSettings: data.publicSettings ?? DEFAULT_BUNDLE.publicSettings,
             seoConfig: data.seoConfig,
+            images:
+              data.siteBuilder?.images && typeof data.siteBuilder.images === "object"
+                ? (data.siteBuilder.images as Record<string, string>)
+                : undefined,
             isLiveSynced: true,
           });
         })
@@ -234,4 +240,23 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
 
 export function usePublicContent(): PublicContentBundle {
   return useContext(PublicContentContext);
+}
+
+/**
+ * Build-time image slots overlaid with the images published from the admin,
+ * so Drive uploads swap in without a redeploy. Disabled inside the admin
+ * preview iframe, where the preview bridge owns the DOM.
+ */
+export function useSiteImages(): SiteImageSlots {
+  const { images } = usePublicContent();
+  return useMemo(() => {
+    if (!images) return siteImages;
+    if (
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("sbEdit") === "1"
+    ) {
+      return siteImages;
+    }
+    return { ...siteImages, ...images };
+  }, [images]);
 }

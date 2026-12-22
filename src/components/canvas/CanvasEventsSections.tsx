@@ -6,13 +6,15 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
-import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
+import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 export function CanvasEventsSections() {
+  const siteImages = useSiteImages();
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
     corporateCanvasEventsData.portfolio[0].id
   );
@@ -108,7 +110,7 @@ export function CanvasEventsSections() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
                     <Image
-                      src={siteImages.canvasRetreat}
+                      src={resolvePublicMediaUrl(siteImages.canvasRetreat)}
                       alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"

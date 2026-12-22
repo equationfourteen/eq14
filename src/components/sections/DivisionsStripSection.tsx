@@ -5,12 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Compass, Users } from "lucide-react";
 import { uiContent } from "@/data/ui";
-import { siteImages } from "@/lib/siteBuilderMerge";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { RichText } from "@/components/ui/RichText";
+import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 export function DivisionsStripSection() {
+  const siteImages = useSiteImages();
   const ui = uiContent.divisionsStrip;
   return (
     <section
@@ -44,7 +46,7 @@ export function DivisionsStripSection() {
             <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <ParallaxLayer fill speed={42} scaleRange={[1.05, 1.01]}>
                 <Image
-                  src={siteImages.trainingWorkshop}
+                  src={resolvePublicMediaUrl(siteImages.trainingWorkshop)}
                   alt={ui.training.imageAlt}
                   fill
                   loading="lazy"
@@ -83,7 +85,7 @@ export function DivisionsStripSection() {
             <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <ParallaxLayer fill speed={42} scaleRange={[1.05, 1.01]}>
                 <Image
-                  src={siteImages.canvasCard}
+                  src={resolvePublicMediaUrl(siteImages.canvasCard)}
                   alt={ui.canvas.imageAlt}
                   fill
                   loading="lazy"
