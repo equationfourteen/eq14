@@ -20,13 +20,13 @@ export function CanvasExperience() {
           <ParallaxLayer fill hero speed={110} scaleRange={[1.04, 1.2]}>
             <Image
               src={siteImages.canvasHero}
-              alt="Contemporary waterfront corporate summit and executive retreat pavilion at dusk"
+              alt="Lakeside sunset corporate retreat pavilion with guests gathered around firepits and warm string lights"
               fill
               preload
               fetchPriority="high"
               decoding="sync"
               sizes="100vw"
-              className="object-cover object-[75%_center] sm:object-right"
+              className="object-cover object-center sm:object-[60%_center]"
             />
           </ParallaxLayer>
           {/* Mobile vertical cinema scrim matching Home hero contrast */}

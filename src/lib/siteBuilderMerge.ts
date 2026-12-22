@@ -45,7 +45,7 @@ const DEFAULT_IMAGES: SiteImageSlots = {
   heroVideo: "/hero.mp4",
   heroPoster: "/images/canvas-events-hero.webp",
   about: "/images/value-aim-to-create.jpg",
-  canvasHero: "/images/canvas-events-hero.webp",
+  canvasHero: "/images/canvas-events-hero.jpg",
   canvasCard: "/images/canvas-events-hero-sm.webp",
   canvasRetreat: "/images/canvas-retreat-spotlight.jpg",
   trainingWorkshop: "/images/training-workshop-sm.webp",
