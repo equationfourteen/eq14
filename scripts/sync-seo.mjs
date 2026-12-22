@@ -1,17 +1,27 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+const PRODUCTION_API_ORIGIN = "https://eq14-backend.onrender.com";
+
 function resolveApiOrigin() {
   const explicit = (process.env.NEXT_PUBLIC_PUBLIC_API_URL || "").trim();
   if (explicit) return explicit.replace(/\/+$/, "");
 
   const webhook = (process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL || "").trim();
-  if (!webhook) return "";
-  try {
-    return new URL(webhook).origin;
-  } catch {
-    return "";
+  if (webhook) {
+    try {
+      return new URL(webhook).origin;
+    } catch {
+      // Fall through to the production default.
+    }
   }
+
+  // Deployed builds must pick up SEO settings published from the admin even
+  // when the env var is missing. Local builds keep the checked-in files.
+  if (process.env.VERCEL === "1" || process.env.NETLIFY === "true") {
+    return PRODUCTION_API_ORIGIN;
+  }
+  return "";
 }
 
 async function main() {

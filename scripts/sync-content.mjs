@@ -1,33 +1,27 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
 import path from "node:path";
 
-function loadLocalEnvFallback() {
-  try {
-    const raw = readFileSync(path.join(process.cwd(), ".env.local"), "utf8");
-    for (const line of raw.split(/\r?\n/)) {
-      const match = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/i.exec(line);
-      if (match && process.env[match[1]] === undefined) {
-        process.env[match[1]] = match[2].replace(/^["']|["']$/g, "").trim();
-      }
-    }
-  } catch {
-    // No local env file; rely on the build environment.
-  }
-}
+const PRODUCTION_API_ORIGIN = "https://eq14-backend.onrender.com";
 
 function resolveApiOrigin() {
-  loadLocalEnvFallback();
   const explicit = (process.env.NEXT_PUBLIC_PUBLIC_API_URL || "").trim();
   if (explicit) return explicit.replace(/\/+$/, "");
 
   const webhook = (process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL || "").trim();
-  if (!webhook) return "";
-  try {
-    return new URL(webhook).origin;
-  } catch {
-    return "";
+  if (webhook) {
+    try {
+      return new URL(webhook).origin;
+    } catch {
+      // Fall through to the production default.
+    }
   }
+
+  // Deployed builds must pick up content published from the admin even when
+  // the env var is missing. Local builds keep the checked-in overrides.
+  if (process.env.VERCEL === "1" || process.env.NETLIFY === "true") {
+    return PRODUCTION_API_ORIGIN;
+  }
+  return "";
 }
 
 async function main() {

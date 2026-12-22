@@ -314,6 +314,7 @@ export function SiteBuilderPreviewBridge() {
   const mediaOriginalSrcRef = useRef<WeakMap<Element, string>>(new WeakMap());
   const textOriginalRef = useRef<WeakMap<Text, string>>(new WeakMap());
   const richHolderRef = useRef<WeakMap<Text, HTMLElement>>(new WeakMap());
+  const richHolderSourcesRef = useRef<Map<HTMLElement, Text>>(new Map());
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -402,6 +403,7 @@ export function SiteBuilderPreviewBridge() {
       if (!hasColorTokens(value)) {
         if (existingHolder) {
           existingHolder.remove();
+          richHolderSourcesRef.current.delete(existingHolder);
           richHolderRef.current.delete(textNode);
         }
         if (textNode.nodeValue !== value) textNode.nodeValue = value;
@@ -414,6 +416,7 @@ export function SiteBuilderPreviewBridge() {
         holder.dataset.sbRich = "1";
         parent.insertBefore(holder, textNode.nextSibling);
         richHolderRef.current.set(textNode, holder);
+        richHolderSourcesRef.current.set(holder, textNode);
       }
       holder.textContent = "";
       for (const segment of parseColorTokens(value)) {
@@ -431,6 +434,13 @@ export function SiteBuilderPreviewBridge() {
     const syncDomWithDraft = () => {
       const draft = draftRef.current;
       if (!draft) return;
+
+      for (const [holder, source] of richHolderSourcesRef.current) {
+        if (!holder.isConnected || !source.isConnected) {
+          holder.remove();
+          richHolderSourcesRef.current.delete(holder);
+        }
+      }
 
       const { byExactText, byPath } = indexDraftFields(
         draft,
@@ -703,7 +713,20 @@ export function SiteBuilderPreviewBridge() {
       if (raw.matches("h1, h2, h3, h4")) {
         return raw.querySelector<HTMLElement>("[data-sb-path]");
       }
-      return null;
+      // DOM may have re-rendered since the last sync: match the clicked text now.
+      const draft = draftRef.current;
+      if (!draft) return null;
+      const text = normalizeText(raw.textContent || "");
+      if (!text) return null;
+      const { byExactText } = indexDraftFields(draft, baselineRef.current, publishedBaselineRef.current);
+      const match = pickBestMatch(byExactText.get(text), raw);
+      if (!match) return null;
+      raw.dataset.sbPath = match.pathStr;
+      raw.dataset.sbSection = match.section;
+      raw.dataset.sbLabel = match.label;
+      raw.dataset.sbKind = match.kind;
+      if (match.contextPathStr) raw.dataset.sbContext = match.contextPathStr;
+      return raw;
     };
 
     const onPointerMove = (event: MouseEvent) => {
