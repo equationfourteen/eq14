@@ -199,26 +199,30 @@ interface FayolPrinciple {
   icon: React.ComponentType<IconProps>;
 }
 
-const FAYOL_PRINCIPLES: FayolPrinciple[] = [
-  { step: "01", title: "Division of Work", icon: DivisionOfWorkIcon },
-  { step: "02", title: "Authority and Responsibility", icon: AuthorityScaleIcon },
-  { step: "03", title: "Discipline", icon: DisciplineBookIcon },
-  { step: "04", title: "Unity of Command", icon: PosterArrowRightIcon },
-  { step: "05", title: "Unity of Direction", icon: PosterArrowRightIcon },
-  {
-    step: "06",
-    title: "Subordination of Individual Interests to the General Interest",
-    icon: SubordinationArrowsIcon,
-  },
-  { step: "07", title: "Remuneration", icon: RemunerationIcon },
-  { step: "08", title: "Centralization", icon: CentralizationMeshIcon },
-  { step: "09", title: "Scalar Chain", icon: ScalarChainIcon },
-  { step: "10", title: "Order", icon: OrderLinesIcon },
-  { step: "11", title: "Equity", icon: EquityDeskIcon },
-  { step: "12", title: "Stability of Tenure of Personnel", icon: StabilityClockIcon },
-  { step: "13", title: "Initiative", icon: InitiativeBulbIcon },
-  { step: "14", title: "Esprit de Corps", icon: EspritHandshakeIcon },
+const FAYOL_ICONS: Array<React.ComponentType<IconProps>> = [
+  DivisionOfWorkIcon,
+  AuthorityScaleIcon,
+  DisciplineBookIcon,
+  PosterArrowRightIcon,
+  PosterArrowRightIcon,
+  SubordinationArrowsIcon,
+  RemunerationIcon,
+  CentralizationMeshIcon,
+  ScalarChainIcon,
+  OrderLinesIcon,
+  EquityDeskIcon,
+  StabilityClockIcon,
+  InitiativeBulbIcon,
+  EspritHandshakeIcon,
 ];
+
+const FAYOL_PRINCIPLES: FayolPrinciple[] = uiContent.fayolSection.principles.map(
+  (principle, idx) => ({
+    step: principle.step,
+    title: principle.title,
+    icon: FAYOL_ICONS[idx] ?? DivisionOfWorkIcon,
+  })
+);
 
 const DOC_BADGE_TONE: Record<PublicDocsCategory, string> = {
   Article: "border-[#244F91]/25 bg-[#244F91]/8 text-[#244F91]",
@@ -517,7 +521,7 @@ export function AboutSection() {
                   </div>
 
                   <h3 className="mt-3 font-[family-name:var(--font-sora)] text-xs font-semibold leading-snug text-white sm:text-sm">
-                    {item.title}
+                    <RichText text={item.title} />
                   </h3>
                 </m.article>
               );
