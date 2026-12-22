@@ -115,6 +115,7 @@ interface PublicContentBundle {
   publicSettings: PublicSettings;
   seoConfig?: PublicSeoConfig;
   images?: Record<string, string>;
+  siteBuilder?: Record<string, unknown>;
   isLiveSynced: boolean;
 }
 
@@ -213,6 +214,10 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
             images:
               data.siteBuilder?.images && typeof data.siteBuilder.images === "object"
                 ? (data.siteBuilder.images as Record<string, string>)
+                : undefined,
+            siteBuilder:
+              data.siteBuilder && typeof data.siteBuilder === "object"
+                ? (data.siteBuilder as Record<string, unknown>)
                 : undefined,
             isLiveSynced: true,
           });
