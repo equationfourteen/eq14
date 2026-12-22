@@ -75,7 +75,16 @@ export function HeroSection() {
             tabIndex={-1}
             suppressHydrationWarning
           >
-            <source src={resolvePublicMediaUrl(siteImages.heroVideo)} type="video/mp4" />
+            <source
+              src={resolvePublicMediaUrl(siteImages.heroVideo)}
+              type={
+                /\.webm(?:$|\?)/i.test(siteImages.heroVideo)
+                  ? "video/webm"
+                  : /\.(mov|ogv)(?:$|\?)/i.test(siteImages.heroVideo)
+                    ? "video/quicktime"
+                    : "video/mp4"
+              }
+            />
           </video>
         </ParallaxLayer>
         {/* Mobile vertical cinema scrim: even contrast for top tagline, centered headline, and bottom CTAs */}
