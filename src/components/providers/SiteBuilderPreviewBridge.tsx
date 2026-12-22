@@ -29,6 +29,8 @@ interface SyncMessage {
   type: "EQ14_SB_SYNC";
   draft?: DraftConfig;
   baselineDefaults?: DraftConfig;
+  publishedBaseline?: DraftConfig;
+  lastEdit?: { path: string; previousValue?: JsonValue } | null;
   editMode?: boolean;
   selectedPath?: string;
 }
@@ -128,7 +130,8 @@ function classifyField(
 
 function indexDraftFields(
   draft: DraftConfig,
-  baselineDefaults?: DraftConfig | null
+  baselineDefaults?: DraftConfig | null,
+  publishedBaseline?: DraftConfig | null
 ): {
   byExactText: Map<string, IndexedField[]>;
   byPath: Map<string, string>;
@@ -208,6 +211,12 @@ function indexDraftFields(
   for (const [section, value] of Object.entries(draft)) {
     if (section === "rebuildWebhookUrl") continue;
     walk(value, [section], null, false);
+  }
+  if (publishedBaseline) {
+    for (const [section, value] of Object.entries(publishedBaseline)) {
+      if (section === "rebuildWebhookUrl") continue;
+      walk(value, [section], null, true);
+    }
   }
   if (baselineDefaults) {
     for (const [section, value] of Object.entries(baselineDefaults)) {
@@ -290,10 +299,15 @@ export function SiteBuilderPreviewBridge() {
   const parentOriginRef = useRef<string>("");
   const draftRef = useRef<DraftConfig | null>(null);
   const baselineRef = useRef<DraftConfig | null>(null);
+  const publishedBaselineRef = useRef<DraftConfig | null>(null);
+  const lastEditRef = useRef<SyncMessage["lastEdit"]>(null);
   const editModeRef = useRef(true);
   const selectedPathRef = useRef("");
 
   const stampedTextsRef = useRef<Map<string, Set<Text>>>(new Map());
+  // Remembers which deployed text was first bound to a path, so re-rendered
+  // hosts keep matching even after the draft value changed.
+  const pathByOriginalTextRef = useRef<Map<string, string>>(new Map());
   const hostElementDefaultsRef = useRef<WeakMap<HTMLElement, string>>(new WeakMap());
   const mediaOriginalSrcRef = useRef<WeakMap<Element, string>>(new WeakMap());
   const textOriginalRef = useRef<WeakMap<Text, string>>(new WeakMap());
@@ -379,7 +393,17 @@ export function SiteBuilderPreviewBridge() {
       const draft = draftRef.current;
       if (!draft) return;
 
-      const { byExactText, byPath } = indexDraftFields(draft, baselineRef.current);
+      const { byExactText, byPath } = indexDraftFields(
+        draft,
+        baselineRef.current,
+        publishedBaselineRef.current
+      );
+      const lastEdit = lastEditRef.current;
+      const lastEditPath = lastEdit?.path || "";
+      const lastEditPrevNorm =
+        typeof lastEdit?.previousValue === "string"
+          ? normalizeText(lastEdit.previousValue)
+          : "";
 
       // 1) Scan and tag unmatched DOM text nodes
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -401,10 +425,58 @@ export function SiteBuilderPreviewBridge() {
         const norm = normalizeText(rawOriginal);
         if (norm.length < 2) continue;
 
-        const match = pickBestMatch(byExactText.get(norm), host);
+        const existingPath = host.dataset.sbPath || "";
+        let match = pickBestMatch(byExactText.get(norm), host);
+
+        // Once a host is stamped, keep all of its text nodes bound to that exact
+        // path — including React re-renders and edits made after a stale publish.
+        if (existingPath && (!match || match.pathStr !== existingPath)) {
+          match = {
+            pathStr: existingPath,
+            path: existingPath.split(".").map((p) => (/^\d+$/.test(p) ? Number(p) : p)),
+            section: host.dataset.sbSection || existingPath.split(".")[0] || "",
+            label: host.dataset.sbLabel || existingPath,
+            value: rawOriginal,
+            normalized: norm,
+            kind: (host.dataset.sbKind as IndexedField["kind"]) || "text",
+          };
+        }
+
+        // First edit of a field whose deployed text differs from every known
+        // baseline: the admin sends the exact previous value of the edited field.
+        if (!match && lastEditPath && lastEditPrevNorm && norm === lastEditPrevNorm) {
+          match = {
+            pathStr: lastEditPath,
+            path: lastEditPath.split(".").map((p) => (/^\d+$/.test(p) ? Number(p) : p)),
+            section: lastEditPath.split(".")[0] || "",
+            label: lastEditPath,
+            value: rawOriginal,
+            normalized: norm,
+            kind: "text",
+          };
+        }
+
+        // Text that was bound to a path on an earlier pass (possibly in a host
+        // that React has since replaced) keeps its binding.
+        if (!match) {
+          const remembered = pathByOriginalTextRef.current.get(norm);
+          if (remembered) {
+            match = {
+              pathStr: remembered,
+              path: remembered.split(".").map((p) => (/^\d+$/.test(p) ? Number(p) : p)),
+              section: remembered.split(".")[0] || "",
+              label: remembered,
+              value: rawOriginal,
+              normalized: norm,
+              kind: "text",
+            };
+          }
+        }
+
         if (match) {
-          if (!host.dataset.sbPath) {
-            host.dataset.sbPath = match.pathStr;
+          const stampedPath = existingPath || match.pathStr;
+          if (!existingPath) {
+            host.dataset.sbPath = stampedPath;
             host.dataset.sbSection = match.section;
             host.dataset.sbLabel = match.label;
             host.dataset.sbKind = match.kind;
@@ -415,10 +487,13 @@ export function SiteBuilderPreviewBridge() {
               hostElementDefaultsRef.current.set(host, host.style.display || "");
             }
           }
-          let set = stampedTextsRef.current.get(match.pathStr);
+          if (!pathByOriginalTextRef.current.has(norm)) {
+            pathByOriginalTextRef.current.set(norm, stampedPath);
+          }
+          let set = stampedTextsRef.current.get(stampedPath);
           if (!set) {
             set = new Set<Text>();
-            stampedTextsRef.current.set(match.pathStr, set);
+            stampedTextsRef.current.set(stampedPath, set);
           }
           set.add(textNode);
         }
@@ -575,6 +650,8 @@ export function SiteBuilderPreviewBridge() {
       parentOriginRef.current = event.origin;
       if (data.draft) draftRef.current = data.draft;
       if (data.baselineDefaults) baselineRef.current = data.baselineDefaults;
+      if (data.publishedBaseline) publishedBaselineRef.current = data.publishedBaseline;
+      if (data.lastEdit !== undefined) lastEditRef.current = data.lastEdit;
       if (typeof data.editMode === "boolean") editModeRef.current = data.editMode;
       if (typeof data.selectedPath === "string") selectedPathRef.current = data.selectedPath;
 

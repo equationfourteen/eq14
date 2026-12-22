@@ -1,7 +1,23 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
+function loadLocalEnvFallback() {
+  try {
+    const raw = readFileSync(path.join(process.cwd(), ".env.local"), "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const match = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/i.exec(line);
+      if (match && process.env[match[1]] === undefined) {
+        process.env[match[1]] = match[2].replace(/^["']|["']$/g, "").trim();
+      }
+    }
+  } catch {
+    // No local env file; rely on the build environment.
+  }
+}
+
 function resolveApiOrigin() {
+  loadLocalEnvFallback();
   const explicit = (process.env.NEXT_PUBLIC_PUBLIC_API_URL || "").trim();
   if (explicit) return explicit.replace(/\/+$/, "");
 
@@ -42,6 +58,10 @@ async function main() {
         ([key]) => key !== "rebuildWebhookUrl" && !key.startsWith("_")
       )
     );
+    if (Object.keys(publicConfig).length === 0) {
+      console.log("[sync-content] Empty site builder config; keeping checked-in site overrides.");
+      return;
+    }
 
     const target = path.join(process.cwd(), "src", "data", "site-builder-overrides.json");
     await mkdir(path.dirname(target), { recursive: true });
