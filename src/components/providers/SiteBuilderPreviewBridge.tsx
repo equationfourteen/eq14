@@ -641,8 +641,11 @@ export function SiteBuilderPreviewBridge() {
         if (!mediaOriginalSrcRef.current.has(img)) {
           mediaOriginalSrcRef.current.set(img, img.getAttribute("src") || "");
         }
+        const slotAttr = img.closest<HTMLElement>("[data-sb-image-slot]")?.dataset.sbImageSlot;
         const origSrc = mediaOriginalSrcRef.current.get(img) || "";
-        const match = findMediaMatch(origSrc);
+        const match = slotAttr
+          ? { pathStr: `images.${slotAttr}`, section: "images" }
+          : findMediaMatch(origSrc);
         if (!match) return;
         if (!img.dataset.sbPath) {
           img.dataset.sbPath = match.pathStr;
@@ -651,7 +654,7 @@ export function SiteBuilderPreviewBridge() {
           img.dataset.sbKind = "image";
         }
         const nextVal = getValueAtPath(draft, img.dataset.sbPath || match.pathStr);
-        if (typeof nextVal === "string" && nextVal.trim() && !nextVal.startsWith("data:")) {
+        if (!slotAttr && typeof nextVal === "string" && nextVal.trim() && !nextVal.startsWith("data:")) {
           const resolved = resolvePublicMediaUrl(nextVal.trim());
           if (img.getAttribute("src") !== resolved) {
             img.setAttribute("src", resolved);
@@ -777,6 +780,9 @@ export function SiteBuilderPreviewBridge() {
       if (typeof data.selectedPath === "string") selectedPathRef.current = data.selectedPath;
 
       ensureStyleAndBadge(editModeRef.current);
+      if (data.draft?.images && typeof data.draft.images === "object") {
+        window.dispatchEvent(new CustomEvent("eq14:sb-images", { detail: data.draft.images }));
+      }
       syncDomWithDraft();
     };
 
@@ -784,6 +790,15 @@ export function SiteBuilderPreviewBridge() {
       if (!raw) return null;
       const direct = raw.closest<HTMLElement>("[data-sb-path]");
       if (direct) return direct;
+      const slotHost = raw.closest<HTMLElement>("[data-sb-image-slot]");
+      if (slotHost?.dataset.sbImageSlot) {
+        const slot = slotHost.dataset.sbImageSlot;
+        slotHost.dataset.sbPath = `images.${slot}`;
+        slotHost.dataset.sbSection = "images";
+        slotHost.dataset.sbLabel = `Image · ${slot}`;
+        slotHost.dataset.sbKind = "image";
+        return slotHost;
+      }
       if (raw.matches("h1, h2, h3, h4")) {
         return raw.querySelector<HTMLElement>("[data-sb-path]");
       }

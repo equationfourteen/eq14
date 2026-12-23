@@ -25,20 +25,39 @@ export function withSiteOverrides<T>(key: string, base: T): T {
   return mergeValue(base, overrides[key]);
 }
 
+export type SiteImageValue = string | string[];
+
+/** Normalizes a single URL or array of URLs into a clean non-empty string list. */
+export function normalizeImageList(value: SiteImageValue | undefined | null): string[] {
+  if (Array.isArray(value)) {
+    return value.map((item) => (typeof item === "string" ? item.trim() : "")).filter(Boolean);
+  }
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed ? [trimmed] : [];
+  }
+  return [];
+}
+
+/** Returns the primary (first) asset URL from a single-or-multi image slot. */
+export function primaryImage(value: SiteImageValue | undefined | null, fallback = ""): string {
+  return normalizeImageList(value)[0] ?? fallback;
+}
+
 /** Image + brand asset slots editable from the admin Site Builder. */
 export interface SiteImageSlots {
-  logo: string;
-  logoSmall: string;
-  heroVideo: string;
-  heroPoster: string;
-  about: string;
-  canvasHero: string;
-  canvasCard: string;
-  canvasRetreat: string;
-  trainingWorkshop: string;
-  contactTrainingImage: string;
-  contactEventImage: string;
-  ogDefault: string;
+  logo: SiteImageValue;
+  logoSmall: SiteImageValue;
+  heroVideo: SiteImageValue;
+  heroPoster: SiteImageValue;
+  about: SiteImageValue;
+  canvasHero: SiteImageValue;
+  canvasCard: SiteImageValue;
+  canvasRetreat: SiteImageValue;
+  trainingWorkshop: SiteImageValue;
+  contactTrainingImage: SiteImageValue;
+  contactEventImage: SiteImageValue;
+  ogDefault: SiteImageValue;
 }
 
 const DEFAULT_IMAGES: SiteImageSlots = {

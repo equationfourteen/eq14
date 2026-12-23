@@ -2,14 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Compass, Users } from "lucide-react";
 import { uiContent } from "@/data/ui";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { SlidingMedia } from "../ui/SlidingMedia";
 import { RichText } from "@/components/ui/RichText";
 import { useSiteImages } from "@/components/providers/PublicContentProvider";
-import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 export function DivisionsStripSection() {
   const siteImages = useSiteImages();
@@ -45,12 +44,13 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <ParallaxLayer fill speed={42} scaleRange={[1.05, 1.01]}>
-                <Image
-                  src={resolvePublicMediaUrl(siteImages.trainingWorkshop)}
+                <SlidingMedia
+                  src={siteImages.trainingWorkshop}
+                  slot="trainingWorkshop"
                   alt={ui.training.imageAlt}
-                  fill
                   loading="lazy"
                   sizes="(max-width: 639px) 50vw, 220px"
+                  interactiveIndicators={false}
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </ParallaxLayer>
@@ -84,12 +84,13 @@ export function DivisionsStripSection() {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 sm:order-last sm:col-span-4 sm:aspect-auto sm:min-h-[190px] sm:border-b-0 sm:border-l">
               <ParallaxLayer fill speed={42} scaleRange={[1.05, 1.01]}>
-                <Image
-                  src={resolvePublicMediaUrl(siteImages.canvasCard)}
+                <SlidingMedia
+                  src={siteImages.canvasCard}
+                  slot="canvasCard"
                   alt={ui.canvas.imageAlt}
-                  fill
                   loading="lazy"
                   sizes="(max-width: 639px) 50vw, 220px"
+                  interactiveIndicators={false}
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </ParallaxLayer>

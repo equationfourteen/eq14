@@ -5,7 +5,7 @@ import { heroContent } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
 import { uiContent } from "@/data/ui";
 import { setRuntimeSubmitInterval } from "@/components/forms/form-utils";
-import { siteImages, type SiteImageSlots } from "@/lib/siteBuilderMerge";
+import { siteImages, type SiteImageSlots, type SiteImageValue } from "@/lib/siteBuilderMerge";
 
 export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement" | "Update";
 
@@ -114,7 +114,7 @@ interface PublicContentBundle {
   docs: PublicDocsItem[];
   publicSettings: PublicSettings;
   seoConfig?: PublicSeoConfig;
-  images?: Record<string, string>;
+  images?: Record<string, SiteImageValue>;
   siteBuilder?: Record<string, unknown>;
   isLiveSynced: boolean;
 }
@@ -213,7 +213,7 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
             seoConfig: data.seoConfig,
             images:
               data.siteBuilder?.images && typeof data.siteBuilder.images === "object"
-                ? (data.siteBuilder.images as Record<string, string>)
+                ? (data.siteBuilder.images as Record<string, SiteImageValue>)
                 : undefined,
             siteBuilder:
               data.siteBuilder && typeof data.siteBuilder === "object"
@@ -254,14 +254,29 @@ export function usePublicContent(): PublicContentBundle {
  */
 export function useSiteImages(): SiteImageSlots {
   const { images } = usePublicContent();
+  const [previewImages, setPreviewImages] = useState<Record<string, SiteImageValue> | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (new URLSearchParams(window.location.search).get("sbEdit") !== "1") return;
+    const onPreviewImages = (event: Event) => {
+      const detail = (event as CustomEvent<Record<string, SiteImageValue>>).detail;
+      if (detail && typeof detail === "object" && !Array.isArray(detail)) {
+        setPreviewImages(detail);
+      }
+    };
+    window.addEventListener("eq14:sb-images", onPreviewImages);
+    return () => window.removeEventListener("eq14:sb-images", onPreviewImages);
+  }, []);
+
   return useMemo(() => {
-    if (!images) return siteImages;
     if (
       typeof window !== "undefined" &&
       new URLSearchParams(window.location.search).get("sbEdit") === "1"
     ) {
-      return siteImages;
+      return previewImages ? { ...siteImages, ...previewImages } : siteImages;
     }
+    if (!images) return siteImages;
     return { ...siteImages, ...images };
-  }, [images]);
+  }, [images, previewImages]);
 }

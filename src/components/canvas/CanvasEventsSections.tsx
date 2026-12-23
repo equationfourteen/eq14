@@ -2,16 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { SlidingMedia } from "../ui/SlidingMedia";
 import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
 import { useSiteImages } from "@/components/providers/PublicContentProvider";
-import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 export function CanvasEventsSections() {
   const siteImages = useSiteImages();
@@ -109,10 +108,10 @@ export function CanvasEventsSections() {
               <figure className="overflow-hidden rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] sm:rounded-2xl">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
-                    <Image
-                      src={resolvePublicMediaUrl(siteImages.canvasRetreat)}
+                    <SlidingMedia
+                      src={siteImages.canvasRetreat}
+                      slot="canvasRetreat"
                       alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
-                      fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover"
                     />

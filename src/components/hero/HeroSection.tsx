@@ -8,9 +8,12 @@ import { TypewriterPhrases } from "./TypewriterPhrases";
 import { resolvePublicMediaUrl, usePublicContent } from "../providers/PublicContentProvider";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { primaryImage } from "@/lib/siteBuilderMerge";
 
 export function HeroSection() {
   const siteImages = useSiteImages();
+  const heroPosterUrl = resolvePublicMediaUrl(primaryImage(siteImages.heroPoster));
+  const heroVideoUrl = resolvePublicMediaUrl(primaryImage(siteImages.heroVideo));
   const {
     siteContent: { hero },
   } = usePublicContent();
@@ -70,17 +73,17 @@ export function HeroSection() {
             loop
             playsInline
             preload="auto"
-            poster={resolvePublicMediaUrl(siteImages.heroPoster)}
+            poster={heroPosterUrl}
             aria-hidden="true"
             tabIndex={-1}
             suppressHydrationWarning
           >
             <source
-              src={resolvePublicMediaUrl(siteImages.heroVideo)}
+              src={heroVideoUrl}
               type={
-                /\.webm(?:$|\?)/i.test(siteImages.heroVideo)
+                /\.webm(?:$|\?)/i.test(heroVideoUrl)
                   ? "video/webm"
-                  : /\.(mov|ogv)(?:$|\?)/i.test(siteImages.heroVideo)
+                  : /\.(mov|ogv)(?:$|\?)/i.test(heroVideoUrl)
                     ? "video/quicktime"
                     : "video/mp4"
               }

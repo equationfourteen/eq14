@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { corporateTrainingData, corporateTrainingExtendedData } from "@/data/divisions";
@@ -11,6 +10,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { SlidingMedia } from "../ui/SlidingMedia";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
@@ -18,7 +18,6 @@ import { cn } from "@/lib/utils";
 import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
 import { useSiteImages } from "@/components/providers/PublicContentProvider";
-import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 const SKILL_RINGS = [
   { label: "Leadership", accent: "#244F91", pct: 88 },
@@ -51,14 +50,15 @@ export function TrainingExperience() {
           className="pointer-events-none absolute inset-0 lg:hidden"
         >
           <ParallaxLayer fill hero speed={90} scaleRange={[1.04, 1.18]}>
-            <Image
-              src={resolvePublicMediaUrl(siteImages.trainingWorkshop)}
+            <SlidingMedia
+              src={siteImages.trainingWorkshop}
+              slot="trainingWorkshop"
               alt=""
-              fill
               preload
               fetchPriority="high"
               decoding="sync"
               sizes="100vw"
+              showIndicators={false}
               className="object-cover object-[55%_center]"
             />
           </ParallaxLayer>
@@ -170,10 +170,10 @@ export function TrainingExperience() {
             <div className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
-                  <Image
-                    src={resolvePublicMediaUrl(siteImages.trainingWorkshop)}
+                  <SlidingMedia
+                    src={siteImages.trainingWorkshop}
+                    slot="trainingWorkshop"
                     alt="Corporate team collaborating during an EQ14 leadership workshop"
-                    fill
                     loading="lazy"
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover"

@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { corporateCanvasData } from "@/data/divisions";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { SlidingMedia } from "../ui/SlidingMedia";
 import { CanvasEventsSections } from "./CanvasEventsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { useSiteImages } from "@/components/providers/PublicContentProvider";
-import { resolvePublicMediaUrl } from "@/components/providers/PublicContentProvider";
 
 export function CanvasExperience() {
   const siteImages = useSiteImages();
@@ -20,14 +19,15 @@ export function CanvasExperience() {
       <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#142D3D] pt-16 text-[#F5F8F6] md:min-h-dvh sm:justify-center sm:pt-24 sm:pb-12">
         <div className="pointer-events-none absolute inset-0">
           <ParallaxLayer fill hero speed={110} scaleRange={[1.04, 1.2]}>
-            <Image
-              src={resolvePublicMediaUrl(siteImages.canvasHero)}
+            <SlidingMedia
+              src={siteImages.canvasHero}
+              slot="canvasHero"
               alt="Lakeside sunset corporate retreat pavilion with guests gathered around firepits and warm string lights"
-              fill
               preload
               fetchPriority="high"
               decoding="sync"
               sizes="100vw"
+              showIndicators={false}
               className="object-cover object-center sm:object-[60%_center]"
             />
           </ParallaxLayer>
