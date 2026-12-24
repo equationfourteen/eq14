@@ -1,5 +1,7 @@
 "use client";
 
+import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -29,6 +31,7 @@ export function TrainingSolutionsSections({
       >
         <SectionBackdrop theme="training-tracks" accentColor={activeTrack.accent} />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+          <ParallaxLayer speed={-18}>
           <div className="max-w-2xl">
             <p className="flex items-center gap-2 text-xs font-medium text-[#244F91] sm:text-[13px]">
               <span
@@ -41,6 +44,7 @@ export function TrainingSolutionsSections({
               <RichText text={uiContent.trainingSections.tracksHeading} />
             </h2>
           </div>
+          </ParallaxLayer>
 
           {corporateTrainingExtendedData.tracks.map((track) => {
             const isActive = track.id === activeTrack.id;
@@ -57,8 +61,9 @@ export function TrainingSolutionsSections({
                 )}
               >
                 {/* Practice Overview */}
+                <ParallaxLayer speed={14} className="lg:col-span-5">
                 <div
-                  className="flex flex-col justify-between rounded-xl border border-[#101B33]/10 bg-[#F7F8FC] p-4 sm:rounded-2xl sm:p-7 lg:col-span-5"
+                  className="flex h-full flex-col justify-between rounded-xl border border-[#101B33]/10 bg-[#F7F8FC] p-4 transition-all duration-300 hover:shadow-md sm:rounded-2xl sm:p-7"
                   style={{ borderTopWidth: "3px", borderTopColor: track.accent }}
                 >
                   <div>
@@ -95,9 +100,11 @@ export function TrainingSolutionsSections({
                     </Link>
                   </div>
                 </div>
+                </ParallaxLayer>
 
                 {/* Key Focus Areas Grid — 2-col on mobile */}
-                <div className="rounded-xl border border-[#101B33]/10 bg-white p-4 sm:rounded-2xl sm:p-7 lg:col-span-7">
+                <ParallaxLayer speed={-10} className="lg:col-span-7">
+                <div className="h-full rounded-xl border border-[#101B33]/10 bg-white p-4 sm:rounded-2xl sm:p-7">
                   <div className="flex items-center justify-between border-b border-[#101B33]/10 pb-3 sm:pb-4">
                     <span className="font-[family-name:var(--font-sora)] text-sm font-medium text-[#202A39] sm:text-base">
                       <RichText text={uiContent.trainingSections.focusAreasLabel} />
@@ -108,7 +115,7 @@ export function TrainingSolutionsSections({
                     {track.focusAreas.map((area) => (
                       <div
                         key={area}
-                        className="flex items-start gap-1.5 rounded-lg border border-[#101B33]/8 bg-[#F7F8FC]/65 px-2.5 py-2 text-[11px] leading-snug text-[#202A39] sm:gap-2.5 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
+                        className="flex items-start gap-1.5 rounded-lg border border-[#101B33]/8 bg-[#F7F8FC]/65 px-2.5 py-2 text-[11px] leading-snug text-[#202A39] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#244F91]/25 hover:bg-white sm:gap-2.5 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm"
                       >
                         <Check
                           strokeWidth={1.5}
@@ -120,6 +127,7 @@ export function TrainingSolutionsSections({
                     ))}
                   </div>
                 </div>
+                </ParallaxLayer>
               </div>
             );
           })}

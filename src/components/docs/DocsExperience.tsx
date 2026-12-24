@@ -25,6 +25,8 @@ import {
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
+import { ParallaxLayer } from "../animations/ParallaxLayer";
+import { ScrollReveal } from "../animations/ScrollReveal";
 
 const CATEGORIES: PublicDocsCategory[] = ["Article", "Blog", "News", "Achievement", "Update"];
 
@@ -635,24 +637,26 @@ export function DocsExperience() {
                CLEAN POSTS FEED — ONLY PUBLISHED POSTS
                ============================================================ */
             <div className="mx-auto max-w-5xl">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101B33]/10 pb-4">
-                <h1 className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#101B33] sm:text-3xl">
-                  {sectionHeading}
-                </h1>
+              <ParallaxLayer speed={-12}>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101B33]/10 pb-4">
+                  <h1 className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#101B33] sm:text-3xl">
+                    {sectionHeading}
+                  </h1>
 
-                {(activeCategory !== "All" || onlyFeatured || searchQuery.trim()) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery("");
-                      selectOverview(false);
-                    }}
-                    className="cursor-pointer text-xs font-semibold text-[#244F91] hover:underline"
-                  >
-                    Show all
-                  </button>
-                )}
-              </div>
+                  {(activeCategory !== "All" || onlyFeatured || searchQuery.trim()) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery("");
+                        selectOverview(false);
+                      }}
+                      className="cursor-pointer text-xs font-semibold text-[#244F91] hover:underline"
+                    >
+                      Show all
+                    </button>
+                  )}
+                </div>
+              </ParallaxLayer>
 
               {filteredDocs.length === 0 ? (
                 <div className="py-20 text-center">
@@ -662,67 +666,70 @@ export function DocsExperience() {
                 </div>
               ) : (
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredDocs.map((item) => {
+                  {filteredDocs.map((item, idx) => {
                     const meta = CATEGORY_META[item.category] ?? CATEGORY_META.Article;
                     const CatIcon = meta.icon;
                     const coverSrc = resolvePublicMediaUrl(item.coverImageUrl);
                     return (
-                      <article
-                        key={item.id}
-                        onClick={() => openDoc(item)}
-                        className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/60 p-4 transition-all duration-150 hover:border-[#244F91]/40 hover:bg-white hover:shadow-xs"
-                      >
-                        <div>
-                          {coverSrc && (
-                            <div className="relative mb-3.5 h-36 w-full overflow-hidden rounded-lg border border-[#101B33]/8 bg-white">
-                              <Image
-                                src={coverSrc}
-                                alt={item.title}
-                                fill
-                                unoptimized
-                                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                              />
-                            </div>
-                          )}
-
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={cn(
-                                "inline-flex h-7 w-7 items-center justify-center rounded-lg border",
-                                meta.iconBoxClass
+                      <ParallaxLayer key={item.id} speed={idx % 3 === 1 ? 16 : 8}>
+                        <ScrollReveal delay={(idx % 3) * 0.04} className="h-full">
+                          <article
+                            onClick={() => openDoc(item)}
+                            className="group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#244F91]/40 hover:bg-white hover:shadow-sm"
+                          >
+                            <div>
+                              {coverSrc && (
+                                <div className="relative mb-3.5 h-36 w-full overflow-hidden rounded-lg border border-[#101B33]/8 bg-white">
+                                  <Image
+                                    src={coverSrc}
+                                    alt={item.title}
+                                    fill
+                                    unoptimized
+                                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                  />
+                                </div>
                               )}
-                            >
-                              <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                            </span>
-                            <span className="font-[family-name:var(--font-mono)] text-[10.5px] text-[#66748A]">
-                              {formatDisplayDate(item.publishedDate)}
-                            </span>
-                          </div>
 
-                          <h2 className="mt-3 line-clamp-2 font-[family-name:var(--font-sora)] text-sm font-semibold leading-snug text-[#101B33] group-hover:text-[#244F91]">
-                            {item.title}
-                          </h2>
-                          {item.summary.trim() && (
-                            <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#435066]">
-                              {item.summary}
-                            </p>
-                          )}
-                        </div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span
+                                  className={cn(
+                                    "inline-flex h-7 w-7 items-center justify-center rounded-lg border",
+                                    meta.iconBoxClass
+                                  )}
+                                >
+                                  <CatIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
+                                <span className="font-[family-name:var(--font-mono)] text-[10.5px] text-[#66748A]">
+                                  {formatDisplayDate(item.publishedDate)}
+                                </span>
+                              </div>
 
-                        <div className="mt-4 flex items-center justify-between border-t border-[#101B33]/8 pt-2.5 text-[11px]">
-                          <span className="font-medium text-[#66748A]">
-                            {item.category}
-                            {item.tag ? ` · ${item.tag}` : ""}
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-semibold text-[#244F91]">
-                            <span>Read</span>
-                            <ArrowRight
-                              strokeWidth={1.5}
-                              className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-                            />
-                          </span>
-                        </div>
-                      </article>
+                              <h2 className="mt-3 line-clamp-2 font-[family-name:var(--font-sora)] text-sm font-semibold leading-snug text-[#101B33] group-hover:text-[#244F91]">
+                                {item.title}
+                              </h2>
+                              {item.summary.trim() && (
+                                <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#435066]">
+                                  {item.summary}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="mt-4 flex items-center justify-between border-t border-[#101B33]/8 pt-2.5 text-[11px]">
+                              <span className="font-medium text-[#66748A]">
+                                {item.category}
+                                {item.tag ? ` · ${item.tag}` : ""}
+                              </span>
+                              <span className="inline-flex items-center gap-1 font-semibold text-[#244F91]">
+                                <span>Read</span>
+                                <ArrowRight
+                                  strokeWidth={1.5}
+                                  className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                                />
+                              </span>
+                            </div>
+                          </article>
+                        </ScrollReveal>
+                      </ParallaxLayer>
                     );
                   })}
                 </div>

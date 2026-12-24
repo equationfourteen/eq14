@@ -1,5 +1,7 @@
 "use client";
 
+import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
+
 import React, { useState } from "react";
 import { corporateCanvasData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
@@ -64,6 +66,7 @@ export function IdeaToExecuteSection({
     >
       <SectionBackdrop theme="idea-to-execute" tone={tone} activeIndex={activeStageIdx} />
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <ParallaxLayer speed={-18}>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className={cn("flex items-center gap-2 text-[13px] font-medium", styles.eyebrow)}>
@@ -82,7 +85,9 @@ export function IdeaToExecuteSection({
             Ideate → Design → Validate → Develop → Execute
           </span>
         </div>
+        </ParallaxLayer>
 
+        <ParallaxLayer speed={8}>
         <div
           role="tablist"
           aria-label="Idea to Execute stages"
@@ -101,7 +106,7 @@ export function IdeaToExecuteSection({
                 aria-controls={`${id}-panel-${stage.step}`}
                 onClick={() => setActiveStageIdx(idx)}
                 className={cn(
-                  "relative flex flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150",
+                  "relative flex flex-col items-start rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
                   active
                     ? styles.stageActive
                     : completed
@@ -124,7 +129,9 @@ export function IdeaToExecuteSection({
             );
           })}
         </div>
+        </ParallaxLayer>
 
+        <ParallaxLayer speed={18} scaleRange={[0.985, 1.01]}>
         {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
           const isActive = idx === activeStageIdx;
           return (
@@ -198,6 +205,7 @@ export function IdeaToExecuteSection({
             </div>
           );
         })}
+        </ParallaxLayer>
       </div>
     </section>
   );

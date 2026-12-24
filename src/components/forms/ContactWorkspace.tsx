@@ -10,6 +10,7 @@ import {
   FormIntentContext,
   resolveIntentFromParams,
 } from "./useFormIntent";
+import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
 
 interface ContactWorkspaceProps {
   intro: React.ReactNode;
@@ -47,15 +48,19 @@ export function ContactWorkspace({ intro, details }: ContactWorkspaceProps) {
     content = (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0">
         <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
-          {intro}
+          <ParallaxLayer speed={-14}>{intro}</ParallaxLayer>
         </div>
 
         <div className="order-2 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:h-full">
-          <ContactForm />
+          <ParallaxLayer speed={14} className="lg:h-full">
+            <ContactForm />
+          </ParallaxLayer>
         </div>
 
         <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <ContactDetailsCards className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:mt-5 lg:grid-cols-1" />
+          <ParallaxLayer speed={-8}>
+            <ContactDetailsCards className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:mt-5 lg:grid-cols-1" />
+          </ParallaxLayer>
         </div>
       </div>
     );
@@ -63,11 +68,13 @@ export function ContactWorkspace({ intro, details }: ContactWorkspaceProps) {
     content = (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0">
         <div className="order-1 lg:order-none lg:col-span-4 lg:col-start-1 lg:row-start-1">
-          {intro}
+          <ParallaxLayer speed={-14}>{intro}</ParallaxLayer>
         </div>
 
         <div className="order-2 lg:order-none lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1 lg:h-full">
-          <ContactForm />
+          <ParallaxLayer speed={14} className="lg:h-full">
+            <ContactForm />
+          </ParallaxLayer>
         </div>
 
         <div className="order-3 lg:hidden">

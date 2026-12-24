@@ -1,5 +1,7 @@
 "use client";
 
+import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, UserPlus } from "lucide-react";
@@ -28,11 +30,12 @@ export function FinalCTASection() {
     <section className="relative overflow-hidden bg-[#101B33] py-8 text-[#F4F6F9] sm:py-10 lg:py-12">
       <SectionBackdrop theme="final-cta" />
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-8">
-        <ScrollReveal>
-          <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">
-            <RichText text={cta.eyebrow} />
-          </p>
-        </ScrollReveal>
+        <ParallaxLayer speed={-18}>
+          <ScrollReveal>
+            <p className="text-xs font-medium text-[#FFCA20] sm:text-sm">
+              <RichText text={cta.eyebrow} />
+            </p>
+          </ScrollReveal>
 
         <SplitTextReveal
           lines={[<RichText key="heading" text={cta.heading} />]}
@@ -45,7 +48,10 @@ export function FinalCTASection() {
           </p>
         </ScrollReveal>
 
-        <div className="mx-auto mt-6 grid max-w-3xl grid-cols-1 gap-2.5 text-left sm:mt-8 sm:grid-cols-2 sm:gap-4">
+        </ParallaxLayer>
+
+        <ParallaxLayer speed={18} scaleRange={[0.985, 1.015]} className="mx-auto mt-6 max-w-3xl sm:mt-8">
+          <div className="grid grid-cols-1 gap-2.5 text-left sm:grid-cols-2 sm:gap-4">
           {routes.map((route, idx) => {
             const Icon = route.icon;
             return (
@@ -90,7 +96,8 @@ export function FinalCTASection() {
               </ScrollReveal>
             );
           })}
-        </div>
+          </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { m, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useSpring, useTransform } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
@@ -62,15 +62,32 @@ export function SectionBackdrop({
     offset: isHero ? ["start start", "end start"] : ["start end", "end start"],
   });
 
+  // Spring-damped scroll progress adds smooth inertial hyperlax momentum to every section backdrop
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 22,
+    mass: 0.45,
+  });
+
   const deepY = useTransform(
-    scrollYProgress,
+    smoothProgress,
     [0, 1],
     isHero ? [0, 130] : [-105, 105]
   );
+  const deepScale = useTransform(
+    smoothProgress,
+    [0, 1],
+    isHero ? [1, 1.08] : [0.96, 1.06]
+  );
   const midY = useTransform(
-    scrollYProgress,
+    smoothProgress,
     [0, 1],
     isHero ? [0, -110] : [145, -145]
+  );
+  const midX = useTransform(
+    smoothProgress,
+    [0, 1],
+    isHero ? [0, -18] : [-16, 16]
   );
 
   const orbA = reducedMotion ? "" : "eq14-aurora-a";
@@ -777,7 +794,7 @@ export function SectionBackdrop({
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
     >
       <m.div
-        style={reducedMotion ? undefined : { y: deepY }}
+        style={reducedMotion ? undefined : { y: deepY, scale: deepScale }}
         className={cn("absolute -inset-x-0 -inset-y-32 will-change-transform", textureClass)}
       >
         {deep}
@@ -785,7 +802,7 @@ export function SectionBackdrop({
 
       {mid && (
         <m.div
-          style={reducedMotion ? undefined : { y: midY }}
+          style={reducedMotion ? undefined : { y: midY, x: midX }}
           className="absolute -inset-x-0 -inset-y-40 will-change-transform"
         >
           {mid}

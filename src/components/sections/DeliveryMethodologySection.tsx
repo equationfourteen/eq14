@@ -1,5 +1,7 @@
 "use client";
 
+import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
+
 import React, { useState } from "react";
 import { corporateTrainingData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
@@ -62,7 +64,8 @@ export function DeliveryMethodologySection({
     >
       <SectionBackdrop theme="methodology" tone={tone} activeIndex={activeMethodIdx} />
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl">
+        <ParallaxLayer speed={-18}>
+          <div className="max-w-2xl">
           <p className={cn("flex items-center gap-2 text-[13px] font-medium", styles.eyebrow)}>
             <span
               aria-hidden="true"
@@ -77,7 +80,9 @@ export function DeliveryMethodologySection({
             {description}
           </p>
         </div>
+        </ParallaxLayer>
 
+        <ParallaxLayer speed={8}>
         <div
           role="tablist"
           aria-label="Delivery methodology stages"
@@ -95,7 +100,7 @@ export function DeliveryMethodologySection({
                 aria-controls={`${id}-panel-${m.step}`}
                 onClick={() => setActiveMethodIdx(idx)}
                 className={cn(
-                  "flex min-h-[60px] flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150 last:col-span-2 sm:last:col-span-1",
+                  "flex min-h-[60px] flex-col items-start rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] last:col-span-2 sm:last:col-span-1",
                   active ? styles.stageActive : styles.stageIdle
                 )}
               >
@@ -114,7 +119,9 @@ export function DeliveryMethodologySection({
             );
           })}
         </div>
+        </ParallaxLayer>
 
+        <ParallaxLayer speed={18} scaleRange={[0.985, 1.01]}>
         {corporateTrainingData.methodology.map((m, idx) => {
           const isActive = idx === activeMethodIdx;
           return (
@@ -175,6 +182,7 @@ export function DeliveryMethodologySection({
             </div>
           );
         })}
+        </ParallaxLayer>
       </div>
     </section>
   );

@@ -1,5 +1,8 @@
 "use client";
 
+import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+
 import React from "react";
 import { ChevronDown } from "lucide-react";
 import { usePublicContent } from "@/components/providers/PublicContentProvider";
@@ -89,7 +92,8 @@ export function FaqSection({ page, id = "faq" }: FaqSectionProps) {
         }}
       />
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-8">
-        <div className="max-w-2xl">
+        <ParallaxLayer speed={-18}>
+          <div className="max-w-2xl">
           <p
             className={cn(
               "flex items-center gap-2 text-xs font-medium sm:text-[13px]",
@@ -109,16 +113,18 @@ export function FaqSection({ page, id = "faq" }: FaqSectionProps) {
             {collection.subheading}
           </p>
         </div>
+        </ParallaxLayer>
 
-        <div className="mt-6 space-y-3 sm:mt-8">
-          {collection.items.map((item, index) => (
-            <details
-              key={item.question}
-              className={cn(
-                "group rounded-xl border transition-colors duration-150 sm:rounded-2xl",
-                styles.card
-              )}
-            >
+        <ParallaxLayer speed={14} className="mt-6 sm:mt-8">
+          <div className="space-y-3">
+            {collection.items.map((item, index) => (
+              <ScrollReveal key={item.question} delay={index * 0.04}>
+                <details
+                  className={cn(
+                    "group rounded-xl border transition-all duration-300 hover:-translate-y-0.5 sm:rounded-2xl",
+                    styles.card
+                  )}
+                >
               <summary
                 className={cn(
                   "flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-left font-[family-name:var(--font-sora)] text-sm font-medium sm:px-6 sm:py-4 sm:text-base [&::-webkit-details-marker]:hidden",
@@ -153,9 +159,11 @@ export function FaqSection({ page, id = "faq" }: FaqSectionProps) {
               >
                 {item.answer}
               </div>
-            </details>
-          ))}
-        </div>
+                </details>
+              </ScrollReveal>
+            ))}
+          </div>
+        </ParallaxLayer>
       </div>
     </section>
   );
