@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { m } from "motion/react";
-import { ArrowRight, BookOpen, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, FileText, Image as ImageIcon, Newspaper, Sparkles, Trophy } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { FayolAnimatedBackdrop } from "./FayolAnimatedBackdrop";
 import { SectionBackdrop } from "./SectionBackdrop";
@@ -224,6 +224,37 @@ const FAYOL_PRINCIPLES: FayolPrinciple[] = uiContent.fayolSection.principles.map
   })
 );
 
+const BOARD_FLOW_NODES = [
+  {
+    id: "Article",
+    label: "Articles",
+    href: "/docs?category=Article",
+    accent: "#244F91",
+    icons: [FileText],
+  },
+  {
+    id: "Blog",
+    label: "Blogs",
+    href: "/docs?category=Blog",
+    accent: "#087F82",
+    icons: [BookOpen],
+  },
+  {
+    id: "News",
+    label: "News",
+    href: "/docs?category=News",
+    accent: "#101B33",
+    icons: [Newspaper],
+  },
+  {
+    id: "Achievement",
+    label: "Highlights",
+    href: "/docs?category=Achievement",
+    accent: "#B48308",
+    icons: [Trophy, ImageIcon],
+  },
+] as const;
+
 const DOC_BADGE_TONE: Record<PublicDocsCategory, string> = {
   Article: "border-[#244F91]/25 bg-[#244F91]/8 text-[#244F91]",
   Blog: "border-[#087F82]/25 bg-[#087F82]/8 text-[#087F82]",
@@ -303,6 +334,7 @@ export function AboutSection() {
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const [activePrincipleIdx, setActivePrincipleIdx] = useState(0);
+  const [activeBoardNode, setActiveBoardNode] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
 
   const {
@@ -317,6 +349,14 @@ export function AboutSection() {
     }, 2200);
     return () => window.clearInterval(timer);
   }, [reducedMotion, hoverPaused]);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveBoardNode((prev) => (prev + 1) % BOARD_FLOW_NODES.length);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion]);
 
   const updatesEnabled = about.updatesEnabled !== false;
   const updatesHeading = about.updatesHeading?.trim() || uiContent.aboutSection.updatesHeading;
@@ -361,86 +401,181 @@ export function AboutSection() {
               <ParallaxLayer speed={28}>
               <div
                 onClick={() => router.push("/docs")}
-                className="cursor-pointer overflow-hidden rounded-2xl border border-[#101B33]/12 bg-white shadow-[0_14px_34px_-22px_rgba(16,27,51,0.22)] transition-colors hover:border-[#244F91]/35"
+                className="group/mac cursor-pointer select-none overflow-hidden rounded-2xl border border-[#101B33]/12 bg-white shadow-[0_14px_34px_-22px_rgba(16,27,51,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#244F91]/35"
               >
-                <div className="flex items-center justify-between border-b border-[#101B33]/10 bg-[#F7F9FC] px-4 py-3 sm:px-5">
-                  <div className="flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-[#FFCA20] ring-2 ring-[#FFCA20]/30"
-                    />
-                    <span className="font-[family-name:var(--font-sora)] text-xs font-semibold text-[#101B33] sm:text-sm">
-                      <RichText text={updatesHeading} />
-                    </span>
-                  </div>
+                {/* macOS Window Chrome Header */}
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[#101B33]/10 bg-[#F7F9FC] px-4 py-3 sm:px-5">
+                  <span aria-hidden="true" className="flex items-center gap-1.5">
+                    <i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57] ring-1 ring-black/10" />
+                    <i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] ring-1 ring-black/10" />
+                    <i className="h-2.5 w-2.5 rounded-full bg-[#28C840] ring-1 ring-black/10" />
+                  </span>
+
+                  <span className="truncate text-center font-[family-name:var(--font-sora)] text-xs font-semibold text-[#101B33] sm:text-[13px]">
+                    <RichText text={updatesHeading} />
+                  </span>
+
                   <Link
                     href="/docs"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#244F91] hover:underline"
+                    className="inline-flex items-center gap-1.5 justify-self-end whitespace-nowrap rounded-full border border-[#244F91]/20 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#244F91] shadow-[0_1px_2px_rgba(16,27,51,0.06)] transition-colors hover:border-[#244F91]/45 hover:bg-[#F7F9FC]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#FFCA20] ring-2 ring-[#FFCA20]/35"
+                    />
                     <span>Open Docs</span>
-                    <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+                    <ArrowRight strokeWidth={1.75} className="h-3 w-3" />
                   </Link>
                 </div>
 
-                {feedDocs.length === 0 ? (
-                  <div className="flex h-[220px] flex-col items-center justify-center px-6 text-center sm:h-[250px]">
-                    <BookOpen
-                      strokeWidth={1.5}
-                      className="h-7 w-7 text-[#66748A]"
-                      aria-hidden="true"
-                    />
-                    <p className="mt-3 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33]">
-                      Fresh updates from EQ14 Docs
-                    </p>
-                    <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#435066]">
-                      New articles, blogs, news, achievements, and image updates appear here once published.
-                    </p>
-                    <Link
-                      href="/docs"
-                      onClick={(e) => e.stopPropagation()}
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#101B33]/15 bg-[#F7F9FC] px-3.5 py-2 text-xs font-semibold text-[#101B33] hover:border-[#244F91]/40"
-                    >
-                      <span>Open EQ14 Docs</span>
-                      <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 text-[#244F91]" />
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="eq14-updates-viewport relative h-[240px] overflow-hidden sm:h-[268px]">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-4 bg-gradient-to-b from-white to-transparent"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 bg-gradient-to-t from-white to-transparent"
-                    />
+                {/* Dotted Blueprint Canvas Body */}
+                <div
+                  className="relative bg-white"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle at 1px 1px, rgba(36, 79, 145, 0.14) 1px, transparent 1.5px)",
+                    backgroundSize: "18px 18px",
+                  }}
+                >
+                  {feedDocs.length === 0 ? (
+                    <div className="flex min-h-[246px] flex-col justify-between px-4 py-6 sm:min-h-[268px] sm:px-6 sm:py-7">
+                      {/* 4 Connected Node Flow (matching board style in EQ14 palette) */}
+                      <div className="my-auto grid grid-cols-2 gap-2.5 sm:grid-cols-[1fr_18px_1fr_18px_1fr_18px_1fr] sm:items-center sm:gap-0">
+                        {BOARD_FLOW_NODES.map((node, idx) => {
+                          const isActive = !reducedMotion && activeBoardNode === idx;
+                          return (
+                            <React.Fragment key={node.id}>
+                              <Link
+                                href={node.href}
+                                onClick={(e) => e.stopPropagation()}
+                                className={cn(
+                                  "group flex aspect-[1/0.88] flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3 text-center transition-all duration-300",
+                                  isActive
+                                    ? "border-[#244F91]/45 bg-white shadow-[0_8px_22px_-12px_rgba(36,79,145,0.32),0_0_0_3px_rgba(36,79,145,0.08)]"
+                                    : "border-[#101B33]/12 bg-[#F7F9FC]/95 hover:border-[#244F91]/35 hover:bg-white"
+                                )}
+                              >
+                                <span
+                                  className="flex items-center justify-center gap-1.5 transition-transform duration-300 group-hover:scale-105"
+                                  style={{ color: isActive ? node.accent : "#435066" }}
+                                >
+                                  {node.icons.map((Icon, iconIdx) => (
+                                    <Icon key={iconIdx} strokeWidth={1.75} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+                                  ))}
+                                </span>
+                                <span className="font-[family-name:var(--font-sora)] text-xs font-semibold tracking-tight text-[#101B33]">
+                                  {node.label}
+                                </span>
+                              </Link>
 
-                    {shouldScroll ? (
-                      <div
-                        className="eq14-updates-track"
-                        style={{ animationDuration: `${speedSeconds}s` }}
-                      >
-                        <div>
-                          {feedDocs.map((doc) => (
-                            <DocsTickerRow key={`a-${doc.id}`} doc={doc} />
-                          ))}
-                        </div>
-                        <div aria-hidden="true">
-                          {feedDocs.map((doc) => (
-                            <DocsTickerRow key={`b-${doc.id}`} doc={doc} />
-                          ))}
+                              {idx < BOARD_FLOW_NODES.length - 1 && (
+                                <div
+                                  aria-hidden="true"
+                                  className="relative hidden h-[2px] w-full bg-[#101B33]/15 sm:block"
+                                >
+                                  {!reducedMotion && (
+                                    <span
+                                      className="eq14-wire-packet absolute top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-[#244F91] shadow-[0_0_0_2px_rgba(255,202,32,0.45)]"
+                                      style={{ animationDelay: `${idx * 0.45}s` }}
+                                    />
+                                  )}
+                                </div>
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#101B33]/8 pt-3 text-[11px] text-[#58667B]">
+                        <span>Fresh updates from EQ14 Docs appear here once published.</span>
+                        <span className="font-semibold text-[#244F91]">
+                          Explore Docs →
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col">
+                      {/* Compact Connected Node Bar above live scrolling Docs feed */}
+                      <div className="border-b border-[#101B33]/10 px-3.5 py-3 sm:px-5">
+                        <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-[1fr_14px_1fr_14px_1fr_14px_1fr] sm:items-center sm:gap-0">
+                          {BOARD_FLOW_NODES.map((node, idx) => {
+                            const isActive = !reducedMotion && activeBoardNode === idx;
+                            return (
+                              <React.Fragment key={node.id}>
+                                <Link
+                                  href={node.href}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className={cn(
+                                    "flex items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition-all duration-300",
+                                    isActive
+                                      ? "border-[#244F91]/40 bg-white text-[#101B33] shadow-[0_4px_12px_-6px_rgba(36,79,145,0.28)]"
+                                      : "border-[#101B33]/10 bg-[#F7F9FC]/95 text-[#435066] hover:border-[#244F91]/30 hover:bg-white hover:text-[#101B33]"
+                                  )}
+                                >
+                                  {React.createElement(node.icons[0], {
+                                    strokeWidth: 1.75,
+                                    className: "h-3.5 w-3.5 shrink-0",
+                                    style: { color: isActive ? node.accent : "#58667B" },
+                                  })}
+                                  <span className="truncate">{node.label}</span>
+                                </Link>
+                                {idx < BOARD_FLOW_NODES.length - 1 && (
+                                  <div
+                                    aria-hidden="true"
+                                    className="relative hidden h-[1.5px] w-full bg-[#101B33]/15 sm:block"
+                                  >
+                                    {!reducedMotion && (
+                                      <span
+                                        className="eq14-wire-packet absolute top-1/2 h-[5px] w-[5px] -translate-y-1/2 rounded-full bg-[#244F91]"
+                                        style={{ animationDelay: `${idx * 0.45}s` }}
+                                      />
+                                    )}
+                                  </div>
+                                )}
+                              </React.Fragment>
+                            );
+                          })}
                         </div>
                       </div>
-                    ) : (
-                      <div>
-                        {feedDocs.map((doc) => (
-                          <DocsTickerRow key={doc.id} doc={doc} />
-                        ))}
+
+                      <div className="eq14-updates-viewport relative h-[196px] overflow-hidden bg-white/88 sm:h-[214px]">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-4 bg-gradient-to-b from-white to-transparent"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 bg-gradient-to-t from-white to-transparent"
+                        />
+
+                        {shouldScroll ? (
+                          <div
+                            className="eq14-updates-track"
+                            style={{ animationDuration: `${speedSeconds}s` }}
+                          >
+                            <div>
+                              {feedDocs.map((doc) => (
+                                <DocsTickerRow key={`a-${doc.id}`} doc={doc} />
+                              ))}
+                            </div>
+                            <div aria-hidden="true">
+                              {feedDocs.map((doc) => (
+                                <DocsTickerRow key={`b-${doc.id}`} doc={doc} />
+                              ))}
+                            </div>
+                          </div>
+                        ) : (
+                          <div>
+                            {feedDocs.map((doc) => (
+                              <DocsTickerRow key={doc.id} doc={doc} />
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                )}
+                    </div>
+                  )}
+                </div>
               </div>
               </ParallaxLayer>
             </div>

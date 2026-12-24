@@ -307,6 +307,27 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes eq14WirePacket {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 7px);
+    opacity: 0;
+  }
+}
+
+.eq14-wire-packet {
+  animation: eq14WirePacket 1.8s linear infinite;
+}
+
 @keyframes eq14OrbitSpin {
   0% {
     transform: rotate(0deg);

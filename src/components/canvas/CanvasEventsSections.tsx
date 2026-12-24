@@ -115,54 +115,106 @@ export function CanvasEventsSections() {
             </div>
 
             <div className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] sm:rounded-2xl">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
-                    <SlidingMedia
-                      src={siteImages.canvasRetreat}
-                      slot="canvasRetreat"
-                      activeIndex={retreatSlideIndex}
-                      onIndexChange={setRetreatSlideIndex}
-                      alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="object-cover"
+              <figure className="group/canvas overflow-hidden rounded-2xl border border-[#142D3D]/12 bg-white shadow-[0_14px_34px_-22px_rgba(20,45,61,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#087F82]/35">
+                {/* macOS Window Chrome Header */}
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[#142D3D]/10 bg-[#F5F8F6] px-4 py-3 sm:px-5">
+                  <span aria-hidden="true" className="flex items-center gap-1.5">
+                    <i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57] ring-1 ring-black/10" />
+                    <i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] ring-1 ring-black/10" />
+                    <i className="h-2.5 w-2.5 rounded-full bg-[#28C840] ring-1 ring-black/10" />
+                  </span>
+
+                  <span className="truncate text-center font-[family-name:var(--font-sora)] text-xs font-semibold text-[#142D3D] sm:text-[13px]">
+                    Retreat Canvas
+                  </span>
+
+                  <span
+                    data-sb-image-slot={
+                      retreatSlides.length > 1 || Boolean(activeRetreatSlide?.tag)
+                        ? "canvasRetreat"
+                        : undefined
+                    }
+                    className="inline-flex items-center gap-1.5 justify-self-end whitespace-nowrap rounded-full border border-[#087F82]/25 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#087F82] shadow-[0_1px_2px_rgba(20,45,61,0.06)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#C5A66A] ring-2 ring-[#C5A66A]/35"
                     />
-                  </ParallaxLayer>
+                    <span className="max-w-[140px] truncate">
+                      <RichText
+                        text={activeRetreatSlide?.tag || uiContent.canvasSections.retreatTag}
+                      />
+                    </span>
+                  </span>
                 </div>
-                <figcaption
-                  data-sb-image-slot={
-                    retreatSlides.length > 1 ||
-                    Boolean(activeRetreatSlide?.title || activeRetreatSlide?.tag)
-                      ? "canvasRetreat"
-                      : undefined
-                  }
-                  className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[#142D3D]/8 bg-white px-4 py-3 text-[11px] text-[#435066] sm:px-5 sm:py-3.5 sm:text-xs"
+
+                {/* Dotted Blueprint Canvas Framing the Photo Slider */}
+                <div
+                  className="bg-white p-2.5 sm:p-3.5"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle at 1px 1px, rgba(8, 127, 130, 0.14) 1px, transparent 1.5px)",
+                    backgroundSize: "18px 18px",
+                  }}
                 >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={`${retreatSlideIndex}-${activeRetreatSlide?.title || "default"}-${activeRetreatSlide?.tag || "default"}`}
-                      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -5 }}
-                      transition={{ duration: 0.28, ease: EQ14_EASE.executive }}
-                      className="flex w-full items-center justify-between gap-3"
-                    >
-                      <span className="flex min-w-0 items-center gap-2 font-medium text-[#142D3D]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6] shadow-[0_6px_18px_-12px_rgba(20,45,61,0.2)]">
+                    <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
+                      <SlidingMedia
+                        src={siteImages.canvasRetreat}
+                        slot="canvasRetreat"
+                        activeIndex={retreatSlideIndex}
+                        onIndexChange={setRetreatSlideIndex}
+                        alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </ParallaxLayer>
+                  </div>
+
+                  <figcaption
+                    data-sb-image-slot={
+                      retreatSlides.length > 1 ||
+                      Boolean(activeRetreatSlide?.title || activeRetreatSlide?.tag)
+                        ? "canvasRetreat"
+                        : undefined
+                    }
+                    className="mt-2.5 flex min-h-[38px] items-center justify-between gap-3 rounded-xl border border-[#142D3D]/10 bg-[#F5F8F6]/90 px-3.5 py-2 text-[11px] text-[#435066] sm:mt-3 sm:px-4 sm:py-2.5 sm:text-xs"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={`${retreatSlideIndex}-${activeRetreatSlide?.title || "default"}`}
+                        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                        transition={{ duration: 0.28, ease: EQ14_EASE.executive }}
+                        className="flex min-w-0 flex-1 items-center gap-2 font-medium text-[#142D3D]"
+                      >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5A66A]" />
                         <span className="truncate">
                           <RichText
                             text={activeRetreatSlide?.title || uiContent.canvasSections.retreatCaption}
                           />
                         </span>
-                      </span>
-                      <span className="shrink-0 text-[#58667B]">
-                        <RichText
-                          text={activeRetreatSlide?.tag || uiContent.canvasSections.retreatTag}
-                        />
-                      </span>
-                    </motion.div>
-                  </AnimatePresence>
-                </figcaption>
+                      </motion.div>
+                    </AnimatePresence>
+
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      {retreatSlides.length > 1 && (
+                        <span className="eq14-metric-num rounded-md border border-[#142D3D]/12 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#58667B]">
+                          {String(retreatSlideIndex + 1).padStart(2, "0")}/
+                          {String(retreatSlides.length).padStart(2, "0")}
+                        </span>
+                      )}
+                      <Link
+                        href="/contact?intent=event#contact-forms"
+                        className="inline-flex items-center gap-1 font-semibold text-[#087F82] hover:underline"
+                      >
+                        <span>Plan Retreat</span>
+                        <ArrowRight strokeWidth={1.75} className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  </figcaption>
+                </div>
               </figure>
             </div>
           </div>
