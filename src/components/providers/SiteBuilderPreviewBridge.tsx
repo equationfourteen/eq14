@@ -86,15 +86,87 @@ function normalizeText(raw: string): string {
   return stripColorTokens(raw).replace(/\s+/g, " ").trim();
 }
 
+const PREVIEW_SECTION_NAMES: Record<string, string> = {
+  images: "Media",
+  heroContent: "Home › Hero",
+  siteConfig: "Brand & Contact",
+  primaryNavigation: "Header Menu",
+  footerColumns: "Footer",
+  faqContent: "FAQs",
+  corporateTrainingData: "Training",
+  corporateTrainingExtendedData: "Training Tracks",
+  corporateCanvasData: "Canvas",
+  corporateCanvasEventsData: "Canvas Events",
+  ui: "Page Copy",
+};
+
+const PREVIEW_SUBSECTION_NAMES: Record<string, string> = {
+  navbar: "Header",
+  whatsapp: "WhatsApp",
+  privacyBanner: "Cookie Notice",
+  divisionsStrip: "Home › Services Vertical",
+  finalCta: "Home › Bottom CTA",
+  contactPage: "Contact › Header",
+  heroTypewriter: "Home › Hero Typewriter",
+  aboutSection: "Home › Who We Are",
+  fayolSection: "Home › Fayol 14 Principles",
+  trainingSections: "Training › Headers",
+  canvasSections: "Canvas › Labels",
+  ideaToExecute: "Idea to Execute",
+  portfolio: "Event Portfolio",
+  tracks: "Practice Tracks",
+  categories: "16 Programs",
+  methodology: "Delivery Methodology",
+  home: "Home Page",
+  training: "Training Card",
+  canvas: "Canvas Card",
+};
+
+const IMAGE_SLOT_NAMES: Record<string, string> = {
+  logo: "Header & Footer Logo",
+  logoSmall: "Compact Mobile Logo",
+  heroVideo: "Home Hero Background Video",
+  heroPoster: "Home Hero Poster",
+  canvasHero: "Canvas Hero Background",
+  canvasCard: "Home › Canvas Card Photo",
+  canvasRetreat: "Canvas › Destination Retreats Photo Gallery",
+  trainingWorkshop: "Training Showcase Photo Gallery",
+  contactTrainingImage: "Contact › Training Visual",
+  contactEventImage: "Contact › Event Visual",
+  ogDefault: "Social Share OG Image",
+};
+
 function formatFriendlyLabel(path: Array<string | number>): string {
-  return path
-    .slice(1)
-    .map((part) =>
-      typeof part === "number"
-        ? `#${part + 1}`
-        : part.replace(/([A-Z])/g, " $1").trim()
-    )
-    .join(" · ");
+  if (path.length === 0) return "Content";
+  const root = String(path[0]);
+  if (root === "images" && path[1]) {
+    const slot = String(path[1]);
+    return IMAGE_SLOT_NAMES[slot] || `Media › ${slot}`;
+  }
+
+  const parts: string[] = [];
+  const rootName = PREVIEW_SECTION_NAMES[root];
+  const second = path[1] !== undefined ? String(path[1]) : "";
+  const secondName = second ? PREVIEW_SUBSECTION_NAMES[second] : "";
+
+  if (root === "ui" && secondName) {
+    parts.push(secondName);
+  } else {
+    if (rootName) parts.push(rootName);
+    if (secondName) parts.push(secondName);
+    else if (typeof path[1] === "number") parts.push(`#${path[1] + 1}`);
+    else if (second) parts.push(second.replace(/([A-Z])/g, " $1").trim());
+  }
+
+  for (const part of path.slice(2)) {
+    if (typeof part === "number") {
+      parts.push(`#${part + 1}`);
+    } else {
+      const mapped = PREVIEW_SUBSECTION_NAMES[part];
+      parts.push(mapped || part.replace(/([A-Z])/g, " $1").trim());
+    }
+  }
+  return parts.join(" › ");
 }
 
 function classifyField(
@@ -650,7 +722,10 @@ export function SiteBuilderPreviewBridge() {
         if (!img.dataset.sbPath) {
           img.dataset.sbPath = match.pathStr;
           img.dataset.sbSection = match.section;
-          img.dataset.sbLabel = `Image · ${match.pathStr.split(".").slice(-1)[0]}`;
+          const slotKey = match.pathStr.startsWith("images.") ? match.pathStr.slice(7) : "";
+          img.dataset.sbLabel =
+            (slotKey && IMAGE_SLOT_NAMES[slotKey]) ||
+            formatFriendlyLabel(match.pathStr.split("."));
           img.dataset.sbKind = "image";
         }
         const nextVal = getValueAtPath(draft, img.dataset.sbPath || match.pathStr);
@@ -677,7 +752,10 @@ export function SiteBuilderPreviewBridge() {
         if (!video.dataset.sbPath) {
           video.dataset.sbPath = effective.pathStr;
           video.dataset.sbSection = effective.section;
-          video.dataset.sbLabel = `Media · ${effective.pathStr.split(".").slice(-1)[0]}`;
+          const slotKey = effective.pathStr.startsWith("images.") ? effective.pathStr.slice(7) : "";
+          video.dataset.sbLabel =
+            (slotKey && IMAGE_SLOT_NAMES[slotKey]) ||
+            formatFriendlyLabel(effective.pathStr.split("."));
           video.dataset.sbKind = "image";
         }
         const nextVal = getValueAtPath(draft, video.dataset.sbPath || effective.pathStr);
@@ -795,7 +873,7 @@ export function SiteBuilderPreviewBridge() {
         const slot = slotHost.dataset.sbImageSlot;
         slotHost.dataset.sbPath = `images.${slot}`;
         slotHost.dataset.sbSection = "images";
-        slotHost.dataset.sbLabel = `Image · ${slot}`;
+        slotHost.dataset.sbLabel = IMAGE_SLOT_NAMES[slot] || `Media › ${slot}`;
         slotHost.dataset.sbKind = "image";
         return slotHost;
       }
@@ -832,7 +910,8 @@ export function SiteBuilderPreviewBridge() {
       badge.style.display = "block";
       const rect = target.getBoundingClientRect();
       const top = Math.max(8, rect.top - 26);
-      const left = Math.min(window.innerWidth - 220, Math.max(8, rect.left));
+      const badgeWidth = Math.min(340, Math.max(180, badge.offsetWidth || 220));
+      const left = Math.min(window.innerWidth - badgeWidth - 12, Math.max(8, rect.left));
       badge.style.top = `${top}px`;
       badge.style.left = `${left}px`;
     };

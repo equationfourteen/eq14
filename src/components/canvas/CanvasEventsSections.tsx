@@ -3,17 +3,27 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
+import { EQ14_EASE } from "@/lib/animations";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
-import { SlidingMedia } from "../ui/SlidingMedia";
+import { SlidingMedia, useSlidingMediaState } from "../ui/SlidingMedia";
 import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
 import { useSiteImages } from "@/components/providers/PublicContentProvider";
 
 export function CanvasEventsSections() {
   const siteImages = useSiteImages();
+  const reducedMotion = useReducedMotion();
+  const {
+    slides: retreatSlides,
+    activeIndex: retreatSlideIndex,
+    activeSlide: activeRetreatSlide,
+    setActiveIndex: setRetreatSlideIndex,
+  } = useSlidingMediaState(siteImages.canvasRetreat, 2600);
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
     corporateCanvasEventsData.portfolio[0].id
   );
@@ -111,18 +121,47 @@ export function CanvasEventsSections() {
                     <SlidingMedia
                       src={siteImages.canvasRetreat}
                       slot="canvasRetreat"
+                      activeIndex={retreatSlideIndex}
+                      onIndexChange={setRetreatSlideIndex}
                       alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover"
                     />
                   </ParallaxLayer>
                 </div>
-                <figcaption className="flex items-center justify-between gap-3 border-t border-[#142D3D]/8 bg-white px-4 py-3 text-[11px] text-[#435066] sm:px-5 sm:py-3.5 sm:text-xs">
-                  <span className="flex items-center gap-2 font-medium text-[#142D3D]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
-                    <span><RichText text={uiContent.canvasSections.retreatCaption} /></span>
-                  </span>
-                  <span className="text-[#58667B]"><RichText text={uiContent.canvasSections.retreatTag} /></span>
+                <figcaption
+                  data-sb-image-slot={
+                    retreatSlides.length > 1 ||
+                    Boolean(activeRetreatSlide?.title || activeRetreatSlide?.tag)
+                      ? "canvasRetreat"
+                      : undefined
+                  }
+                  className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[#142D3D]/8 bg-white px-4 py-3 text-[11px] text-[#435066] sm:px-5 sm:py-3.5 sm:text-xs"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={`${retreatSlideIndex}-${activeRetreatSlide?.title || "default"}-${activeRetreatSlide?.tag || "default"}`}
+                      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -5 }}
+                      transition={{ duration: 0.28, ease: EQ14_EASE.executive }}
+                      className="flex w-full items-center justify-between gap-3"
+                    >
+                      <span className="flex min-w-0 items-center gap-2 font-medium text-[#142D3D]">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5A66A]" />
+                        <span className="truncate">
+                          <RichText
+                            text={activeRetreatSlide?.title || uiContent.canvasSections.retreatCaption}
+                          />
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[#58667B]">
+                        <RichText
+                          text={activeRetreatSlide?.tag || uiContent.canvasSections.retreatTag}
+                        />
+                      </span>
+                    </motion.div>
+                  </AnimatePresence>
                 </figcaption>
               </figure>
             </div>

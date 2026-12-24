@@ -25,18 +25,47 @@ export function withSiteOverrides<T>(key: string, base: T): T {
   return mergeValue(base, overrides[key]);
 }
 
-export type SiteImageValue = string | string[];
+export interface SiteImageSlide {
+  url: string;
+  title?: string;
+  tag?: string;
+}
 
-/** Normalizes a single URL or array of URLs into a clean non-empty string list. */
-export function normalizeImageList(value: SiteImageValue | undefined | null): string[] {
+export type SiteImageEntry = string | SiteImageSlide;
+export type SiteImageValue = SiteImageEntry | SiteImageEntry[];
+
+/** Normalizes any single/multi image slot into clean slide objects with non-empty URLs. */
+export function normalizeImageSlides(value: SiteImageValue | undefined | null): SiteImageSlide[] {
+  const toSlide = (entry: unknown): SiteImageSlide | null => {
+    if (typeof entry === "string") {
+      const url = entry.trim();
+      return url ? { url } : null;
+    }
+    if (entry && typeof entry === "object" && !Array.isArray(entry)) {
+      const obj = entry as Record<string, unknown>;
+      const url = typeof obj.url === "string" ? obj.url.trim() : "";
+      if (!url) return null;
+      const title = typeof obj.title === "string" ? obj.title.trim() : "";
+      const tag = typeof obj.tag === "string" ? obj.tag.trim() : "";
+      return {
+        url,
+        ...(title ? { title } : {}),
+        ...(tag ? { tag } : {}),
+      };
+    }
+    return null;
+  };
+
   if (Array.isArray(value)) {
-    return value.map((item) => (typeof item === "string" ? item.trim() : "")).filter(Boolean);
+    return value.map(toSlide).filter((item): item is SiteImageSlide => item !== null);
   }
-  if (typeof value === "string") {
-    const trimmed = value.trim();
-    return trimmed ? [trimmed] : [];
-  }
-  return [];
+  const single = toSlide(value);
+  return single ? [single] : [];
+}
+
+/** Normalizes a single URL or array of slides into a clean non-empty URL list. */
+export function normalizeImageList(value: SiteImageValue | undefined | null): string[] {
+  return normalizeImageSlides(value).map((slide) => slide.url);
 }
 
 /** Returns the primary (first) asset URL from a single-or-multi image slot. */

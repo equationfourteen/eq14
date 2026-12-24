@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { corporateTrainingData, corporateTrainingExtendedData } from "@/data/divisions";
 import { EQ14_EASE } from "@/lib/animations";
@@ -10,7 +10,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
-import { SlidingMedia } from "../ui/SlidingMedia";
+import { SlidingMedia, useSlidingMediaState } from "../ui/SlidingMedia";
 import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
@@ -27,6 +27,11 @@ const SKILL_RINGS = [
 
 export function TrainingExperience() {
   const siteImages = useSiteImages();
+  const {
+    activeIndex: workshopSlideIndex,
+    activeSlide: activeWorkshopSlide,
+    setActiveIndex: setWorkshopSlideIndex,
+  } = useSlidingMediaState(siteImages.trainingWorkshop, 2600);
   const [activeTrackId, setActiveTrackId] = useState<string>(
     corporateTrainingExtendedData.tracks[0].id
   );
@@ -167,12 +172,14 @@ export function TrainingExperience() {
           </div>
 
           <div className="hidden lg:block lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
+            <figure className="relative overflow-hidden rounded-2xl border border-[#244F91]/15 bg-white shadow-[0_20px_48px_-24px_rgba(36,79,145,0.25)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <ParallaxLayer fill speed={44} scaleRange={[1.06, 1.01]}>
                   <SlidingMedia
                     src={siteImages.trainingWorkshop}
                     slot="trainingWorkshop"
+                    activeIndex={workshopSlideIndex}
+                    onIndexChange={setWorkshopSlideIndex}
                     alt="Corporate team collaborating during an EQ14 leadership workshop"
                     loading="lazy"
                     sizes="(min-width: 1024px) 50vw, 100vw"
@@ -180,7 +187,38 @@ export function TrainingExperience() {
                   />
                 </ParallaxLayer>
               </div>
-            </div>
+              {(activeWorkshopSlide?.title || activeWorkshopSlide?.tag) && (
+                <figcaption
+                  data-sb-image-slot="trainingWorkshop"
+                  className="flex min-h-[42px] items-center justify-between gap-3 border-t border-[#244F91]/10 bg-white px-5 py-3 text-xs text-[#435066]"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={`${workshopSlideIndex}-${activeWorkshopSlide.title || ""}-${activeWorkshopSlide.tag || ""}`}
+                      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -5 }}
+                      transition={{ duration: 0.28, ease: EQ14_EASE.executive }}
+                      className="flex w-full items-center justify-between gap-3"
+                    >
+                      <span className="flex min-w-0 items-center gap-2 font-medium text-[#202A39]">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFCA20]" />
+                        <span className="truncate">
+                          {activeWorkshopSlide.title ? (
+                            <RichText text={activeWorkshopSlide.title} />
+                          ) : null}
+                        </span>
+                      </span>
+                      {activeWorkshopSlide.tag && (
+                        <span className="shrink-0 text-[#58667B]">
+                          <RichText text={activeWorkshopSlide.tag} />
+                        </span>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </figcaption>
+              )}
+            </figure>
           </div>
         </div>
       </section>
