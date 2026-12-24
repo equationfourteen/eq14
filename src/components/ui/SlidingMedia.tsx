@@ -20,11 +20,11 @@ export interface ResolvedMediaSlide extends SiteImageSlide {
 export type ExposePhase = "focused" | "overview" | "hopping";
 
 /**
- * Shared auto-advance hook supporting both macOS Exposé tab-switcher
- * choreography (zoom out -> show open tabs -> hop to next -> zoom in)
- * and simple slide transitions.
+ * Shared auto-advance hook supporting macOS Mission Control / Exposé
+ * choreography (zoom out to show all open windows -> glide focus to next
+ * window -> expand selected window into full frame).
  */
-export function useSlidingMediaState(src: SiteImageValue, intervalMs = 2400) {
+export function useSlidingMediaState(src: SiteImageValue, intervalMs = 2600) {
   const reducedMotion = useReducedMotion();
   const slides = useMemo<ResolvedMediaSlide[]>(
     () =>
@@ -68,8 +68,8 @@ export function useSlidingMediaState(src: SiteImageValue, intervalMs = 2400) {
             setRawIndex((prev) => (prev + 1) % slides.length);
             setPhase("focused");
             scheduleCycle();
-          }, 540);
-        }, 440);
+          }, 680);
+        }, 520);
       }, intervalMs);
     };
 
@@ -128,9 +128,19 @@ interface SlidingMediaProps {
   controller?: SlidingMediaController;
 }
 
+function getExposeGridClass(count: number): string {
+  if (count <= 2) return "grid-cols-2 max-w-[360px]";
+  if (count === 3) return "grid-cols-3 max-w-[460px]";
+  if (count === 4) return "grid-cols-4";
+  if (count <= 6) return "grid-cols-3 max-w-[440px]";
+  if (count <= 8) return "grid-cols-4";
+  return "grid-cols-4 sm:grid-cols-5";
+}
+
 /**
  * Renders a responsive `<Image fill>` or, when 2+ slides are configured,
- * a macOS Exposé / Cmd+Tab window-switcher animation across open photos.
+ * a macOS Mission Control / Exposé switcher showing all open photo windows
+ * before expanding into the next slide.
  */
 export function SlidingMedia({
   src,
@@ -143,7 +153,7 @@ export function SlidingMedia({
   fetchPriority,
   loading,
   decoding,
-  intervalMs = 2400,
+  intervalMs = 2600,
   variant = "expose",
   showIndicators = true,
   interactiveIndicators = true,
@@ -255,49 +265,34 @@ export function SlidingMedia({
   }
 
   const isExposeActive = phase !== "focused" && !reducedMotion;
-
-  // Keep visible window strip centered around the highlighted tab when > 4 slides exist
-  const visibleWindowCount = Math.min(slides.length, 4);
-  const windowStart =
-    slides.length <= visibleWindowCount
-      ? 0
-      : Math.max(
-          0,
-          Math.min(
-            slides.length - visibleWindowCount,
-            highlightedIndex - Math.floor(visibleWindowCount / 2)
-          )
-        );
-  const visibleIndices = Array.from(
-    { length: visibleWindowCount },
-    (_, offset) => windowStart + offset
-  );
+  const highlightedSlide = slides[highlightedIndex];
+  const gridClass = getExposeGridClass(slides.length);
 
   return (
     <div
       data-sb-image-slot={slot}
       className={cn("relative h-full w-full overflow-hidden bg-[#0B1220]", wrapperClassName)}
     >
-      {/* Focused Full-Frame Image Layer (zooms back smoothly into Exposé) */}
+      {/* Focused Full-Frame Photo Layer (zooms smoothly out & back in like macOS Exposé) */}
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={`${safeIndex}-${activeSlide.resolvedUrl}`}
           initial={
             reducedMotion
               ? { opacity: 0 }
-              : { scale: 0.72, opacity: 0.55, borderRadius: 16 }
+              : { scale: 0.78, opacity: 0.5, borderRadius: 18 }
           }
           animate={
             isExposeActive
-              ? { scale: 0.84, opacity: 0.32, borderRadius: 14, filter: "blur(5px)" }
+              ? { scale: 0.86, opacity: 0.28, borderRadius: 16, filter: "blur(6px)" }
               : { scale: 1, opacity: 1, borderRadius: 0, filter: "blur(0px)" }
           }
           exit={
             reducedMotion
               ? { opacity: 0 }
-              : { scale: 0.8, opacity: 0, filter: "blur(4px)" }
+              : { scale: 0.82, opacity: 0, filter: "blur(4px)" }
           }
-          transition={{ duration: 0.42, ease: EQ14_EASE.executive }}
+          transition={{ duration: 0.54, ease: EQ14_EASE.executive }}
           className="absolute inset-0 overflow-hidden will-change-transform"
         >
           <Image
@@ -314,7 +309,7 @@ export function SlidingMedia({
         </motion.div>
       </AnimatePresence>
 
-      {/* macOS Exposé / Cmd+Tab Open-Tabs Switcher Overlay */}
+      {/* macOS Mission Control / Exposé All-Windows Grid Overlay */}
       <AnimatePresence>
         {isExposeActive && (
           <motion.div
@@ -322,27 +317,36 @@ export function SlidingMedia({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0B1220]/58 px-3 backdrop-blur-md sm:px-5"
+            transition={{ duration: 0.32, ease: EQ14_EASE.executive }}
+            className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0B1220]/62 px-2.5 py-2 backdrop-blur-md sm:px-4 sm:py-3"
           >
+            {/* Responsive Exposé Grid showing ALL open image windows */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.88, y: 10 }}
+              initial={{ opacity: 0, scale: 0.92, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: -6 }}
-              transition={{ duration: 0.34, ease: EQ14_EASE.executive }}
-              className="flex w-full max-w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/10 p-2.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:gap-3 sm:p-3.5"
+              exit={{ opacity: 0, scale: 0.95, y: -4 }}
+              transition={{ duration: 0.36, ease: EQ14_EASE.executive }}
+              className={cn(
+                "grid w-full gap-1.5 rounded-2xl border border-white/15 bg-white/[0.08] p-2 shadow-[0_24px_54px_-18px_rgba(0,0,0,0.68)] backdrop-blur-xl sm:gap-2.5 sm:p-3",
+                gridClass
+              )}
             >
-              {visibleIndices.map((slideIdx) => {
-                const slide = slides[slideIdx];
+              {slides.map((slide, slideIdx) => {
                 const isSelected = slideIdx === highlightedIndex;
                 return (
                   <motion.div
                     key={`${slideIdx}-${slide.resolvedUrl}`}
+                    initial={{ opacity: 0, scale: 0.84, y: 8 }}
                     animate={{
-                      scale: isSelected ? 1.07 : 0.93,
-                      opacity: isSelected ? 1 : 0.68,
+                      opacity: isSelected ? 1 : 0.76,
+                      scale: isSelected ? 1.05 : 0.96,
+                      y: 0,
                     }}
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    transition={{
+                      opacity: { duration: 0.28, delay: Math.min(slideIdx * 0.028, 0.22) },
+                      y: { duration: 0.32, delay: Math.min(slideIdx * 0.028, 0.22), ease: EQ14_EASE.executive },
+                      scale: { type: "spring", stiffness: 310, damping: 24 },
+                    }}
                     onClick={
                       interactiveIndicators
                         ? (event) => {
@@ -353,44 +357,56 @@ export function SlidingMedia({
                         : undefined
                     }
                     className={cn(
-                      "relative flex-1 min-w-0 max-w-[118px] overflow-hidden rounded-xl bg-white shadow-lg",
+                      "group/tab relative overflow-hidden rounded-lg bg-white shadow-md transition-shadow sm:rounded-xl",
+                      isSelected ? "z-30 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)]" : "z-10 hover:opacity-100",
                       interactiveIndicators && "cursor-pointer"
                     )}
                   >
-                    {/* Active macOS Switcher Ring gliding between tabs */}
+                    {/* Smoothly gliding macOS Switcher Focus Frame */}
                     {isSelected && (
                       <motion.div
                         layoutId={`expose-ring-${instanceId}`}
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="pointer-events-none absolute inset-0 z-20 rounded-xl ring-2 ring-[#FFCA20] ring-inset shadow-[0_0_20px_rgba(255,202,32,0.45)]"
+                        transition={{ type: "spring", stiffness: 270, damping: 25 }}
+                        className="pointer-events-none absolute inset-0 z-20 rounded-lg ring-2 ring-[#FFCA20] ring-inset shadow-[0_0_18px_rgba(255,202,32,0.45)] sm:rounded-xl"
                       />
                     )}
 
-                    {/* Mini macOS window chrome top strip */}
-                    <div className="flex items-center justify-between border-b border-[#101B33]/10 bg-[#F7F9FC] px-1.5 py-1">
+                    {/* Mini macOS Window Header */}
+                    <div className="flex items-center justify-between border-b border-[#101B33]/10 bg-[#F7F9FC] px-1.5 py-0.5 sm:py-1">
                       <span aria-hidden="true" className="flex items-center gap-0.5">
-                        <i className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]" />
-                        <i className="h-1.5 w-1.5 rounded-full bg-[#FEBC2E]" />
-                        <i className="h-1.5 w-1.5 rounded-full bg-[#28C840]" />
+                        <i className="h-1 w-1 rounded-full bg-[#FF5F57] sm:h-1.5 sm:w-1.5" />
+                        <i className="h-1 w-1 rounded-full bg-[#FEBC2E] sm:h-1.5 sm:w-1.5" />
+                        <i className="h-1 w-1 rounded-full bg-[#28C840] sm:h-1.5 sm:w-1.5" />
                       </span>
-                      <span className="font-mono text-[8.5px] font-bold text-[#435066]">
+                      <span
+                        className={cn(
+                          "font-mono text-[8px] font-bold sm:text-[8.5px]",
+                          isSelected ? "text-[#142D3D]" : "text-[#58667B]"
+                        )}
+                      >
                         {String(slideIdx + 1).padStart(2, "0")}
                       </span>
                     </div>
 
-                    {/* Mini Photo Thumbnail */}
+                    {/* Mini Window Thumbnail */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#101B33]/10">
                       <Image
                         src={slide.resolvedUrl}
                         alt={slide.title || `${alt} preview ${slideIdx + 1}`}
                         fill
-                        sizes="120px"
+                        sizes="140px"
                         className="object-cover"
                       />
                     </div>
 
+                    {/* Window Title (shown cleanly on sm+, compact on desktop) */}
                     {slide.title && (
-                      <div className="truncate bg-white px-1.5 py-1 text-center text-[9px] font-semibold text-[#101B33]">
+                      <div
+                        className={cn(
+                          "hidden truncate bg-white px-1.5 py-0.5 text-center text-[8.5px] font-semibold sm:block sm:py-1",
+                          isSelected ? "text-[#101B33]" : "text-[#435066]"
+                        )}
+                      >
                         {slide.title}
                       </div>
                     )}
@@ -399,14 +415,26 @@ export function SlidingMedia({
               })}
             </motion.div>
 
-            {/* Subtle macOS Switcher Hint Pill */}
-            <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0B1220]/70 px-2.5 py-0.5 text-[10px] font-medium text-white/85">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFCA20]" />
-              <span className="max-w-[200px] truncate">
-                {slides[highlightedIndex]?.title ||
-                  `Tab ${String(highlightedIndex + 1).padStart(2, "0")} of ${String(slides.length).padStart(2, "0")}`}
+            {/* Active Window Switcher HUD Bar */}
+            <motion.div
+              key={`hud-${highlightedIndex}`}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: EQ14_EASE.executive }}
+              className="mt-2 flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1220]/78 px-2.5 py-1 text-[10px] font-medium text-white/90 shadow-md backdrop-blur-md sm:mt-2.5 sm:px-3"
+            >
+              <span className="rounded bg-white/12 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white/75">
+                ⌘ Tab
               </span>
-            </div>
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFCA20]" />
+              <span className="max-w-[160px] truncate sm:max-w-[220px]">
+                {highlightedSlide?.title || `Window ${String(highlightedIndex + 1).padStart(2, "0")}`}
+              </span>
+              <span className="font-mono text-[9px] text-white/55">
+                {String(highlightedIndex + 1).padStart(2, "0")}/
+                {String(slides.length).padStart(2, "0")}
+              </span>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
