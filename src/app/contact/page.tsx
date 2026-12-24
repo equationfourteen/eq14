@@ -62,7 +62,7 @@ export default function ContactPage() {
     <>
       <FormAsideMedia
         fill
-        className="my-5 hidden min-h-[340px] w-full flex-1 lg:block"
+        className="my-5 hidden min-h-[340px] w-full flex-1 lg:flex"
       />
 
       <div className="space-y-4">

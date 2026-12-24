@@ -50,7 +50,9 @@ export function FormAsideMedia({
       className={`overflow-hidden rounded-2xl border border-[#101B33]/10 bg-white shadow-[0_22px_55px_-32px_rgba(16,27,51,0.55)] ${fill ? "relative flex flex-col" : ""} ${className ?? ""}`}
     >
       {fill ? (
-        <div className="relative min-h-0 flex-1 overflow-hidden">
+        <div
+          className={`relative w-full overflow-hidden ${hasCaption ? "min-h-0 flex-1" : "h-full min-h-[340px] flex-1"}`}
+        >
           <ParallaxLayer fill speed={38} scaleRange={[1.05, 1.01]}>
             <SlidingMedia
               src={rawSrc}
