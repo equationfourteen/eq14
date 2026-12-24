@@ -27,11 +27,11 @@ const SKILL_RINGS = [
 
 export function TrainingExperience() {
   const siteImages = useSiteImages();
+  const workshopMedia = useSlidingMediaState(siteImages.trainingWorkshop, 2400);
   const {
     activeIndex: workshopSlideIndex,
     activeSlide: activeWorkshopSlide,
-    setActiveIndex: setWorkshopSlideIndex,
-  } = useSlidingMediaState(siteImages.trainingWorkshop, 2600);
+  } = workshopMedia;
   const [activeTrackId, setActiveTrackId] = useState<string>(
     corporateTrainingExtendedData.tracks[0].id
   );
@@ -63,6 +63,7 @@ export function TrainingExperience() {
               fetchPriority="high"
               decoding="sync"
               sizes="100vw"
+              variant="slide"
               showIndicators={false}
               className="object-cover object-[55%_center]"
             />
@@ -178,8 +179,7 @@ export function TrainingExperience() {
                   <SlidingMedia
                     src={siteImages.trainingWorkshop}
                     slot="trainingWorkshop"
-                    activeIndex={workshopSlideIndex}
-                    onIndexChange={setWorkshopSlideIndex}
+                    controller={workshopMedia}
                     alt="Corporate team collaborating during an EQ14 leadership workshop"
                     loading="lazy"
                     sizes="(min-width: 1024px) 50vw, 100vw"

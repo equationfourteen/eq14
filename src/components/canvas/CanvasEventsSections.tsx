@@ -18,12 +18,12 @@ import { useSiteImages } from "@/components/providers/PublicContentProvider";
 export function CanvasEventsSections() {
   const siteImages = useSiteImages();
   const reducedMotion = useReducedMotion();
+  const retreatMedia = useSlidingMediaState(siteImages.canvasRetreat, 2400);
   const {
     slides: retreatSlides,
     activeIndex: retreatSlideIndex,
     activeSlide: activeRetreatSlide,
-    setActiveIndex: setRetreatSlideIndex,
-  } = useSlidingMediaState(siteImages.canvasRetreat, 2600);
+  } = retreatMedia;
   const [activePortfolioId, setActivePortfolioId] = useState<string>(
     corporateCanvasEventsData.portfolio[0].id
   );
@@ -162,8 +162,7 @@ export function CanvasEventsSections() {
                       <SlidingMedia
                         src={siteImages.canvasRetreat}
                         slot="canvasRetreat"
-                        activeIndex={retreatSlideIndex}
-                        onIndexChange={setRetreatSlideIndex}
+                        controller={retreatMedia}
                         alt="Sunlit coastal architectural retreat courtyard and executive planning pavilion"
                         sizes="(min-width: 1024px) 50vw, 100vw"
                         className="object-cover"

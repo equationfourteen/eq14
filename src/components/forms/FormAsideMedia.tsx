@@ -32,7 +32,8 @@ export function FormAsideMedia({
   const isEvent = intent === "event";
   const slot = isEvent ? "contactEventImage" : "contactTrainingImage";
   const rawSrc = isEvent ? siteImages.contactEventImage : siteImages.contactTrainingImage;
-  const { slides, activeIndex, activeSlide, setActiveIndex } = useSlidingMediaState(rawSrc, 2600);
+  const asideMedia = useSlidingMediaState(rawSrc, 2400);
+  const { slides, activeIndex, activeSlide } = asideMedia;
 
   // Show poster image on Training (industry) and Event forms; hide on Resource application
   if (intent === "resource") return null;
@@ -54,8 +55,7 @@ export function FormAsideMedia({
             <SlidingMedia
               src={rawSrc}
               slot={slot}
-              activeIndex={activeIndex}
-              onIndexChange={setActiveIndex}
+              controller={asideMedia}
               alt={alt}
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
               className={imgClassName ?? "object-cover object-[50%_46%]"}
@@ -67,8 +67,7 @@ export function FormAsideMedia({
           <SlidingMedia
             src={rawSrc}
             slot={slot}
-            activeIndex={activeIndex}
-            onIndexChange={setActiveIndex}
+            controller={asideMedia}
             alt={alt}
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 80vw, 100vw"
             className="object-cover"

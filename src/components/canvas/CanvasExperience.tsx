@@ -27,6 +27,7 @@ export function CanvasExperience() {
               fetchPriority="high"
               decoding="sync"
               sizes="100vw"
+              variant="slide"
               showIndicators={false}
               className="object-cover object-center sm:object-[60%_center]"
             />
