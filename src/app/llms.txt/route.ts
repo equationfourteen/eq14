@@ -14,7 +14,7 @@ const FALLBACK_LLMS_TXT = `# ${siteConfig.name}
 `;
 
 export async function GET() {
-  const liveSeo = await fetchLiveSeoConfig();
+  const liveSeo = await fetchLiveSeoConfig(true);
   const body =
     typeof liveSeo?.geo?.llmsTxt === "string" && liveSeo.geo.llmsTxt.trim().length > 20
       ? `${liveSeo.geo.llmsTxt.trimEnd()}\n`

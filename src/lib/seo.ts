@@ -64,12 +64,15 @@ export function resolveServerApiOrigin(): string | null {
   return null;
 }
 
-export async function fetchLiveSeoConfig(): Promise<SeoOverridesShape | null> {
+export async function fetchLiveSeoConfig(noStore = false): Promise<SeoOverridesShape | null> {
   const origin = resolveServerApiOrigin();
   if (!origin) return null;
   try {
-    const res = await fetch(`${origin}/api/public/seo-export?ts=${Date.now()}`, {
-      cache: "no-store",
+    const fetchUrl = noStore
+      ? `${origin}/api/public/seo-export?ts=${Date.now()}`
+      : `${origin}/api/public/seo-export`;
+    const res = await fetch(fetchUrl, {
+      ...(noStore ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(4000),
     });
@@ -318,6 +321,7 @@ export interface WebPageSchemaInput {
   description: string;
   type?: "WebPage" | "ContactPage";
   hasBreadcrumb?: boolean;
+  keywords?: string[];
 }
 
 export function buildWebPageSchema({
@@ -326,6 +330,7 @@ export function buildWebPageSchema({
   description,
   type = "WebPage",
   hasBreadcrumb = false,
+  keywords,
 }: WebPageSchemaInput) {
   const url = absoluteUrl(path);
   return {
@@ -337,7 +342,52 @@ export function buildWebPageSchema({
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORGANIZATION_ID },
     inLanguage: "en",
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
     ...(hasBreadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+  };
+}
+
+export interface DynamicPageSchemaGraphInput extends WebPageSchemaInput {
+  extraNodes?: Record<string, unknown>[];
+}
+
+export async function buildDynamicPageSchemaGraph({
+  path,
+  name,
+  description,
+  type = "WebPage",
+  hasBreadcrumb = false,
+  keywords,
+  extraNodes = [],
+}: DynamicPageSchemaGraphInput) {
+  const liveSeo = await fetchLiveSeoConfig();
+  const source = liveSeo ?? seoOverrides;
+  const canonicalPath = normalizeTrailingSlashPath(path);
+  const overridePage = (source.pages ?? []).find(
+    (p) => normalizeTrailingSlashPath(p.path) === canonicalPath
+  );
+
+  const effectiveName = overridePage?.title?.trim() || name;
+  const effectiveDescription = overridePage?.description?.trim() || description;
+  const activeOverrideKeywords = (overridePage?.keywords ?? [])
+    .filter((k) => k.status !== "paused" && k.keyword?.trim())
+    .map((k) => k.keyword.trim());
+  const effectiveKeywords =
+    activeOverrideKeywords.length > 0 ? activeOverrideKeywords : keywords;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildWebPageSchema({
+        path,
+        name: effectiveName,
+        description: effectiveDescription,
+        type,
+        hasBreadcrumb,
+        keywords: effectiveKeywords,
+      }),
+      ...extraNodes,
+    ],
   };
 }
 

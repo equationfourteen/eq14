@@ -8,10 +8,12 @@ import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { siteConfig } from "@/data/siteConfig";
 import {
   buildDynamicPageMetadata,
-  buildWebPageSchema,
+  buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
+
+export const revalidate = 60;
 
 const PAGE_TITLE = "EQ14 | Empower. Evolve. Execute.";
 const PAGE_DESCRIPTION = siteConfig.brandStatement.endsWith(".")
@@ -28,18 +30,13 @@ export function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const homeSchemaGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    buildWebPageSchema({
-      path: "/",
-      name: PAGE_TITLE,
-      description: PAGE_DESCRIPTION,
-    }),
-  ],
-};
+export default async function HomePage() {
+  const homeSchemaGraph = await buildDynamicPageSchemaGraph({
+    path: "/",
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  });
 
-export default function HomePage() {
   return (
     <>
       <script

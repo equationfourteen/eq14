@@ -20,7 +20,7 @@ const DEFAULT_ROUTES: Array<{ path: string; changeFrequency: ChangeFreq; priorit
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const liveSeo = await fetchLiveSeoConfig();
+  const liveSeo = await fetchLiveSeoConfig(true);
   const overridePages =
     liveSeo?.pages ??
     (

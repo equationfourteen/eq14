@@ -8,11 +8,13 @@ import { SectionBackdrop } from "@/components/sections/SectionBackdrop";
 import {
   buildBreadcrumbSchema,
   buildDynamicPageMetadata,
-  buildWebPageSchema,
+  buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
 import { stripColorTokens } from "@/lib/richText";
+
+export const revalidate = 60;
 
 const PAGE_DESCRIPTION =
   "Connect with EQ14 Corporate Training or EQ14 Corporate Canvas for workforce programs, corporate events, leadership retreats, strategic workshops, or resource person applications.";
@@ -26,24 +28,20 @@ export function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const contactSchemaGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    buildWebPageSchema({
-      path: "/contact/",
-      name: "Contact EQ14",
-      description: PAGE_DESCRIPTION,
-      type: "ContactPage",
-      hasBreadcrumb: true,
-    }),
-    buildBreadcrumbSchema("/contact/", [
-      { name: "Home", path: "/" },
-      { name: stripColorTokens(uiContent.contactPage.breadcrumbLabel), path: "/contact/" },
-    ]),
-  ],
-};
-
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contactSchemaGraph = await buildDynamicPageSchemaGraph({
+    path: "/contact/",
+    name: "Contact EQ14",
+    description: PAGE_DESCRIPTION,
+    type: "ContactPage",
+    hasBreadcrumb: true,
+    extraNodes: [
+      buildBreadcrumbSchema("/contact/", [
+        { name: "Home", path: "/" },
+        { name: stripColorTokens(uiContent.contactPage.breadcrumbLabel), path: "/contact/" },
+      ]),
+    ],
+  });
   const inquiryIntro = <ContactLiveIntro />;
 
   const inquiryDetails = (

@@ -5,10 +5,12 @@ import { CookiePreferenceControl } from "@/components/layout/CookiePreferenceCon
 import {
   buildBreadcrumbSchema,
   buildDynamicPageMetadata,
-  buildWebPageSchema,
+  buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
+
+export const revalidate = 60;
 
 const PAGE_DESCRIPTION =
   "How EQ14 uses browser storage, session identifiers, and diagnostic telemetry across www.equation14.com.";
@@ -22,23 +24,20 @@ export function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const cookiesSchemaGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    buildWebPageSchema({
-      path: "/cookies/",
-      name: "Cookie & Tracking Notice",
-      description: PAGE_DESCRIPTION,
-      hasBreadcrumb: true,
-    }),
-    buildBreadcrumbSchema("/cookies/", [
-      { name: "Home", path: "/" },
-      { name: "Cookie & Tracking Notice", path: "/cookies/" },
-    ]),
-  ],
-};
+export default async function CookiesPage() {
+  const cookiesSchemaGraph = await buildDynamicPageSchemaGraph({
+    path: "/cookies/",
+    name: "Cookie & Tracking Notice",
+    description: PAGE_DESCRIPTION,
+    hasBreadcrumb: true,
+    extraNodes: [
+      buildBreadcrumbSchema("/cookies/", [
+        { name: "Home", path: "/" },
+        { name: "Cookie & Tracking Notice", path: "/cookies/" },
+      ]),
+    ],
+  });
 
-export default function CookiesPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32">
       <script

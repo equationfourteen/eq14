@@ -68,20 +68,39 @@ export function SeoRuntimeSync() {
       }
       scriptEl.textContent = serializeJsonLd({
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://equation14.com/#organization-live",
-        name: org.name,
-        legalName: org.legalName,
-        slogan: org.slogan,
-        description: org.description,
-        email: org.email,
-        telephone: org.phone,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: org.streetAddress,
-          addressLocality: org.addressLocality,
-          addressCountry: org.addressCountry,
-        },
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.equation14.com/#organization-live",
+            name: org.name,
+            legalName: org.legalName,
+            slogan: org.slogan,
+            description: org.description,
+            email: org.email,
+            telephone: org.phone,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: org.streetAddress,
+              addressLocality: org.addressLocality,
+              addressCountry: org.addressCountry,
+            },
+          },
+          ...(pageRule
+            ? [
+                {
+                  "@type": "WebPage",
+                  "@id": `https://www.equation14.com${cleanPath}#webpage-live`,
+                  url: `https://www.equation14.com${cleanPath}`,
+                  name: pageRule.title,
+                  description: pageRule.description,
+                  keywords: (pageRule.keywords || [])
+                    .filter((k) => k.status !== "paused" && k.keyword.trim())
+                    .map((k) => k.keyword.trim())
+                    .join(", "),
+                },
+              ]
+            : []),
+        ],
       });
     }
   }, [pathname, seoConfig, isLiveSynced]);

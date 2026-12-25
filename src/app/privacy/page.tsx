@@ -4,10 +4,12 @@ import { siteConfig } from "@/data/siteConfig";
 import {
   buildBreadcrumbSchema,
   buildDynamicPageMetadata,
-  buildWebPageSchema,
+  buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
+
+export const revalidate = 60;
 
 const PAGE_DESCRIPTION =
   "EQ14 Privacy Policy governing operational logs, inquiry records, database security, and Digital Personal Data Protection (DPDP) Act compliance.";
@@ -21,23 +23,20 @@ export function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const privacySchemaGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    buildWebPageSchema({
-      path: "/privacy/",
-      name: "Privacy Policy",
-      description: PAGE_DESCRIPTION,
-      hasBreadcrumb: true,
-    }),
-    buildBreadcrumbSchema("/privacy/", [
-      { name: "Home", path: "/" },
-      { name: "Privacy Policy", path: "/privacy/" },
-    ]),
-  ],
-};
+export default async function PrivacyPolicyPage() {
+  const privacySchemaGraph = await buildDynamicPageSchemaGraph({
+    path: "/privacy/",
+    name: "Privacy Policy",
+    description: PAGE_DESCRIPTION,
+    hasBreadcrumb: true,
+    extraNodes: [
+      buildBreadcrumbSchema("/privacy/", [
+        { name: "Home", path: "/" },
+        { name: "Privacy Policy", path: "/privacy/" },
+      ]),
+    ],
+  });
 
-export default function PrivacyPolicyPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32">
       <script

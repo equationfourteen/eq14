@@ -21,7 +21,7 @@ const DEFAULT_AI_CRAWLERS = [
 ].map((userAgent) => ({ userAgent, allow: true }));
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  const liveSeo = await fetchLiveSeoConfig();
+  const liveSeo = await fetchLiveSeoConfig(true);
   const overrideBots =
     liveSeo?.geo?.aiCrawlers ??
     (
