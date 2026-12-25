@@ -14,7 +14,6 @@ import {
   Newspaper,
   Search,
   Sparkles,
-  User,
   X,
 } from "lucide-react";
 import {
@@ -265,20 +264,6 @@ export function DocsExperience() {
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const docsByCategory = useMemo(() => {
-    const grouped: Record<PublicDocsCategory, PublicDocsItem[]> = {
-      Article: [],
-      Blog: [],
-      News: [],
-      Achievement: [],
-      Update: [],
-    };
-    for (const item of docs) {
-      if (grouped[item.category]) grouped[item.category].push(item);
-    }
-    return grouped;
-  }, [docs]);
-
   const filteredDocs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return docs.filter((item) => {
@@ -317,36 +302,15 @@ export function DocsExperience() {
             type="button"
             onClick={() => selectOverview(false)}
             className={cn(
-              "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left transition-colors",
+              "flex w-full cursor-pointer items-center rounded-lg px-2.5 py-2 text-left transition-colors",
               !selectedDoc && activeCategory === "All" && !onlyFeatured
                 ? "border-l-2 border-[#244F91] bg-[#244F91]/8 font-semibold text-[#101B33]"
                 : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
             )}
           >
             <span>All Posts</span>
-            {docs.length > 0 && (
-              <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#66748A]">
-                {docs.length}
-              </span>
-            )}
           </button>
         </li>
-        {docs.some((d) => d.featured) && (
-          <li>
-            <button
-              type="button"
-              onClick={() => selectOverview(true)}
-              className={cn(
-                "flex w-full cursor-pointer items-center rounded-lg px-2.5 py-2 text-left transition-colors",
-                !selectedDoc && onlyFeatured
-                  ? "border-l-2 border-[#244F91] bg-[#244F91]/8 font-semibold text-[#101B33]"
-                  : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
-              )}
-            >
-              Featured
-            </button>
-          </li>
-        )}
       </ul>
 
       <div>
@@ -356,7 +320,6 @@ export function DocsExperience() {
         <ul className="mt-2 space-y-0.5">
           {CATEGORIES.map((category) => {
             const meta = CATEGORY_META[category];
-            const items = docsByCategory[category];
             const isCatActive = !selectedDoc && activeCategory === category;
 
             return (
@@ -365,43 +328,14 @@ export function DocsExperience() {
                   type="button"
                   onClick={() => selectCategory(category)}
                   className={cn(
-                    "flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left transition-colors",
+                    "flex w-full cursor-pointer items-center rounded-lg px-2.5 py-2 text-left transition-colors",
                     isCatActive
                       ? "border-l-2 border-[#244F91] bg-[#244F91]/8 font-semibold text-[#101B33]"
                       : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
                   )}
                 >
                   <span>{meta.plural}</span>
-                  {items.length > 0 && (
-                    <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#66748A]">
-                      {items.length}
-                    </span>
-                  )}
                 </button>
-
-                {items.length > 0 && (
-                  <ul className="mt-1 mb-2 space-y-0.5 border-l border-[#101B33]/10 pl-2">
-                    {items.map((item) => {
-                      const active = selectedDoc?.id === item.id;
-                      return (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => openDoc(item)}
-                            className={cn(
-                              "line-clamp-2 w-full cursor-pointer rounded-md px-2 py-1.5 text-left text-[12.5px] leading-snug transition-colors",
-                              active
-                                ? "bg-[#244F91]/10 font-semibold text-[#244F91]"
-                                : "text-[#435066] hover:bg-[#101B33]/5 hover:text-[#101B33]"
-                            )}
-                          >
-                            {item.title}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
               </li>
             );
           })}
@@ -545,10 +479,6 @@ export function DocsExperience() {
               </h1>
 
               <div className="mt-4 flex flex-wrap items-center gap-4 border-b border-[#101B33]/10 pb-5 text-xs text-[#66748A]">
-                <span className="inline-flex items-center gap-1.5">
-                  <User className="h-3.5 w-3.5" aria-hidden="true" />
-                  {selectedDoc.author}
-                </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   {formatDisplayDate(selectedDoc.publishedDate)}

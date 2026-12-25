@@ -226,9 +226,9 @@ export function TrainingExperience() {
                         transition={{ duration: 0.28, ease: EQ14_EASE.executive }}
                         className="flex w-full items-center justify-between gap-3"
                       >
-                        <span className="flex min-w-0 items-center gap-2 font-medium text-[#202A39]">
+                        <span className="flex min-w-0 items-center gap-2 font-medium leading-snug text-[#202A39]">
                           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFCA20]" />
-                          <span className="truncate">
+                          <span>
                             {activeWorkshopSlide.title ? (
                               <RichText text={activeWorkshopSlide.title} />
                             ) : null}
