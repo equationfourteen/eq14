@@ -15,7 +15,7 @@ import { LiveContentApplier } from "@/components/providers/LiveContentApplier";
 import { SeoRuntimeSync } from "@/components/seo/SeoRuntimeSync";
 import { siteConfig } from "@/data/siteConfig";
 import {
-  buildRootSchemaGraph,
+  buildDynamicRootSchemaGraph,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
@@ -99,13 +99,12 @@ export const metadata: Metadata = {
   },
 };
 
-const rootSchemaGraph = buildRootSchemaGraph();
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const rootSchemaGraph = await buildDynamicRootSchemaGraph();
   return (
     <html
       lang="en"
@@ -116,10 +115,15 @@ export default function RootLayout({
         className="flex min-h-full flex-col bg-[#F4F6F9] text-[#202A39]"
         suppressHydrationWarning
       >
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-3V20G0TXMF"
+          strategy="beforeInteractive"
+        />
         <Script id="google-tag-init" strategy="beforeInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+gtag('config', 'G-3V20G0TXMF');`}
         </Script>
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-NMQ45S3V"

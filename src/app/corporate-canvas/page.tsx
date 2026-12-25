@@ -7,8 +7,8 @@ import {
 } from "@/data/divisions";
 import {
   buildBreadcrumbSchema,
+  buildDynamicPageMetadata,
   buildItemListSchema,
-  buildPageMetadata,
   buildServiceSchema,
   buildWebPageSchema,
   CANVAS_OG_IMAGE,
@@ -18,21 +18,23 @@ import {
 const PAGE_DESCRIPTION =
   "Conceptualising Experiences. Creating Connections. Delivering Impact. Corporate conferences, leadership and destination retreats, brand experiences, and the 5-stage Idea to Execute framework.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "EQ14 Corporate Canvas",
-  description: PAGE_DESCRIPTION,
-  path: "/corporate-canvas/",
-  image: CANVAS_OG_IMAGE,
-  keywords: [
-    "EQ14 Corporate Canvas",
-    "Corporate Conferences and Summits",
-    "Leadership Retreats",
-    "Destination Retreats",
-    "Business Model Canvas",
-    "AI Transformation Canvas",
-    "Idea to Execute",
-  ],
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildDynamicPageMetadata({
+    title: "EQ14 Corporate Canvas",
+    description: PAGE_DESCRIPTION,
+    path: "/corporate-canvas/",
+    image: CANVAS_OG_IMAGE,
+    keywords: [
+      "EQ14 Corporate Canvas",
+      "Corporate Conferences and Summits",
+      "Leadership Retreats",
+      "Destination Retreats",
+      "Business Model Canvas",
+      "AI Transformation Canvas",
+      "Idea to Execute",
+    ],
+  });
+}
 
 const canvasSchemaGraph = {
   "@context": "https://schema.org",

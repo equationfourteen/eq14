@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { CookiePreferenceControl } from "@/components/layout/CookiePreferenceControl";
 import {
   buildBreadcrumbSchema,
-  buildPageMetadata,
+  buildDynamicPageMetadata,
   buildWebPageSchema,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
@@ -13,12 +13,14 @@ import {
 const PAGE_DESCRIPTION =
   "How EQ14 uses browser storage, session identifiers, and diagnostic telemetry across www.equation14.com.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Cookie & Tracking Notice",
-  description: PAGE_DESCRIPTION,
-  path: "/cookies/",
-  image: DEFAULT_OG_IMAGE,
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildDynamicPageMetadata({
+    title: "Cookie & Tracking Notice",
+    description: PAGE_DESCRIPTION,
+    path: "/cookies/",
+    image: DEFAULT_OG_IMAGE,
+  });
+}
 
 const cookiesSchemaGraph = {
   "@context": "https://schema.org",

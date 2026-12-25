@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import seoOverridesJson from "@/data/seo-overrides.json";
+import { fetchLiveSeoConfig } from "@/lib/seo";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-const SITEMAP_LAST_MODIFIED = "2026-12-16T00:00:00.000Z";
+const SITEMAP_LAST_MODIFIED = new Date().toISOString();
 
 type ChangeFreq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 
@@ -18,17 +19,20 @@ const DEFAULT_ROUTES: Array<{ path: string; changeFrequency: ChangeFreq; priorit
   { path: "/cookies", changeFrequency: "monthly", priority: 0.3 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const overridePages = (
-    seoOverridesJson as {
-      pages?: Array<{
-        path: string;
-        indexable?: boolean;
-        changeFrequency?: ChangeFreq;
-        priority?: number;
-      }>;
-    }
-  )?.pages;
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const liveSeo = await fetchLiveSeoConfig();
+  const overridePages =
+    liveSeo?.pages ??
+    (
+      seoOverridesJson as {
+        pages?: Array<{
+          path: string;
+          indexable?: boolean;
+          changeFrequency?: ChangeFreq;
+          priority?: number;
+        }>;
+      }
+    )?.pages;
 
   if (Array.isArray(overridePages) && overridePages.length > 0) {
     return overridePages
@@ -37,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const cleanPath = p.path === "/" ? "/" : p.path.endsWith("/") ? p.path : `${p.path}/`;
         return {
           url: `${siteConfig.url}${cleanPath}`,
-          lastModified: SITEMAP_LAST_MODIFIED,
+          lastModified: new Date(),
           changeFrequency: p.changeFrequency || "monthly",
           priority: Number(p.priority ?? 0.7),
         };

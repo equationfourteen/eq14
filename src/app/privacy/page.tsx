@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import {
   buildBreadcrumbSchema,
-  buildPageMetadata,
+  buildDynamicPageMetadata,
   buildWebPageSchema,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
@@ -12,12 +12,14 @@ import {
 const PAGE_DESCRIPTION =
   "EQ14 Privacy Policy governing operational logs, inquiry records, database security, and Digital Personal Data Protection (DPDP) Act compliance.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy",
-  description: PAGE_DESCRIPTION,
-  path: "/privacy/",
-  image: DEFAULT_OG_IMAGE,
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildDynamicPageMetadata({
+    title: "Privacy Policy",
+    description: PAGE_DESCRIPTION,
+    path: "/privacy/",
+    image: DEFAULT_OG_IMAGE,
+  });
+}
 
 const privacySchemaGraph = {
   "@context": "https://schema.org",

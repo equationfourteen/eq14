@@ -4,17 +4,30 @@ const CONSENT_EVENT = "eq14:privacy-consent";
 
 export type PrivacyChoice = "unset" | "accepted" | "essential";
 
+const PRODUCTION_API_ORIGIN = "https://eq14-backend.onrender.com";
+
 export function resolvePublicApiOrigin(): string | null {
   const explicit = process.env.NEXT_PUBLIC_PUBLIC_API_URL?.trim();
   if (explicit) return explicit.replace(/\/+$/, "");
 
   const webhook = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL?.trim();
-  if (!webhook) return null;
-  try {
-    return new URL(webhook).origin;
-  } catch {
-    return null;
+  if (webhook) {
+    try {
+      return new URL(webhook).origin;
+    } catch {
+      // Fall through to production default
+    }
   }
+
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return PRODUCTION_API_ORIGIN;
+  }
+
+  return null;
 }
 
 export function getOrCreateVisitorSessionId(): string {

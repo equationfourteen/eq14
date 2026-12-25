@@ -7,8 +7,8 @@ import {
 } from "@/data/divisions";
 import {
   buildBreadcrumbSchema,
+  buildDynamicPageMetadata,
   buildItemListSchema,
-  buildPageMetadata,
   buildServiceSchema,
   buildWebPageSchema,
   serializeJsonLd,
@@ -18,19 +18,21 @@ import {
 const PAGE_DESCRIPTION =
   "Develop People. Build Potential. Drive Performance. Transform workplace capabilities through EQ14 Corporate Training—16 specialized programs, CXO ETHOS and Workforce Development tracks, and our 5-stage engagement methodology.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "EQ14 Corporate Training",
-  description: PAGE_DESCRIPTION,
-  path: "/corporate-training/",
-  image: TRAINING_OG_IMAGE,
-  keywords: [
-    "EQ14 Corporate Training",
-    "Corporate Leadership Development",
-    "CXO ETHOS",
-    "Corporate & Workforce Development",
-    "AI and Digital Skills Training",
-  ],
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildDynamicPageMetadata({
+    title: "EQ14 Corporate Training",
+    description: PAGE_DESCRIPTION,
+    path: "/corporate-training/",
+    image: TRAINING_OG_IMAGE,
+    keywords: [
+      "EQ14 Corporate Training",
+      "Corporate Leadership Development",
+      "CXO ETHOS",
+      "Corporate & Workforce Development",
+      "AI and Digital Skills Training",
+    ],
+  });
+}
 
 const trainingSchemaGraph = {
   "@context": "https://schema.org",

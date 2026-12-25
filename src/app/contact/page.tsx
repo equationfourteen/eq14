@@ -7,7 +7,7 @@ import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
 import { SectionBackdrop } from "@/components/sections/SectionBackdrop";
 import {
   buildBreadcrumbSchema,
-  buildPageMetadata,
+  buildDynamicPageMetadata,
   buildWebPageSchema,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
@@ -17,12 +17,14 @@ import { stripColorTokens } from "@/lib/richText";
 const PAGE_DESCRIPTION =
   "Connect with EQ14 Corporate Training or EQ14 Corporate Canvas for workforce programs, corporate events, leadership retreats, strategic workshops, or resource person applications.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Contact EQ14",
-  description: PAGE_DESCRIPTION,
-  path: "/contact/",
-  image: DEFAULT_OG_IMAGE,
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildDynamicPageMetadata({
+    title: "Contact EQ14",
+    description: PAGE_DESCRIPTION,
+    path: "/contact/",
+    image: DEFAULT_OG_IMAGE,
+  });
+}
 
 const contactSchemaGraph = {
   "@context": "https://schema.org",

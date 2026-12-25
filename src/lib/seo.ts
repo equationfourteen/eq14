@@ -36,9 +36,64 @@ interface SeoOverridesShape {
       addressCountry?: string;
     };
   };
+  geo?: {
+    llmsTxt?: string;
+    aiCrawlers?: Array<{ userAgent: string; allow: boolean }>;
+  };
 }
 
 const seoOverrides = seoOverridesJson as SeoOverridesShape;
+const PRODUCTION_API_ORIGIN = "https://eq14-backend.onrender.com";
+
+export function resolveServerApiOrigin(): string | null {
+  const explicit = process.env.NEXT_PUBLIC_PUBLIC_API_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+
+  const webhook = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL?.trim();
+  if (webhook) {
+    try {
+      return new URL(webhook).origin;
+    } catch {
+      // Fall through to production default
+    }
+  }
+
+  if (process.env.VERCEL === "1" || process.env.NODE_ENV === "production") {
+    return PRODUCTION_API_ORIGIN;
+  }
+  return null;
+}
+
+export async function fetchLiveSeoConfig(): Promise<SeoOverridesShape | null> {
+  const origin = resolveServerApiOrigin();
+  if (!origin) return null;
+  try {
+    const res = await fetch(`${origin}/api/public/seo-export?ts=${Date.now()}`, {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const payload = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      seoConfig?: SeoOverridesShape;
+    } | null;
+    if (!payload?.ok || !payload.seoConfig) return null;
+    return payload.seoConfig;
+  } catch {
+    return null;
+  }
+}
+
+export function resolveSeoImageUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return trimmed;
+  if (trimmed.startsWith("/api/")) {
+    const origin = resolveServerApiOrigin() || PRODUCTION_API_ORIGIN;
+    return `${origin}${trimmed}`;
+  }
+  return trimmed;
+}
 
 export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
 export const WEBSITE_ID = `${siteConfig.url}/#website`;
@@ -89,17 +144,21 @@ export interface PageMetadataInput {
   };
 }
 
-export function buildPageMetadata({
-  title,
-  description,
-  path,
-  absoluteTitle,
-  keywords,
-  image = DEFAULT_OG_IMAGE,
-}: PageMetadataInput): Metadata {
+export function buildPageMetadata(
+  {
+    title,
+    description,
+    path,
+    absoluteTitle,
+    keywords,
+    image = DEFAULT_OG_IMAGE,
+  }: PageMetadataInput,
+  liveOverrides?: SeoOverridesShape | null
+): Metadata {
+  const sourceOverrides = liveOverrides ?? seoOverrides;
   const canonicalPath = normalizeTrailingSlashPath(path);
   const canonicalUrl = absoluteUrl(canonicalPath);
-  const overridePage = (seoOverrides.pages ?? []).find(
+  const overridePage = (sourceOverrides.pages ?? []).find(
     (p) => normalizeTrailingSlashPath(p.path) === canonicalPath
   );
 
@@ -111,7 +170,7 @@ export function buildPageMetadata({
   const effectiveKeywords =
     overrideActiveKeywords.length > 0 ? overrideActiveKeywords : keywords;
   const effectiveImage = overridePage?.ogImage?.trim()
-    ? { ...image, url: overridePage.ogImage.trim() }
+    ? { ...image, url: resolveSeoImageUrl(overridePage.ogImage) }
     : image;
 
   const isRootAbsolute = Boolean(overridePage?.title?.includes(siteConfig.name)) || Boolean(absoluteTitle);
@@ -154,12 +213,19 @@ export function buildPageMetadata({
   };
 }
 
+export async function buildDynamicPageMetadata(
+  input: PageMetadataInput
+): Promise<Metadata> {
+  const liveSeo = await fetchLiveSeoConfig();
+  return buildPageMetadata(input, liveSeo);
+}
+
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export function buildRootSchemaGraph() {
-  const orgOverride = seoOverrides.aeo?.organization;
+export function buildRootSchemaGraph(liveOverrides?: SeoOverridesShape | null) {
+  const orgOverride = (liveOverrides ?? seoOverrides).aeo?.organization;
   const orgName = orgOverride?.name?.trim() || siteConfig.name;
   const orgLegalName = orgOverride?.legalName?.trim() || siteConfig.legalName;
   const orgSlogan = orgOverride?.slogan?.trim() || siteConfig.primaryTagline;
@@ -220,6 +286,11 @@ export function buildRootSchemaGraph() {
       },
     ],
   };
+}
+
+export async function buildDynamicRootSchemaGraph() {
+  const liveSeo = await fetchLiveSeoConfig();
+  return buildRootSchemaGraph(liveSeo);
 }
 
 export interface BreadcrumbItem {

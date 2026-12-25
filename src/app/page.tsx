@@ -7,7 +7,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { siteConfig } from "@/data/siteConfig";
 import {
-  buildPageMetadata,
+  buildDynamicPageMetadata,
   buildWebPageSchema,
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
@@ -18,13 +18,15 @@ const PAGE_DESCRIPTION = siteConfig.brandStatement.endsWith(".")
   ? siteConfig.brandStatement
   : `${siteConfig.brandStatement}.`;
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "EQ14",
-  absoluteTitle: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  path: "/",
-  image: DEFAULT_OG_IMAGE,
-});
+export function generateMetadata(): Promise<Metadata> {
+  return buildDynamicPageMetadata({
+    title: "EQ14",
+    absoluteTitle: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: "/",
+    image: DEFAULT_OG_IMAGE,
+  });
+}
 
 const homeSchemaGraph = {
   "@context": "https://schema.org",
