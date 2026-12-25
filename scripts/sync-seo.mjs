@@ -24,6 +24,24 @@ function resolveApiOrigin() {
   return "";
 }
 
+async function fetchWithRetry(url, attempts = 3) {
+  let lastError;
+  for (let i = 0; i < attempts; i += 1) {
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.ok || i === attempts - 1) return res;
+      lastError = new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      lastError = err;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+  }
+  throw lastError;
+}
+
 async function main() {
   const origin = resolveApiOrigin();
   if (!origin) {
@@ -32,10 +50,7 @@ async function main() {
   }
 
   try {
-    const res = await fetch(`${origin}/api/public/seo-export`, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(4000),
-    });
+    const res = await fetchWithRetry(`${origin}/api/public/seo-export`);
     if (!res.ok) {
       console.log(`[sync-seo] Backend returned HTTP ${res.status}; keeping checked-in SEO/GEO files.`);
       return;

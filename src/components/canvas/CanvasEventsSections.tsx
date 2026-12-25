@@ -12,19 +12,18 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { corporateCanvasEventsData } from "@/data/divisions";
 import { cn } from "@/lib/utils";
 import { EQ14_EASE } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { SlidingMedia, useSlidingMediaState } from "../ui/SlidingMedia";
-import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
-import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { useLiveSiteData, useSiteImages } from "@/components/providers/PublicContentProvider";
 
 export function CanvasEventsSections() {
   const siteImages = useSiteImages();
+  const { corporateCanvasEventsData, ui: uiContent } = useLiveSiteData();
   const reducedMotion = useReducedMotion();
   const retreatMedia = useSlidingMediaState(siteImages.canvasRetreat, 2400);
   const {

@@ -3,10 +3,9 @@
 import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
 
 import React, { useState } from "react";
-import { corporateTrainingData } from "@/data/divisions";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
-import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
 
 type MethodologyTone = "training" | "canvas";
@@ -51,6 +50,7 @@ export function DeliveryMethodologySection({
   eyebrow = "Learning methodology",
   description = "Select any stage in the training cycle to inspect how EQ14 ensures classroom learning converts into workplace performance.",
 }: DeliveryMethodologySectionProps) {
+  const { corporateTrainingData, ui: uiContent } = useLiveSiteData();
   const [activeMethodIdx, setActiveMethodIdx] = useState(0);
   const styles = TONE_STYLES[tone];
 

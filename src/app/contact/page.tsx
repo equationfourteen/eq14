@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { uiContent } from "@/data/ui";
-import { ContactWorkspace } from "@/components/forms/ContactWorkspace";
+import { ContactLiveIntro, ContactWorkspace } from "@/components/forms/ContactWorkspace";
 import { ContactDetailsCards } from "@/components/forms/ContactDetailsCards";
 import { FormAsideMedia } from "@/components/forms/FormAsideMedia";
 import { SectionBackdrop } from "@/components/sections/SectionBackdrop";
@@ -12,7 +12,6 @@ import {
   DEFAULT_OG_IMAGE,
   serializeJsonLd,
 } from "@/lib/seo";
-import { RichText } from "@/components/ui/RichText";
 import { stripColorTokens } from "@/lib/richText";
 
 const PAGE_DESCRIPTION =
@@ -43,20 +42,7 @@ const contactSchemaGraph = {
 };
 
 export default function ContactPage() {
-  const inquiryIntro = (
-    <>
-      <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.18em] text-[#8A6D2F] uppercase sm:text-[11px]">
-        <span aria-hidden="true" className="eq14-accent-mark" />
-        <span>Executive inquiry desk</span>
-      </p>
-      <h1 className="eq14-section-title mt-2 text-[#101B33]">
-        <RichText text={uiContent.contactPage.heading} />
-      </h1>
-      <p className="mt-3 text-sm leading-relaxed text-[#435066] lg:mt-4">
-        <RichText text={uiContent.contactPage.intro} />
-      </p>
-    </>
-  );
+  const inquiryIntro = <ContactLiveIntro />;
 
   const inquiryDetails = (
     <>

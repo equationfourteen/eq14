@@ -5,9 +5,13 @@ import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { MagneticButton } from "../animations/MagneticButton";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { TypewriterPhrases } from "./TypewriterPhrases";
-import { resolvePublicMediaUrl, usePublicContent } from "../providers/PublicContentProvider";
+import {
+  resolvePublicMediaUrl,
+  useLiveSiteData,
+  usePublicContent,
+  useSiteImages,
+} from "../providers/PublicContentProvider";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
-import { useSiteImages } from "@/components/providers/PublicContentProvider";
 import { primaryImage } from "@/lib/siteBuilderMerge";
 
 export function HeroSection() {
@@ -17,6 +21,7 @@ export function HeroSection() {
   const {
     siteContent: { hero },
   } = usePublicContent();
+  const { heroContent: liveHero } = useLiveSiteData();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
 
@@ -29,7 +34,7 @@ export function HeroSection() {
   const renderButtons = (mobile: boolean) => (
     <>
       <MagneticButton
-        href="/corporate-training"
+        href={liveHero.primaryCta.href || "/corporate-training"}
         variant="dark-cta"
         className={
           mobile
@@ -40,7 +45,7 @@ export function HeroSection() {
         {hero.primaryCtaLabel}
       </MagneticButton>
       <MagneticButton
-        href="/corporate-canvas"
+        href={liveHero.secondaryCta.href || "/corporate-canvas"}
         variant="outline-light"
         className={
           mobile

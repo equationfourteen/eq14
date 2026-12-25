@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { corporateCanvasData } from "@/data/divisions";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { SlidingMedia } from "../ui/SlidingMedia";
 import { CanvasEventsSections } from "./CanvasEventsSections";
 import { IdeaToExecuteSection } from "../sections/IdeaToExecuteSection";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
-import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { useLiveSiteData, useSiteImages } from "@/components/providers/PublicContentProvider";
 
 export function CanvasExperience() {
   const siteImages = useSiteImages();
+  const { corporateCanvasData } = useLiveSiteData();
   return (
     <div className="bg-[#F5F8F6] text-[#202A39]">
       {/* 1. Architectural Dusk Event Scene Hero */}

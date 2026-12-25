@@ -5,12 +5,11 @@ import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, UserPlus } from "lucide-react";
-import { uiContent } from "@/data/ui";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import { ScrollReveal } from "../animations/ScrollReveal";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { RichText } from "@/components/ui/RichText";
-import { stripColorTokens } from "@/lib/richText";
 
 const ICONS = [Building2, UserPlus];
 const ACCENTS = [
@@ -19,6 +18,7 @@ const ACCENTS = [
 ];
 
 export function FinalCTASection() {
+  const { ui: uiContent } = useLiveSiteData();
   const cta = uiContent.finalCta;
   const routes = cta.cards.map((card, idx) => ({
     ...card,

@@ -5,10 +5,9 @@ import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { corporateTrainingExtendedData } from "@/data/divisions";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
-import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
 
 interface TrainingSolutionsSectionsProps {
@@ -18,6 +17,7 @@ interface TrainingSolutionsSectionsProps {
 export function TrainingSolutionsSections({
   activeTrackId,
 }: TrainingSolutionsSectionsProps) {
+  const { corporateTrainingExtendedData, ui: uiContent } = useLiveSiteData();
   const activeTrack =
     corporateTrainingExtendedData.tracks.find((t) => t.id === activeTrackId) ??
     corporateTrainingExtendedData.tracks[0];

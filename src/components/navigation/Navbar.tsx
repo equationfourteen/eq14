@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { primaryNavigation } from "@/data/navigation";
-import { uiContent } from "@/data/ui";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import { useIsScrolled } from "@/hooks/useIsScrolled";
 import { EQ14_EASE } from "@/lib/animations";
 import { EQ14Logo } from "../layout/EQ14Logo";
@@ -15,6 +14,7 @@ import { RichText } from "@/components/ui/RichText";
 import { stripColorTokens } from "@/lib/richText";
 
 export function Navbar() {
+  const { primaryNavigation, ui: uiContent } = useLiveSiteData();
   const pathname = usePathname();
   const isScrolled = useIsScrolled(32);
   const isHome = pathname === "/";

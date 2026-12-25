@@ -2,7 +2,7 @@
 
 import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { uiContent } from "@/data/ui";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import {
   getPrivacyChoice,
   setPrivacyChoice,
@@ -11,6 +11,7 @@ import {
 import { RichText } from "@/components/ui/RichText";
 
 export function PrivacyNoticeBanner() {
+  const { ui: uiContent } = useLiveSiteData();
   const choice = useSyncExternalStore(
     subscribePrivacyChoice,
     getPrivacyChoice,

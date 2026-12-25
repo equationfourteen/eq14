@@ -3,16 +3,15 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { footerColumns } from "@/data/navigation";
-import { siteConfig } from "@/data/siteConfig";
 import { EQ14Logo } from "./EQ14Logo";
-import { usePublicContent } from "../providers/PublicContentProvider";
+import { useLiveSiteData, usePublicContent } from "../providers/PublicContentProvider";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 
 export function Footer() {
   const {
     siteContent: { contact },
   } = usePublicContent();
+  const { footerColumns, siteConfig } = useLiveSiteData();
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#101B33] text-[#F4F6F9]">

@@ -10,13 +10,13 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { FayolAnimatedBackdrop } from "./FayolAnimatedBackdrop";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
-import { uiContent } from "@/data/ui";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EQ14_EASE, EQ14_VIEWPORT } from "@/lib/animations";
 import {
   type PublicDocsCategory,
   type PublicDocsItem,
   resolvePublicMediaUrl,
+  useLiveSiteData,
   usePublicContent,
 } from "../providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
@@ -216,14 +216,6 @@ const FAYOL_ICONS: Array<React.ComponentType<IconProps>> = [
   EspritHandshakeIcon,
 ];
 
-const FAYOL_PRINCIPLES: FayolPrinciple[] = uiContent.fayolSection.principles.map(
-  (principle, idx) => ({
-    step: principle.step,
-    title: principle.title,
-    icon: FAYOL_ICONS[idx] ?? DivisionOfWorkIcon,
-  })
-);
-
 const DOC_BADGE_TONE: Record<PublicDocsCategory, string> = {
   Article: "border-[#244F91]/25 bg-[#244F91]/8 text-[#244F91]",
   Blog: "border-[#087F82]/25 bg-[#087F82]/8 text-[#087F82]",
@@ -321,14 +313,25 @@ export function AboutSection() {
     siteContent: { about },
     docs,
   } = usePublicContent();
+  const { ui: uiContent } = useLiveSiteData();
+
+  const fayolPrinciples = useMemo<FayolPrinciple[]>(
+    () =>
+      uiContent.fayolSection.principles.map((principle, idx) => ({
+        step: principle.step,
+        title: principle.title,
+        icon: FAYOL_ICONS[idx] ?? DivisionOfWorkIcon,
+      })),
+    [uiContent.fayolSection.principles]
+  );
 
   useEffect(() => {
-    if (reducedMotion || hoverPaused) return;
+    if (reducedMotion || hoverPaused || fayolPrinciples.length === 0) return;
     const timer = window.setInterval(() => {
-      setActivePrincipleIdx((prev) => (prev + 1) % FAYOL_PRINCIPLES.length);
+      setActivePrincipleIdx((prev) => (prev + 1) % fayolPrinciples.length);
     }, 2200);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, hoverPaused]);
+  }, [reducedMotion, hoverPaused, fayolPrinciples.length]);
 
   const updatesEnabled = about.updatesEnabled !== false;
   const updatesHeading = about.updatesHeading?.trim() || uiContent.aboutSection.updatesHeading;
@@ -514,7 +517,7 @@ export function AboutSection() {
             )}
 
             <div className="relative grid grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3 lg:grid-cols-10">
-              {FAYOL_PRINCIPLES.map((item, idx) => {
+              {fayolPrinciples.map((item, idx) => {
                 const Icon = item.icon;
                 const isHighlighted = !reducedMotion && idx === activePrincipleIdx;
                 const rowSpeed = idx < 5 ? 6 : idx < 9 ? 10 : 14;

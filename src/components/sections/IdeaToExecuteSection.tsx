@@ -3,10 +3,9 @@
 import { ParallaxLayer } from "@/components/animations/ParallaxLayer";
 
 import React, { useState } from "react";
-import { corporateCanvasData } from "@/data/divisions";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
-import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
 
 type IdeaToExecuteTone = "canvas" | "training";
@@ -53,6 +52,7 @@ export function IdeaToExecuteSection({
   id = "idea-to-execute",
   tone = "canvas",
 }: IdeaToExecuteSectionProps) {
+  const { corporateCanvasData, ui: uiContent } = useLiveSiteData();
   const [activeStageIdx, setActiveStageIdx] = useState(0);
   const styles = TONE_STYLES[tone];
 

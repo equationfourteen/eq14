@@ -1,13 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { uiContent } from "@/data/ui";
+import { useLiveSiteData } from "@/components/providers/PublicContentProvider";
 import { stripColorTokens } from "@/lib/richText";
-
-const FIXED_LINE = stripColorTokens(uiContent.heroTypewriter.fixedLine);
-
-const ROTATING_LINES = uiContent.heroTypewriter.rotatingLines.map(stripColorTokens);
 
 const TYPE_MS = 55;
 const DELETE_MS = 26;
@@ -19,15 +15,26 @@ interface TypewriterPhrasesProps {
 }
 
 export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
+  const { ui } = useLiveSiteData();
+  const fixedLine = stripColorTokens(ui.heroTypewriter.fixedLine);
+  const rotatingLines = useMemo(
+    () =>
+      ui.heroTypewriter.rotatingLines.length > 0
+        ? ui.heroTypewriter.rotatingLines.map(stripColorTokens)
+        : [""],
+    [ui.heroTypewriter.rotatingLines]
+  );
   const reducedMotion = useReducedMotion();
   const [lineIndex, setLineIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
 
+  const safeIndex = lineIndex % rotatingLines.length;
+
   useEffect(() => {
     if (reducedMotion) return;
 
-    const line = ROTATING_LINES[lineIndex];
+    const line = rotatingLines[safeIndex] ?? "";
     let timeout: number;
 
     if (!deleting && text === line) {
@@ -35,7 +42,7 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
     } else if (deleting && text === "") {
       timeout = window.setTimeout(() => {
         setDeleting(false);
-        setLineIndex((prev) => (prev + 1) % ROTATING_LINES.length);
+        setLineIndex((prev) => (prev + 1) % rotatingLines.length);
       }, GAP_MS);
     } else {
       const next = deleting
@@ -48,20 +55,20 @@ export function TypewriterPhrases({ className }: TypewriterPhrasesProps) {
     }
 
     return () => window.clearTimeout(timeout);
-  }, [text, deleting, lineIndex, reducedMotion]);
+  }, [text, deleting, safeIndex, rotatingLines, reducedMotion]);
 
-  const visible = reducedMotion ? ROTATING_LINES[0] : text;
+  const visible = reducedMotion ? rotatingLines[0] : text;
 
   return (
     <span className="flex min-w-0 flex-col">
       <span className="sr-only">
-        EQ14 — {FIXED_LINE}. {ROTATING_LINES.join(", ")}.
+        EQ14 — {fixedLine}. {rotatingLines.join(", ")}.
       </span>
       <span
         aria-hidden="true"
         className="eq14-gradient-text block text-sm font-semibold leading-tight tracking-[0.01em] sm:text-xl"
       >
-        {FIXED_LINE}
+        {fixedLine}
       </span>
       <span
         aria-hidden="true"

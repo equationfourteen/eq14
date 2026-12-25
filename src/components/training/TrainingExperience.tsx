@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { corporateTrainingData, corporateTrainingExtendedData } from "@/data/divisions";
 import { EQ14_EASE } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SplitTextReveal } from "../animations/SplitTextReveal";
@@ -15,9 +14,8 @@ import { TrainingSolutionsSections } from "./TrainingSolutionsSections";
 import { DeliveryMethodologySection } from "../sections/DeliveryMethodologySection";
 import { SectionBackdrop } from "../sections/SectionBackdrop";
 import { cn } from "@/lib/utils";
-import { uiContent } from "@/data/ui";
 import { RichText } from "@/components/ui/RichText";
-import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { useLiveSiteData, useSiteImages } from "@/components/providers/PublicContentProvider";
 
 const SKILL_RINGS = [
   { label: "Leadership", accent: "#244F91", pct: 88 },
@@ -27,6 +25,7 @@ const SKILL_RINGS = [
 
 export function TrainingExperience() {
   const siteImages = useSiteImages();
+  const { corporateTrainingData, corporateTrainingExtendedData, ui: uiContent } = useLiveSiteData();
   const workshopMedia = useSlidingMediaState(siteImages.trainingWorkshop, 2600);
   const {
     activeIndex: workshopSlideIndex,

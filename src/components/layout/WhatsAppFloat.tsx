@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { usePublicContent } from "@/components/providers/PublicContentProvider";
-import { siteConfig } from "@/data/siteConfig";
-import { uiContent } from "@/data/ui";
+import { useLiveSiteData, usePublicContent } from "@/components/providers/PublicContentProvider";
 import { stripColorTokens } from "@/lib/richText";
 
 function toWhatsAppDigits(rawPhone: string): string {
@@ -16,6 +14,7 @@ function toWhatsAppDigits(rawPhone: string): string {
 
 export function WhatsAppFloat() {
   const { siteContent } = usePublicContent();
+  const { siteConfig, ui: uiContent } = useLiveSiteData();
   const rawPhone =
     siteContent.contact.phone?.trim() || siteConfig.contact.phonePlaceholder;
   const digits = toWhatsAppDigits(rawPhone);

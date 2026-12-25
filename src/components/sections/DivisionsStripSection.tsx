@@ -3,16 +3,16 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Compass, Users } from "lucide-react";
-import { uiContent } from "@/data/ui";
 import { SectionBackdrop } from "./SectionBackdrop";
 import { ParallaxLayer } from "../animations/ParallaxLayer";
 import { SlidingMedia } from "../ui/SlidingMedia";
 import { RichText } from "@/components/ui/RichText";
-import { useSiteImages } from "@/components/providers/PublicContentProvider";
+import { useLiveSiteData, useSiteImages } from "@/components/providers/PublicContentProvider";
 
 export function DivisionsStripSection() {
   const siteImages = useSiteImages();
-  const ui = uiContent.divisionsStrip;
+  const { ui: liveUi } = useLiveSiteData();
+  const ui = liveUi.divisionsStrip;
   return (
     <section
       id="divisions"

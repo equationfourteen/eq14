@@ -4,8 +4,21 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 import { heroContent } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
 import { uiContent } from "@/data/ui";
+import { faqContent } from "@/data/faq";
+import { footerColumns, primaryNavigation } from "@/data/navigation";
+import {
+  corporateCanvasData,
+  corporateCanvasEventsData,
+  corporateTrainingData,
+  corporateTrainingExtendedData,
+} from "@/data/divisions";
 import { setRuntimeSubmitInterval } from "@/components/forms/form-utils";
-import { siteImages, type SiteImageSlots, type SiteImageValue } from "@/lib/siteBuilderMerge";
+import {
+  mergeSiteOverride,
+  siteImages,
+  type SiteImageSlots,
+  type SiteImageValue,
+} from "@/lib/siteBuilderMerge";
 
 export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement" | "Update";
 
@@ -109,6 +122,19 @@ export interface PublicSeoConfig {
   };
 }
 
+export interface LiveSiteData {
+  ui: typeof uiContent;
+  heroContent: typeof heroContent;
+  siteConfig: typeof siteConfig;
+  primaryNavigation: typeof primaryNavigation;
+  footerColumns: typeof footerColumns;
+  faqContent: typeof faqContent;
+  corporateTrainingData: typeof corporateTrainingData;
+  corporateTrainingExtendedData: typeof corporateTrainingExtendedData;
+  corporateCanvasData: typeof corporateCanvasData;
+  corporateCanvasEventsData: typeof corporateCanvasEventsData;
+}
+
 interface PublicContentBundle {
   siteContent: PublicSiteContent;
   docs: PublicDocsItem[];
@@ -116,7 +142,64 @@ interface PublicContentBundle {
   seoConfig?: PublicSeoConfig;
   images?: Record<string, SiteImageValue>;
   siteBuilder?: Record<string, unknown>;
+  live: LiveSiteData;
   isLiveSynced: boolean;
+}
+
+const DEFAULT_LIVE_DATA: LiveSiteData = {
+  ui: uiContent,
+  heroContent,
+  siteConfig,
+  primaryNavigation,
+  footerColumns,
+  faqContent,
+  corporateTrainingData,
+  corporateTrainingExtendedData,
+  corporateCanvasData,
+  corporateCanvasEventsData,
+};
+
+type JsonVal = string | number | boolean | null | JsonVal[] | { [key: string]: JsonVal };
+
+function buildLiveSiteData(
+  siteBuilder: Record<string, unknown> | undefined,
+  siteContent: PublicSiteContent
+): LiveSiteData {
+  if (!siteBuilder || typeof siteBuilder !== "object") {
+    return DEFAULT_LIVE_DATA;
+  }
+  const sb = siteBuilder as Record<string, JsonVal | undefined>;
+
+  const mergedHero = mergeSiteOverride(heroContent, sb.heroContent);
+  const mergedSiteConfig = mergeSiteOverride(siteConfig, sb.siteConfig);
+  const mergedUi = mergeSiteOverride(uiContent, sb.ui);
+
+  // Also preserve /content edits if they differ from siteBuilder defaults
+  if (!sb.heroContent && siteContent?.hero) {
+    mergedHero.headlineLines = siteContent.hero.headlineLines;
+    mergedHero.supportingCopy = siteContent.hero.supportingCopy;
+    mergedHero.primaryCta = { ...mergedHero.primaryCta, label: siteContent.hero.primaryCtaLabel };
+    mergedHero.secondaryCta = { ...mergedHero.secondaryCta, label: siteContent.hero.secondaryCtaLabel };
+  }
+
+  return {
+    ui: mergedUi,
+    heroContent: mergedHero,
+    siteConfig: mergedSiteConfig,
+    primaryNavigation: mergeSiteOverride(primaryNavigation, sb.primaryNavigation),
+    footerColumns: mergeSiteOverride(footerColumns, sb.footerColumns),
+    faqContent: mergeSiteOverride(faqContent, sb.faqContent),
+    corporateTrainingData: mergeSiteOverride(corporateTrainingData, sb.corporateTrainingData),
+    corporateTrainingExtendedData: mergeSiteOverride(
+      corporateTrainingExtendedData,
+      sb.corporateTrainingExtendedData
+    ),
+    corporateCanvasData: mergeSiteOverride(corporateCanvasData, sb.corporateCanvasData),
+    corporateCanvasEventsData: mergeSiteOverride(
+      corporateCanvasEventsData,
+      sb.corporateCanvasEventsData
+    ),
+  };
 }
 
 const DEFAULT_BUNDLE: PublicContentBundle = {
@@ -151,23 +234,36 @@ const DEFAULT_BUNDLE: PublicContentBundle = {
     maintenanceBanner: false,
     maintenanceMessage: "",
   },
+  live: DEFAULT_LIVE_DATA,
   isLiveSynced: false,
 };
 
 const PublicContentContext = createContext<PublicContentBundle>(DEFAULT_BUNDLE);
+
+const PRODUCTION_API_ORIGIN = "https://eq14-backend.onrender.com";
 
 export function resolvePublicApiOrigin(): string | null {
   const explicit = process.env.NEXT_PUBLIC_PUBLIC_API_URL?.trim();
   if (explicit) return explicit.replace(/\/+$/, "");
 
   const webhook = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL?.trim();
-  if (!webhook) return null;
-  try {
-    const parsed = new URL(webhook);
-    return parsed.origin;
-  } catch {
-    return null;
+  if (webhook) {
+    try {
+      return new URL(webhook).origin;
+    } catch {
+      // Fall through to production default check
+    }
   }
+
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return PRODUCTION_API_ORIGIN;
+  }
+
+  return null;
 }
 
 export function resolvePublicMediaUrl(url: string): string {
@@ -188,14 +284,19 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
     const origin = resolvePublicApiOrigin();
     if (!origin) return;
 
-    let activeController: AbortController | null = null;
+    const isPreviewIframe =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("sbEdit") === "1";
 
-    const loadLatest = () => {
+    let activeController: AbortController | null = null;
+    let retryTimer = 0;
+
+    const loadLatest = (allowRetry = false) => {
       activeController?.abort();
       const controller = new AbortController();
       activeController = controller;
 
-      fetch(`${origin}/api/public/content`, {
+      fetch(`${origin}/api/public/content?ts=${Date.now()}`, {
         cache: "no-store",
         signal: controller.signal,
       })
@@ -206,8 +307,13 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
           if (typeof nextRate === "number" && nextRate >= 3) {
             setRuntimeSubmitInterval(nextRate * 1000);
           }
+          const resolvedSiteContent: PublicSiteContent = data.siteContent ?? DEFAULT_BUNDLE.siteContent;
+          const resolvedSiteBuilder =
+            data.siteBuilder && typeof data.siteBuilder === "object"
+              ? (data.siteBuilder as Record<string, unknown>)
+              : undefined;
           setBundle({
-            siteContent: data.siteContent ?? DEFAULT_BUNDLE.siteContent,
+            siteContent: resolvedSiteContent,
             docs: Array.isArray(data.docs) ? data.docs : [],
             publicSettings: data.publicSettings ?? DEFAULT_BUNDLE.publicSettings,
             seoConfig: data.seoConfig,
@@ -215,24 +321,35 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
               data.siteBuilder?.images && typeof data.siteBuilder.images === "object"
                 ? (data.siteBuilder.images as Record<string, SiteImageValue>)
                 : undefined,
-            siteBuilder:
-              data.siteBuilder && typeof data.siteBuilder === "object"
-                ? (data.siteBuilder as Record<string, unknown>)
-                : undefined,
+            siteBuilder: resolvedSiteBuilder,
+            live: isPreviewIframe
+              ? DEFAULT_LIVE_DATA
+              : buildLiveSiteData(resolvedSiteBuilder, resolvedSiteContent),
             isLiveSynced: true,
           });
         })
         .catch(() => {
-          // Keep defaults cleanly if admin API is offline
+          if (allowRetry && !controller.signal.aborted) {
+            window.clearTimeout(retryTimer);
+            retryTimer = window.setTimeout(() => loadLatest(false), 3000);
+          }
         });
     };
 
-    loadLatest();
-    window.addEventListener("focus", loadLatest);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") loadLatest(false);
+    };
+    const onFocus = () => loadLatest(false);
+
+    loadLatest(true);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
+      window.clearTimeout(retryTimer);
       activeController?.abort();
-      window.removeEventListener("focus", loadLatest);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
@@ -245,6 +362,10 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
 
 export function usePublicContent(): PublicContentBundle {
   return useContext(PublicContentContext);
+}
+
+export function useLiveSiteData(): LiveSiteData {
+  return useContext(PublicContentContext).live;
 }
 
 /**

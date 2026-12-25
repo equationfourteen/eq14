@@ -4,7 +4,7 @@ type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string
 
 const overrides = (siteBuilderOverrides ?? {}) as Record<string, JsonValue>;
 
-function mergeValue<T>(base: T, override: JsonValue | undefined): T {
+export function mergeSiteOverride<T>(base: T, override: JsonValue | undefined): T {
   if (override === undefined || override === null) return base;
   if (Array.isArray(base)) {
     return (Array.isArray(override) ? override : base) as T;
@@ -13,7 +13,7 @@ function mergeValue<T>(base: T, override: JsonValue | undefined): T {
     if (typeof override !== "object" || Array.isArray(override)) return base;
     const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
     for (const [key, value] of Object.entries(override as Record<string, JsonValue>)) {
-      result[key] = mergeValue(result[key] as never, value);
+      result[key] = mergeSiteOverride(result[key] as never, value);
     }
     return result as T;
   }
@@ -22,7 +22,7 @@ function mergeValue<T>(base: T, override: JsonValue | undefined): T {
 
 /** Returns a site data object with admin-published overrides applied. */
 export function withSiteOverrides<T>(key: string, base: T): T {
-  return mergeValue(base, overrides[key]);
+  return mergeSiteOverride(base, overrides[key]);
 }
 
 export interface SiteImageSlide {
