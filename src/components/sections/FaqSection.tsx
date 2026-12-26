@@ -125,7 +125,7 @@ export function FaqSection({ page, id = "faq", initialCollection = null }: FaqSe
         <ParallaxLayer speed={14} className="mt-6 sm:mt-8">
           <div className="space-y-3">
             {collection.items.map((item, index) => (
-              <ScrollReveal key={item.question} delay={index * 0.04}>
+              <ScrollReveal key={`${index}-${item.question}`} delay={index * 0.04}>
                 <details
                   className={cn(
                     "group rounded-xl border transition-all duration-300 hover:-translate-y-0.5 sm:rounded-2xl",
