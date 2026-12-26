@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import seoOverridesJson from "@/data/seo-overrides.json";
+import type { PublicDocsItem } from "@/components/providers/PublicContentProvider";
 
 interface SeoOverrideKeyword {
   keyword: string;
@@ -96,6 +97,39 @@ export function resolveSeoImageUrl(rawUrl: string): string {
     return `${origin}${trimmed}`;
   }
   return trimmed;
+}
+
+export async function fetchLivePublicDocs(noStore = false): Promise<PublicDocsItem[]> {
+  const origin = resolveServerApiOrigin();
+  if (!origin) return [];
+  try {
+    const fetchUrl = noStore
+      ? `${origin}/api/public/docs?ts=${Date.now()}`
+      : `${origin}/api/public/docs`;
+    const res = await fetch(fetchUrl, {
+      ...(noStore ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return [];
+    const payload = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      docs?: PublicDocsItem[];
+    } | null;
+    if (!payload?.ok || !Array.isArray(payload.docs)) return [];
+    return payload.docs.filter((doc) => doc.status === "Published");
+  } catch {
+    return [];
+  }
+}
+
+export function plainTextFromDocContent(raw: string): string {
+  return String(raw || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/[#>*_`~-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
@@ -468,5 +502,78 @@ export function buildFaqPageSchema(path: string, items: readonly FaqSchemaItem[]
         text: item.answer,
       },
     })),
+  };
+}
+
+export function buildDocPostingSchema(doc: PublicDocsItem) {
+  const slugKey = encodeURIComponent(doc.slug || doc.id);
+  const canonicalUrl = absoluteUrl(`/docs/${slugKey}/`);
+  const schemaType =
+    doc.category === "Blog"
+      ? "BlogPosting"
+      : doc.category === "News" || doc.category === "Update"
+        ? "NewsArticle"
+        : "Article";
+
+  const plainBody = plainTextFromDocContent(doc.content);
+  const wordCount = plainBody ? plainBody.split(/\s+/).filter(Boolean).length : 0;
+  const description = doc.summary.trim() || plainBody.slice(0, 160) || doc.title;
+  const imageUrl = doc.coverImageUrl?.trim()
+    ? resolveSeoImageUrl(doc.coverImageUrl)
+    : `${siteConfig.url}${DEFAULT_OG_IMAGE.url}`;
+
+  const keywords = [
+    doc.tag?.trim(),
+    doc.category,
+    "EQ14",
+    "Equation 14",
+    "Corporate Training",
+    "Corporate Canvas",
+  ].filter(Boolean);
+
+  return {
+    "@type": schemaType,
+    "@id": `${canonicalUrl}#article`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+    },
+    headline: doc.title,
+    description,
+    url: canonicalUrl,
+    datePublished: doc.publishedDate || doc.createdAt || new Date().toISOString().slice(0, 10),
+    dateModified: doc.updatedAt || doc.publishedDate || new Date().toISOString(),
+    articleSection: doc.category,
+    keywords: keywords.join(", "),
+    wordCount,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    image: [imageUrl],
+    author: {
+      "@type": doc.author?.includes("EQ14") ? "Organization" : "Person",
+      name: doc.author?.trim() || siteConfig.name,
+    },
+    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+  };
+}
+
+export function buildDocsCollectionItemListSchema(docs: PublicDocsItem[]) {
+  const url = absoluteUrl("/docs/");
+  const topDocs = docs.slice(0, 30);
+  return {
+    "@type": "ItemList",
+    "@id": `${url}#publications-list`,
+    name: "EQ14 Published Docs, Articles, Blogs, News & Achievements",
+    numberOfItems: topDocs.length,
+    itemListElement: topDocs.map((doc, index) => {
+      const slugKey = encodeURIComponent(doc.slug || doc.id);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(`/docs/${slugKey}/`),
+        name: doc.title,
+      };
+    }),
   };
 }

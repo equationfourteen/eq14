@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -108,16 +110,63 @@ function formatDisplayDate(raw: string): string {
   });
 }
 
+function looksLikeHtml(value: string): boolean {
+  return /<(?:p|h[1-6]|div|ul|ol|li|blockquote|figure|strong|em|u|s|a|img|br|hr)\b/i.test(
+    String(value || "")
+  );
+}
+
+function stripHtmlTags(value: string): string {
+  return String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'");
+}
+
 function estimateReadMinutes(content: string): number {
-  const words = String(content || "")
+  const plain = looksLikeHtml(content) ? stripHtmlTags(content) : String(content || "");
+  const words = plain
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;
   return Math.max(1, Math.round(words / 180));
 }
 
+function docDisplayTitle(doc: PublicDocsItem): string {
+  const clean = String(doc.title || "").trim();
+  if (clean) return clean;
+  return doc.category === "Update" ? "EQ14 Photo Update" : "Untitled Publication";
+}
+
 function extractHeadings(content: string): Array<{ id: string; text: string }> {
-  const blocks = String(content || "")
+  const raw = String(content || "");
+  if (looksLikeHtml(raw)) {
+    const headings: Array<{ id: string; text: string }> = [];
+    const openRe = /<h([23])\b[^>]*>/gi;
+    let match: RegExpExecArray | null;
+    let idx = 0;
+    while ((match = openRe.exec(raw)) !== null) {
+      const level = match[1];
+      const startIdx = match.index + match[0].length;
+      const closeTag = `</h${level}>`;
+      const closeIdx = raw.toLowerCase().indexOf(closeTag, startIdx);
+      if (closeIdx === -1) continue;
+      const inner = raw.slice(startIdx, closeIdx);
+      const text = stripHtmlTags(inner).replace(/\s+/g, " ").trim();
+      if (text) {
+        headings.push({ id: `section-${idx}`, text });
+        idx += 1;
+      }
+      openRe.lastIndex = closeIdx + closeTag.length;
+    }
+    return headings;
+  }
+
+  const blocks = raw
     .split(/\n{2,}/)
     .map((b) => b.trim())
     .filter(Boolean);
@@ -132,23 +181,216 @@ function extractHeadings(content: string): Array<{ id: string; text: string }> {
   return headings;
 }
 
-function renderFormattedBody(content: string): React.ReactNode {
+function removeForbiddenTagBlocks(html: string): string {
+  let out = html;
+  const tags = ["script", "style", "iframe", "object", "embed", "svg", "form"];
+  for (const tag of tags) {
+    const openPrefix = `<${tag}`;
+    const closeTag = `</${tag}>`;
+    let lower = out.toLowerCase();
+    let start = lower.indexOf(openPrefix);
+    while (start !== -1) {
+      const nextChar = lower[start + openPrefix.length];
+      if (nextChar && nextChar !== ">" && !/\s/.test(nextChar) && nextChar !== "/") {
+        start = lower.indexOf(openPrefix, start + openPrefix.length);
+        continue;
+      }
+      const closeIdx = lower.indexOf(closeTag, start);
+      if (closeIdx === -1) {
+        const tagEnd = lower.indexOf(">", start);
+        if (tagEnd === -1) break;
+        out = out.slice(0, start) + out.slice(tagEnd + 1);
+      } else {
+        out = out.slice(0, start) + out.slice(closeIdx + closeTag.length);
+      }
+      lower = out.toLowerCase();
+      start = lower.indexOf(openPrefix);
+    }
+  }
+  return out;
+}
+
+function preparePublicWordHtml(rawHtml: string): string {
+  let clean = removeForbiddenTagBlocks(String(rawHtml || ""));
+  clean = clean
+    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
+    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
+    .replace(/\scontenteditable\s*=\s*"[^"]*"/gi, "")
+    .replace(/\scontenteditable\s*=\s*'[^']*'/gi, "")
+    .replace(/\sdraggable\s*=\s*"[^"]*"/gi, "")
+    .replace(/\sdraggable\s*=\s*'[^']*'/gi, "")
+    .replace(/\seq-img-selected\b/g, "");
+
+  clean = clean.replace(
+    /\b(href|src)\s*=\s*(['"])\s*(?:javascript|vbscript|data:text\/html):[^'"]*\2/gi,
+    "$1=$2#$2"
+  );
+
+  clean = clean.replace(
+    /(<img\b[^>]*?\bsrc\s*=\s*)(['"])([^'"]+)\2/gi,
+    (_full, prefix: string, quote: string, srcValue: string) => {
+      const resolved = resolvePublicMediaUrl(srcValue);
+      return `${prefix}${quote}${resolved || srcValue}${quote}`;
+    }
+  );
+
+  let headingIdx = 0;
+  let cursor = 0;
+  let withIds = "";
+  const openHeadingRe = /<h([23])\b([^>]*)>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = openHeadingRe.exec(clean)) !== null) {
+    const level = match[1];
+    const attrs = match[2] || "";
+    const openEnd = match.index + match[0].length;
+    const closeTag = `</h${level}>`;
+    const closeIdx = clean.toLowerCase().indexOf(closeTag, openEnd);
+    if (closeIdx === -1) continue;
+    const inner = clean.slice(openEnd, closeIdx);
+    const text = stripHtmlTags(inner).replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    const cleanedAttrs = attrs.replace(/\bid\s*=\s*(['"])[^'"]*\1/gi, "");
+    withIds += clean.slice(cursor, match.index);
+    withIds += `<h${level} id="section-${headingIdx}"${cleanedAttrs}>`;
+    cursor = openEnd;
+    headingIdx += 1;
+    openHeadingRe.lastIndex = closeIdx + closeTag.length;
+  }
+  withIds += clean.slice(cursor);
+
+  return withIds;
+}
+
+function renderInlineMarkdown(text: string): React.ReactNode {
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+  const parts = text.split(tokenRegex);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[#101B33]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={idx} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-[#101B33]/6 px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[0.9em] text-[#101B33]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const safeHref = /^https?:\/\//i.test(href) || href.startsWith("/") ? href : "#";
+      return (
+        <a
+          key={idx}
+          href={safeHref}
+          target={safeHref.startsWith("http") ? "_blank" : undefined}
+          rel={safeHref.startsWith("http") ? "noreferrer" : undefined}
+          className="font-medium text-[#244F91] underline underline-offset-2 hover:text-[#101B33]"
+        >
+          {label}
+        </a>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function renderFormattedBody(
+  content: string,
+  onImageClick?: (src: string) => void
+): React.ReactNode {
   const blocks = String(content || "")
     .split(/\n{2,}/)
     .map((b) => b.trim())
     .filter(Boolean);
 
   return blocks.map((block, idx) => {
-    if (block.startsWith("## ") || block.startsWith("### ")) {
-      const heading = block.replace(/^#{2,3}\s+/, "");
+    const imgMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(block);
+    if (imgMatch) {
+      const [, rawMeta, rawUrl] = imgMatch;
+      const [captionPart, posPart] = rawMeta.split("|").map((s) => s.trim());
+      const align = (posPart || "center").toLowerCase();
+      const src = resolvePublicMediaUrl(rawUrl.trim());
       return (
+        <figure
+          key={idx}
+          className={cn(
+            "my-5 overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]",
+            align === "left" && "sm:float-left sm:mr-6 sm:mb-4 sm:w-72",
+            align === "right" && "sm:float-right sm:ml-6 sm:mb-4 sm:w-72",
+            align === "center" && "mx-auto max-w-2xl",
+            align === "full" && "w-full"
+          )}
+        >
+          <button
+            type="button"
+            onClick={() => onImageClick?.(src)}
+            className="block w-full cursor-zoom-in overflow-hidden text-left"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt={captionPart || "Article illustration"}
+              className="max-h-96 w-full object-cover transition-transform duration-300 hover:scale-[1.01]"
+            />
+          </button>
+          {captionPart && (
+            <figcaption className="border-t border-[#101B33]/8 px-3.5 py-2 text-xs text-[#5B6A80]">
+              {captionPart}
+            </figcaption>
+          )}
+        </figure>
+      );
+    }
+
+    if (block.startsWith("## ") || block.startsWith("### ")) {
+      const isH3 = block.startsWith("### ");
+      const heading = block.replace(/^#{2,3}\s+/, "");
+      return isH3 ? (
+        <h3
+          key={idx}
+          id={`section-${idx}`}
+          className="mt-6 clear-both scroll-mt-32 font-[family-name:var(--font-sora)] text-lg font-medium text-[#101B33]"
+        >
+          {heading}
+        </h3>
+      ) : (
         <h2
           key={idx}
           id={`section-${idx}`}
-          className="mt-8 scroll-mt-32 border-b border-[#101B33]/8 pb-2 font-[family-name:var(--font-sora)] text-xl font-medium text-[#101B33]"
+          className="mt-8 clear-both scroll-mt-32 border-b border-[#101B33]/8 pb-2 font-[family-name:var(--font-sora)] text-xl font-medium text-[#101B33]"
         >
           {heading}
         </h2>
+      );
+    }
+
+    if (block.startsWith("> ")) {
+      const quoteText = block
+        .split("\n")
+        .map((line) => line.replace(/^>\s?/, "").replace(/^\[![A-Z]+\]\s*/, ""))
+        .join("\n");
+      return (
+        <blockquote
+          key={idx}
+          className="my-5 rounded-r-xl border-l-4 border-[#244F91] bg-[#F7F9FC] px-4 py-3 text-[15px] leading-relaxed text-[#202A39] italic"
+        >
+          {renderInlineMarkdown(quoteText)}
+        </blockquote>
       );
     }
 
@@ -166,10 +408,21 @@ function renderFormattedBody(content: string): React.ReactNode {
                 aria-hidden="true"
                 className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#244F91]"
               />
-              <span>{line.replace(/^[-*•]\s+/, "")}</span>
+              <span>{renderInlineMarkdown(line.replace(/^[-*•]\s+/, ""))}</span>
             </li>
           ))}
         </ul>
+      );
+    }
+
+    const isNumberedList = lines.length > 0 && lines.every((l) => /^\d+[.)]\s+/.test(l));
+    if (isNumberedList) {
+      return (
+        <ol key={idx} className="my-4 list-decimal space-y-2 pl-6 text-[15px] leading-relaxed text-[#3B475C]">
+          {lines.map((line, lineIdx) => (
+            <li key={lineIdx}>{renderInlineMarkdown(line.replace(/^\d+[.)]\s+/, ""))}</li>
+          ))}
+        </ol>
       );
     }
 
@@ -178,16 +431,28 @@ function renderFormattedBody(content: string): React.ReactNode {
         key={idx}
         className="my-4 text-[15px] leading-relaxed whitespace-pre-line text-[#3B475C] sm:text-base"
       >
-        {block}
+        {renderInlineMarkdown(block)}
       </p>
     );
   });
 }
 
-export function DocsExperience() {
-  const { docs } = usePublicContent();
+export function DocsExperience({
+  initialDocs,
+  initialSlug,
+}: {
+  initialDocs?: PublicDocsItem[];
+  initialSlug?: string;
+} = {}) {
+  const router = useRouter();
+  const { docs: liveDocs } = usePublicContent();
+  const docs = useMemo(
+    () => (liveDocs.length > 0 ? liveDocs : (initialDocs ?? [])),
+    [liveDocs, initialDocs]
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const locationSearch = useSyncExternalStore(
     subscribeDocsQuery,
@@ -208,10 +473,10 @@ export function DocsExperience() {
         : "All";
     return {
       activeCategory: validCategory,
-      selectedSlugOrId: params.get("post"),
+      selectedSlugOrId: initialSlug || params.get("post"),
       onlyFeatured: params.get("view") === "featured",
     };
-  }, [locationSearch]);
+  }, [locationSearch, initialSlug]);
 
   const selectedDoc = useMemo<PublicDocsItem | null>(() => {
     if (!selectedSlugOrId) return null;
@@ -234,33 +499,32 @@ export function DocsExperience() {
   }, [mobileNavOpen]);
 
   const selectOverview = (featured = false) => {
+    setMobileNavOpen(false);
+    if (initialSlug) {
+      router.push(featured ? "/docs/?view=featured" : "/docs/");
+      return;
+    }
     updateQueryParams((params) => {
       params.delete("post");
       params.delete("category");
       if (featured) params.set("view", "featured");
       else params.delete("view");
     });
-    setMobileNavOpen(false);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const selectCategory = (category: "All" | PublicDocsCategory) => {
+    setMobileNavOpen(false);
+    if (initialSlug) {
+      router.push(category === "All" ? "/docs/" : `/docs/?category=${encodeURIComponent(category)}`);
+      return;
+    }
     updateQueryParams((params) => {
       params.delete("post");
       params.delete("view");
       if (category === "All") params.delete("category");
       else params.set("category", category);
     });
-    setMobileNavOpen(false);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const openDoc = (doc: PublicDocsItem) => {
-    const key = doc.slug || doc.id;
-    updateQueryParams((params) => {
-      params.set("post", key);
-    });
-    setMobileNavOpen(false);
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -407,109 +671,179 @@ export function DocsExperience() {
 
       {/* Clean Sidebar + Posts Feed / Reader */}
       <div className="relative z-10 mx-auto flex max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <aside className="hidden w-60 shrink-0 border-r border-[#101B33]/10 py-8 pr-5 lg:block">
+        <aside className="hidden w-60 shrink-0 border-r border-[#101B33]/10 py-8 pr-6 lg:block">
           <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-1">
             {sidebarContent}
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 py-8 lg:px-10 xl:px-12">
+        <main className="min-w-0 flex-1 py-8 lg:px-8">
           {selectedDoc ? (
             /* ============================================================
                DOCUMENT READER VIEW
                ============================================================ */
-            <article className="mx-auto max-w-3xl">
+            <article className="mx-auto max-w-4xl">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#66748A]">
-                  <button
-                    type="button"
-                    onClick={() => selectOverview(false)}
-                    className="cursor-pointer font-medium hover:text-[#101B33]"
+                  <Link
+                    href="/docs/"
+                    onClick={(e) => {
+                      if (!initialSlug) {
+                        e.preventDefault();
+                        selectOverview(false);
+                      }
+                    }}
+                    className="font-medium hover:text-[#101B33]"
                   >
                     Docs
-                  </button>
+                  </Link>
                   <span>/</span>
-                  <button
-                    type="button"
-                    onClick={() => selectCategory(selectedDoc.category)}
-                    className="cursor-pointer font-medium hover:text-[#101B33]"
+                  <Link
+                    href={`/docs/?category=${encodeURIComponent(selectedDoc.category)}`}
+                    onClick={(e) => {
+                      if (!initialSlug) {
+                        e.preventDefault();
+                        selectCategory(selectedDoc.category);
+                      }
+                    }}
+                    className="font-medium hover:text-[#101B33]"
                   >
                     {CATEGORY_META[selectedDoc.category]?.plural ?? selectedDoc.category}
-                  </button>
+                  </Link>
                   <span>/</span>
                   <span className="truncate font-medium text-[#101B33]">
-                    {selectedDoc.title}
+                    {docDisplayTitle(selectedDoc)}
                   </span>
                 </nav>
 
-                <button
-                  type="button"
-                  onClick={() => selectOverview(false)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#244F91] hover:underline"
+                <Link
+                  href="/docs/"
+                  onClick={(e) => {
+                    if (!initialSlug) {
+                      e.preventDefault();
+                      selectOverview(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#244F91] hover:underline"
                 >
                   <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
                   <span>Back</span>
-                </button>
+                </Link>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-                    (CATEGORY_META[selectedDoc.category] ?? CATEGORY_META.Article).badgeClass
-                  )}
-                >
-                  {selectedDoc.category}
-                </span>
-                {selectedDoc.tag && (
-                  <span className="rounded-md border border-[#101B33]/10 bg-[#F7F9FC] px-2 py-0.5 text-[11px] font-medium text-[#435066]">
-                    {selectedDoc.tag}
-                  </span>
-                )}
-                {selectedDoc.featured && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FFCA20]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#735922]">
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    <span>Featured</span>
-                  </span>
-                )}
-              </div>
+              {(() => {
+                const coverPos =
+                  selectedDoc.coverPosition ||
+                  (selectedDoc.category === "Update" ? "compact-inline" : "top-banner");
+                const coverSrc = resolvePublicMediaUrl(selectedDoc.coverImageUrl);
+                const showCover = Boolean(coverSrc) && coverPos !== "none";
+                const isSplit = showCover && (coverPos === "left-split" || coverPos === "right-split");
 
-              <h1 className="mt-4 font-[family-name:var(--font-sora)] text-2xl font-medium tracking-tight text-[#101B33] sm:text-4xl">
-                {selectedDoc.title}
-              </h1>
+                return (
+                  <>
+                    <div
+                      className={cn(
+                        "mt-6 gap-6",
+                        isSplit ? "grid grid-cols-1 md:grid-cols-12 md:items-center" : ""
+                      )}
+                    >
+                      {showCover && coverPos === "left-split" && (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxImage(coverSrc)}
+                          className="relative h-60 w-full cursor-zoom-in overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] md:col-span-5"
+                        >
+                          <Image
+                            src={coverSrc}
+                            alt={selectedDoc.title}
+                            fill
+                            unoptimized
+                            className="object-cover"
+                          />
+                        </button>
+                      )}
 
-              <div className="mt-4 flex flex-wrap items-center gap-4 border-b border-[#101B33]/10 pb-5 text-xs text-[#66748A]">
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  {formatDisplayDate(selectedDoc.publishedDate)}
-                </span>
-                {selectedDoc.content.trim() ? (
-                  <span>{estimateReadMinutes(selectedDoc.content)} min read</span>
-                ) : null}
-              </div>
+                      <div className={isSplit ? "md:col-span-7" : ""}>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                              (CATEGORY_META[selectedDoc.category] ?? CATEGORY_META.Article).badgeClass
+                            )}
+                          >
+                            {selectedDoc.category}
+                          </span>
+                          {selectedDoc.tag && (
+                            <span className="rounded-md border border-[#101B33]/10 bg-[#F7F9FC] px-2 py-0.5 text-[11px] font-medium text-[#435066]">
+                              {selectedDoc.tag}
+                            </span>
+                          )}
+                          {selectedDoc.featured && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFCA20]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#735922]">
+                              <Sparkles className="h-3 w-3" aria-hidden="true" />
+                              <span>Featured</span>
+                            </span>
+                          )}
+                        </div>
 
-              {selectedDoc.coverImageUrl && (
-                <div
-                  className={cn(
-                    "relative mt-6 w-full overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]",
-                    selectedDoc.category === "Update"
-                      ? "aspect-[16/10] sm:min-h-[380px]"
-                      : "h-56 sm:h-80"
-                  )}
-                >
-                  <Image
-                    src={resolvePublicMediaUrl(selectedDoc.coverImageUrl)}
-                    alt={selectedDoc.title}
-                    fill
-                    unoptimized
-                    className={
-                      selectedDoc.category === "Update"
-                        ? "object-contain p-2"
-                        : "object-cover"
-                    }
-                  />
-                </div>
-              )}
+                        <h1 className="mt-4 font-[family-name:var(--font-sora)] text-2xl font-medium tracking-tight text-[#101B33] sm:text-4xl">
+                          {docDisplayTitle(selectedDoc)}
+                        </h1>
+
+                        <div className="mt-4 flex flex-wrap items-center gap-4 border-b border-[#101B33]/10 pb-5 text-xs text-[#66748A]">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                            {formatDisplayDate(selectedDoc.publishedDate)}
+                          </span>
+                          {selectedDoc.author && <span>By {selectedDoc.author}</span>}
+                          {selectedDoc.content.trim() ? (
+                            <span>{estimateReadMinutes(selectedDoc.content)} min read</span>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      {showCover && coverPos === "right-split" && (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxImage(coverSrc)}
+                          className="relative h-60 w-full cursor-zoom-in overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] md:col-span-5"
+                        >
+                          <Image
+                            src={coverSrc}
+                            alt={selectedDoc.title}
+                            fill
+                            unoptimized
+                            className="object-cover"
+                          />
+                        </button>
+                      )}
+                    </div>
+
+                    {showCover && !isSplit && (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxImage(coverSrc)}
+                        className={cn(
+                          "relative mt-6 block w-full cursor-zoom-in overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]",
+                          coverPos === "hero-wide"
+                            ? "h-64 sm:h-[420px]"
+                            : coverPos === "compact-inline"
+                              ? "aspect-[16/10] sm:min-h-[380px]"
+                              : "h-56 sm:h-80"
+                        )}
+                      >
+                        <Image
+                          src={coverSrc}
+                          alt={selectedDoc.title}
+                          fill
+                          unoptimized
+                          className="object-cover"
+                        />
+                      </button>
+                    )}
+                  </>
+                );
+              })()}
 
               {selectedDoc.summary.trim() && (
                 <p
@@ -521,46 +855,136 @@ export function DocsExperience() {
               )}
 
               {selectedDoc.content.trim() && (
-                <div className="mt-6">{renderFormattedBody(selectedDoc.content)}</div>
+                <div className="mt-6">
+                  {looksLikeHtml(selectedDoc.content) ? (
+                    <div
+                      className="msword-canvas"
+                      onClick={(e) => {
+                        const target = e.target as HTMLElement | null;
+                        if (target && target.tagName === "IMG") {
+                          const imgEl = target as HTMLImageElement;
+                          if (imgEl.currentSrc || imgEl.src) {
+                            setLightboxImage(imgEl.currentSrc || imgEl.src);
+                          }
+                        }
+                      }}
+                      dangerouslySetInnerHTML={{
+                        __html: preparePublicWordHtml(selectedDoc.content),
+                      }}
+                    />
+                  ) : (
+                    renderFormattedBody(selectedDoc.content, (src) => setLightboxImage(src))
+                  )}
+                </div>
               )}
 
+              {Array.isArray(selectedDoc.galleryImages) &&
+                selectedDoc.galleryImages.length > 0 && (
+                  <section className="clear-both mt-6 border-t border-[#101B33]/10 pt-6">
+                    <h2 className="font-[family-name:var(--font-sora)] text-base font-semibold text-[#101B33]">
+                      Gallery ({selectedDoc.galleryImages.length})
+                    </h2>
+                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {selectedDoc.galleryImages.map((gImg, gIdx) => {
+                        const gSrc = resolvePublicMediaUrl(gImg.url);
+                        if (!gSrc) return null;
+                        return (
+                          <figure
+                            key={gImg.id || gIdx}
+                            className={cn(
+                              "overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]",
+                              gImg.layout === "full-width" && "sm:col-span-2"
+                            )}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setLightboxImage(gSrc)}
+                              className="block w-full cursor-zoom-in overflow-hidden"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={gSrc}
+                                alt={gImg.caption || `${selectedDoc.title} image ${gIdx + 1}`}
+                                className={cn(
+                                  "w-full object-cover transition-transform duration-300 hover:scale-[1.02]",
+                                  gImg.layout === "full-width" ? "max-h-96" : "h-56"
+                                )}
+                              />
+                            </button>
+                            {gImg.caption && (
+                              <figcaption className="border-t border-[#101B33]/8 px-3.5 py-2 text-xs text-[#5B6A80]">
+                                {gImg.caption}
+                              </figcaption>
+                            )}
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
+
               {(prevDoc || nextDoc) && (
-                <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[#101B33]/10 pt-6 sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#101B33]/10 pt-6 sm:grid-cols-2">
                   {prevDoc ? (
-                    <button
-                      type="button"
-                      onClick={() => openDoc(prevDoc)}
-                      className="group flex cursor-pointer flex-col items-start rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-left transition-colors hover:border-[#244F91]/40 hover:bg-white"
+                    <Link
+                      href={`/docs/${encodeURIComponent(prevDoc.slug || prevDoc.id)}/`}
+                      className="group flex flex-col items-start rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-left transition-colors hover:border-[#244F91]/40 hover:bg-white"
                     >
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66748A]">
                         <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                         <span>Previous · {prevDoc.category}</span>
                       </span>
                       <span className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33] group-hover:text-[#244F91]">
-                        {prevDoc.title}
+                        {docDisplayTitle(prevDoc)}
                       </span>
-                    </button>
+                    </Link>
                   ) : (
                     <div />
                   )}
 
                   {nextDoc && (
-                    <button
-                      type="button"
-                      onClick={() => openDoc(nextDoc)}
-                      className="group flex cursor-pointer flex-col items-end rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-right transition-colors hover:border-[#244F91]/40 hover:bg-white"
+                    <Link
+                      href={`/docs/${encodeURIComponent(nextDoc.slug || nextDoc.id)}/`}
+                      className="group flex flex-col items-end rounded-xl border border-[#101B33]/10 bg-[#F7F9FC] p-4 text-right transition-colors hover:border-[#244F91]/40 hover:bg-white"
                     >
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66748A]">
                         <span>Next · {nextDoc.category}</span>
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </span>
                       <span className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-medium text-[#101B33] group-hover:text-[#244F91]">
-                        {nextDoc.title}
+                        {docDisplayTitle(nextDoc)}
                       </span>
-                    </button>
+                    </Link>
                   )}
                 </div>
               )}
+
+              {/* Internal SEO Cross-Links connecting every publication back to EQ14 core divisions */}
+              <aside className="mt-6 rounded-2xl border border-[#101B33]/10 bg-[#F7F9FC] p-5">
+                <p className="font-[family-name:var(--font-mono)] text-[10.5px] font-semibold tracking-[0.14em] text-[#244F91] uppercase">
+                  Explore EQ14 Capabilities
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <Link
+                    href="/corporate-training/"
+                    className="rounded-xl border border-[#101B33]/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#101B33] transition-colors hover:border-[#244F91]/40 hover:text-[#244F91]"
+                  >
+                    Corporate Training &amp; Leadership Programs →
+                  </Link>
+                  <Link
+                    href="/corporate-canvas/"
+                    className="rounded-xl border border-[#101B33]/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#101B33] transition-colors hover:border-[#244F91]/40 hover:text-[#244F91]"
+                  >
+                    Corporate Canvas Events &amp; Strategic Offsites →
+                  </Link>
+                  <Link
+                    href="/contact/"
+                    className="rounded-xl border border-[#101B33]/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#101B33] transition-colors hover:border-[#244F91]/40 hover:text-[#244F91]"
+                  >
+                    Request Program Proposal →
+                  </Link>
+                </div>
+              </aside>
             </article>
           ) : (
             /* ============================================================
@@ -568,7 +992,7 @@ export function DocsExperience() {
                ============================================================ */
             <div className="mx-auto max-w-5xl">
               <ParallaxLayer speed={-12}>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101B33]/10 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#101B33]/10 pb-6">
                   <h1 className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-tight text-[#101B33] sm:text-3xl">
                     {sectionHeading}
                   </h1>
@@ -595,17 +1019,17 @@ export function DocsExperience() {
                   </p>
                 </div>
               ) : (
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredDocs.map((item, idx) => {
                     const meta = CATEGORY_META[item.category] ?? CATEGORY_META.Article;
                     const CatIcon = meta.icon;
                     const coverSrc = resolvePublicMediaUrl(item.coverImageUrl);
                     return (
-                      <ParallaxLayer key={item.id} speed={idx % 3 === 1 ? 16 : 8}>
+                      <ParallaxLayer key={item.id} speed={idx % 3 === 1 ? 16 : 8} stretch>
                         <ScrollReveal delay={(idx % 3) * 0.04} className="h-full">
-                          <article
-                            onClick={() => openDoc(item)}
-                            className="group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#244F91]/40 hover:bg-white hover:shadow-sm"
+                          <Link
+                            href={`/docs/${encodeURIComponent(item.slug || item.id)}/`}
+                            className="group flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-xl border border-[#101B33]/10 bg-[#F7F9FC]/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#244F91]/40 hover:bg-white hover:shadow-sm"
                           >
                             <div>
                               {coverSrc && (
@@ -617,6 +1041,11 @@ export function DocsExperience() {
                                     unoptimized
                                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                                   />
+                                  {(item.galleryImages?.length ?? 0) > 0 && (
+                                    <span className="absolute right-2 bottom-2 rounded-md bg-[#101B33]/80 px-2 py-0.5 text-[10px] font-semibold text-white">
+                                      +{item.galleryImages?.length} photos
+                                    </span>
+                                  )}
                                 </div>
                               )}
 
@@ -635,7 +1064,7 @@ export function DocsExperience() {
                               </div>
 
                               <h2 className="mt-3 line-clamp-2 font-[family-name:var(--font-sora)] text-sm font-semibold leading-snug text-[#101B33] group-hover:text-[#244F91]">
-                                {item.title}
+                                {docDisplayTitle(item)}
                               </h2>
                               {item.summary.trim() && (
                                 <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#435066]">
@@ -657,7 +1086,7 @@ export function DocsExperience() {
                                 />
                               </span>
                             </div>
-                          </article>
+                          </Link>
                         </ScrollReveal>
                       </ParallaxLayer>
                     );
@@ -693,6 +1122,31 @@ export function DocsExperience() {
           </aside>
         )}
       </div>
+
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <button
+            type="button"
+            aria-label="Close image preview"
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-4 right-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={lightboxImage}
+            alt="Document visual preview"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }

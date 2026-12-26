@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import seoOverridesJson from "@/data/seo-overrides.json";
-import { fetchLiveSeoConfig } from "@/lib/seo";
+import { fetchLivePublicDocs, fetchLiveSeoConfig } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,23 @@ const DEFAULT_ROUTES: Array<{ path: string; changeFrequency: ChangeFreq; priorit
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const liveSeo = await fetchLiveSeoConfig(true);
+  const [liveSeo, liveDocs] = await Promise.all([
+    fetchLiveSeoConfig(true),
+    fetchLivePublicDocs(true),
+  ]);
+
+  const docEntries: MetadataRoute.Sitemap = liveDocs.map((doc) => {
+    const slugKey = encodeURIComponent(doc.slug || doc.id);
+    const parsedDate = new Date(doc.updatedAt || doc.publishedDate || Date.now());
+    return {
+      url: `${siteConfig.url}/docs/${slugKey}/`,
+      lastModified: Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate,
+      changeFrequency:
+        doc.category === "News" || doc.category === "Update" ? "weekly" : "monthly",
+      priority: doc.featured ? 0.85 : 0.75,
+    };
+  });
+
   const overridePages =
     liveSeo?.pages ??
     (
@@ -35,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )?.pages;
 
   if (Array.isArray(overridePages) && overridePages.length > 0) {
-    return overridePages
+    const pageEntries: MetadataRoute.Sitemap = overridePages
       .filter((p) => p.indexable !== false)
       .map((p) => {
         const cleanPath = p.path === "/" ? "/" : p.path.endsWith("/") ? p.path : `${p.path}/`;
@@ -46,12 +62,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: Number(p.priority ?? 0.7),
         };
       });
+    return [...pageEntries, ...docEntries];
   }
 
-  return DEFAULT_ROUTES.map(({ path, changeFrequency, priority }) => ({
-    url: `${siteConfig.url}${path}/`,
-    lastModified: SITEMAP_LAST_MODIFIED,
-    changeFrequency,
-    priority,
-  }));
+  return [
+    ...DEFAULT_ROUTES.map(({ path, changeFrequency, priority }) => ({
+      url: `${siteConfig.url}${path}/`,
+      lastModified: SITEMAP_LAST_MODIFIED,
+      changeFrequency,
+      priority,
+    })),
+    ...docEntries,
+  ];
 }

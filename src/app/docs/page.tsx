@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { DocsExperience } from "@/components/docs/DocsExperience";
 import {
   buildBreadcrumbSchema,
+  buildDocsCollectionItemListSchema,
   buildDynamicPageMetadata,
   buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
+  fetchLivePublicDocs,
   serializeJsonLd,
 } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const PAGE_DESCRIPTION =
   "Explore EQ14 Docs — articles, executive blogs, company news, and organizational achievements across Corporate Training and Corporate Canvas.";
@@ -32,6 +34,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DocsPage() {
+  const publishedDocs = await fetchLivePublicDocs(true);
   const docsSchemaGraph = await buildDynamicPageSchemaGraph({
     path: "/docs/",
     name: "EQ14 Docs — Articles, Blogs, News & Achievements",
@@ -43,6 +46,9 @@ export default async function DocsPage() {
         { name: "Home", path: "/" },
         { name: "Docs", path: "/docs/" },
       ]),
+      ...(publishedDocs.length > 0
+        ? [buildDocsCollectionItemListSchema(publishedDocs)]
+        : []),
     ],
   });
 
@@ -52,7 +58,7 @@ export default async function DocsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(docsSchemaGraph) }}
       />
-      <DocsExperience />
+      <DocsExperience initialDocs={publishedDocs} />
     </>
   );
 }

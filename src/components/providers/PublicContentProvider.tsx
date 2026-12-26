@@ -21,6 +21,20 @@ import {
 } from "@/lib/siteBuilderMerge";
 
 export type PublicDocsCategory = "Article" | "Blog" | "News" | "Achievement" | "Update";
+export type PublicDocsCoverPosition =
+  | "top-banner"
+  | "hero-wide"
+  | "left-split"
+  | "right-split"
+  | "compact-inline"
+  | "none";
+
+export interface PublicDocsGalleryImage {
+  id: string;
+  url: string;
+  caption?: string;
+  layout?: "grid" | "full-width" | "left-float" | "right-float";
+}
 
 export interface PublicDocsItem {
   id: string;
@@ -32,6 +46,8 @@ export interface PublicDocsItem {
   author: string;
   tag: string;
   coverImageUrl: string;
+  coverPosition?: PublicDocsCoverPosition;
+  galleryImages?: PublicDocsGalleryImage[];
   publishedDate: string;
   featured: boolean;
   showInUpdates?: boolean;

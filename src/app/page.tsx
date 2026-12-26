@@ -10,10 +10,11 @@ import {
   buildDynamicPageMetadata,
   buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
+  fetchLivePublicDocs,
   serializeJsonLd,
 } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const PAGE_TITLE = "EQ14 | Empower. Evolve. Execute.";
 const PAGE_DESCRIPTION = siteConfig.brandStatement.endsWith(".")
@@ -31,11 +32,14 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const homeSchemaGraph = await buildDynamicPageSchemaGraph({
-    path: "/",
-    name: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-  });
+  const [homeSchemaGraph, publishedDocs] = await Promise.all([
+    buildDynamicPageSchemaGraph({
+      path: "/",
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+    }),
+    fetchLivePublicDocs(true),
+  ]);
 
   return (
     <>
@@ -46,7 +50,7 @@ export default async function HomePage() {
         }}
       />
       <HeroSection />
-      <AboutSection />
+      <AboutSection initialDocs={publishedDocs} />
       <DivisionsStripSection />
       <FaqSection page="home" />
       <FinalCTASection />

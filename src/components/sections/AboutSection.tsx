@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { m, useMotionTemplate, useMotionValue } from "motion/react";
-import { Calendar, Sparkles } from "lucide-react";
+import { AnimatePresence, m, useMotionTemplate, useMotionValue } from "motion/react";
+import {
+  ArrowRight,
+  Calendar,
+  Sparkles,
+} from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { FayolAnimatedBackdrop } from "./FayolAnimatedBackdrop";
 import { SectionBackdrop } from "./SectionBackdrop";
@@ -235,67 +238,84 @@ function formatTickerDate(raw: string): string {
   });
 }
 
-function DocsTickerRow({ doc }: { doc: PublicDocsItem }) {
-  const badgeClass = DOC_BADGE_TONE[doc.category] ?? DOC_BADGE_TONE.Article;
-  const coverSrc = resolvePublicMediaUrl(doc.coverImageUrl);
-  return (
-    <Link
-      href={`/docs?post=${encodeURIComponent(doc.slug || doc.id)}`}
-      onClick={(e) => e.stopPropagation()}
-      className="group flex items-start gap-3 border-b border-[#101B33]/8 px-4 py-3.5 transition-colors hover:bg-[#F7F9FC] sm:px-5"
-    >
-      {coverSrc && (
-        <div className="relative mt-0.5 h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-[#101B33]/10 bg-[#F4F6F9]">
-          <Image
-            src={coverSrc}
-            alt={doc.title}
-            fill
-            unoptimized
-            className="object-cover transition-transform duration-200 group-hover:scale-105"
-          />
-        </div>
-      )}
-
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-semibold",
-                badgeClass
-              )}
-            >
-              {doc.category}
-            </span>
-            {doc.featured && (
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFCA20]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#735922]">
-                <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-                <span>Featured</span>
-              </span>
-            )}
-          </div>
-          <span className="inline-flex items-center gap-1 text-[11px] text-[#66748A]">
-            <Calendar className="h-3 w-3" aria-hidden="true" />
-            <span>{formatTickerDate(doc.publishedDate)}</span>
-          </span>
-        </div>
-
-        <h3 className="mt-1.5 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#101B33] group-hover:text-[#244F91]">
-          {doc.title}
-        </h3>
-        {doc.summary.trim() && (
-          <p className="mt-1 line-clamp-1 text-xs text-[#435066]">{doc.summary}</p>
-        )}
-      </div>
-    </Link>
-  );
+function extractFirstBodyImage(content: string): string {
+  const raw = String(content || "");
+  const htmlMatch = /<img\b[^>]*?\bsrc\s*=\s*(['"])([^'"]+)\1/i.exec(raw);
+  if (htmlMatch?.[2]) return htmlMatch[2].trim();
+  const mdMatch = /!\[[^\]]*\]\(([^)]+)\)/.exec(raw);
+  if (mdMatch?.[1]) return mdMatch[1].trim();
+  return "";
 }
 
-export function AboutSection() {
+interface UpdateShowcaseSlide {
+  key: string;
+  doc: PublicDocsItem;
+  imageUrl: string;
+  isImageOnly: boolean;
+  caption: string;
+}
+
+function buildUpdateSlides(docs: PublicDocsItem[]): UpdateShowcaseSlide[] {
+  const slides: UpdateShowcaseSlide[] = [];
+  for (const doc of docs) {
+    const galleryCaptionMap = new Map<string, string>();
+    const rawUrls: string[] = [];
+
+    if (doc.coverImageUrl?.trim()) {
+      rawUrls.push(doc.coverImageUrl.trim());
+    }
+    if (Array.isArray(doc.galleryImages)) {
+      for (const g of doc.galleryImages) {
+        if (g?.url?.trim()) {
+          const resolved = resolvePublicMediaUrl(g.url.trim());
+          if (resolved && g.caption?.trim()) {
+            galleryCaptionMap.set(resolved, g.caption.trim());
+          }
+          rawUrls.push(g.url.trim());
+        }
+      }
+    }
+    const bodyImg = extractFirstBodyImage(doc.content);
+    if (bodyImg) {
+      rawUrls.push(bodyImg);
+    }
+
+    const uniqueImages = Array.from(
+      new Set(rawUrls.map((u) => resolvePublicMediaUrl(u)).filter(Boolean))
+    );
+    const hasWrittenText = Boolean(doc.title.trim() || doc.summary.trim());
+
+    if (uniqueImages.length === 0) {
+      slides.push({
+        key: `${doc.id}-text`,
+        doc,
+        imageUrl: "",
+        isImageOnly: false,
+        caption: "",
+      });
+      continue;
+    }
+
+    uniqueImages.forEach((imgUrl, idx) => {
+      slides.push({
+        key: `${doc.id}-img-${idx}`,
+        doc,
+        imageUrl: imgUrl,
+        isImageOnly: doc.category === "Update" && !hasWrittenText,
+        caption: galleryCaptionMap.get(imgUrl) || "",
+      });
+    });
+  }
+  return slides;
+}
+
+export function AboutSection({ initialDocs }: { initialDocs?: PublicDocsItem[] } = {}) {
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const [activePrincipleIdx, setActivePrincipleIdx] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [updatesPaused, setUpdatesPaused] = useState(false);
 
   const fayolPointerX = useMotionValue(50);
   const fayolPointerY = useMotionValue(50);
@@ -311,8 +331,12 @@ export function AboutSection() {
 
   const {
     siteContent: { about },
-    docs,
+    docs: liveDocs,
   } = usePublicContent();
+  const docs = useMemo(
+    () => (liveDocs.length > 0 ? liveDocs : (initialDocs ?? [])),
+    [liveDocs, initialDocs]
+  );
   const { ui: uiContent } = useLiveSiteData();
 
   const fayolPrinciples = useMemo<FayolPrinciple[]>(
@@ -336,7 +360,7 @@ export function AboutSection() {
   const updatesEnabled = about.updatesEnabled !== false;
   const updatesHeading = about.updatesHeading?.trim() || uiContent.aboutSection.updatesHeading;
   const categoryFilter = about.updatesCategoryFilter || "All";
-  const maxItems = Math.max(1, Math.min(20, Number(about.updatesMaxItems || 8)));
+  const maxItems = Math.max(1, Math.min(20, Number(about.updatesMaxItems || 10)));
   const speedSeconds = Math.max(6, Math.min(60, Number(about.updatesSpeedSeconds || 22)));
 
   const feedDocs = useMemo(() => {
@@ -350,7 +374,20 @@ export function AboutSection() {
       .slice(0, maxItems);
   }, [docs, categoryFilter, maxItems]);
 
-  const shouldScroll = feedDocs.length >= 2;
+  const updateSlides = useMemo(() => buildUpdateSlides(feedDocs), [feedDocs]);
+  const slideIntervalMs = Math.max(2400, Math.min(7000, Math.round((speedSeconds / 6) * 1000)));
+
+  useEffect(() => {
+    if (reducedMotion || updatesPaused || updateSlides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveSlideIdx((prev) => (prev + 1) % updateSlides.length);
+    }, slideIntervalMs);
+    return () => window.clearInterval(timer);
+  }, [reducedMotion, updatesPaused, updateSlides.length, slideIntervalMs]);
+
+  const currentSlideIndex =
+    updateSlides.length > 0 ? activeSlideIdx % updateSlides.length : 0;
+  const currentSlide = updateSlides.length > 0 ? updateSlides[currentSlideIndex] : null;
 
   return (
     <section
@@ -388,7 +425,15 @@ export function AboutSection() {
                       />
 
                       <div
-                        onClick={() => router.push("/docs")}
+                        onClick={() =>
+                          router.push(
+                            currentSlide
+                              ? `/docs/${encodeURIComponent(currentSlide.doc.slug || currentSlide.doc.id)}/`
+                              : "/docs/"
+                          )
+                        }
+                        onMouseEnter={() => setUpdatesPaused(true)}
+                        onMouseLeave={() => setUpdatesPaused(false)}
                         className="group/mac relative cursor-pointer select-none overflow-hidden rounded-tl-[24px] rounded-tr-xl rounded-br-[24px] rounded-bl-xl border border-[#101B33]/14 bg-white shadow-[0_18px_40px_-24px_rgba(16,27,51,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#244F91]/40"
                       >
                         {/* macOS Window Chrome Header */}
@@ -406,7 +451,7 @@ export function AboutSection() {
                           <span aria-hidden="true" />
                         </div>
 
-                        {/* Dotted Blueprint Canvas Body */}
+                        {/* Dotted Blueprint Canvas Body — Animated One-by-One Visual Showcase */}
                         <div
                           className="relative bg-white"
                           style={{
@@ -415,8 +460,8 @@ export function AboutSection() {
                             backgroundSize: "18px 18px",
                           }}
                         >
-                          {feedDocs.length === 0 ? (
-                            <div className="relative flex min-h-[210px] items-center justify-center overflow-hidden sm:min-h-[230px]">
+                          {!currentSlide ? (
+                            <div className="relative flex min-h-[236px] items-center justify-center overflow-hidden sm:min-h-[260px]">
                               <svg
                                 aria-hidden="true"
                                 viewBox="0 0 240 160"
@@ -430,36 +475,149 @@ export function AboutSection() {
                               </svg>
                             </div>
                           ) : (
-                            <div className="eq14-updates-viewport relative h-[236px] overflow-hidden bg-white/88 sm:h-[258px]">
-                              <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-4 bg-gradient-to-b from-white to-transparent"
-                              />
-                              <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 bg-gradient-to-t from-white to-transparent"
-                              />
-
-                              {shouldScroll ? (
-                                <div
-                                  className="eq14-updates-track"
-                                  style={{ animationDuration: `${speedSeconds}s` }}
+                            <div className="relative flex min-h-[246px] flex-col justify-between bg-white/90 sm:min-h-[272px]">
+                              <AnimatePresence mode="wait">
+                                <m.div
+                                  key={currentSlide.key}
+                                  initial={
+                                    reducedMotion
+                                      ? false
+                                      : { opacity: 0, x: 18, scale: 0.985 }
+                                  }
+                                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                                  exit={
+                                    reducedMotion
+                                      ? undefined
+                                      : { opacity: 0, x: -18, scale: 0.985 }
+                                  }
+                                  transition={{ duration: 0.38, ease: EQ14_EASE.executive }}
+                                  className="flex flex-1 flex-col"
                                 >
-                                  <div>
-                                    {feedDocs.map((doc) => (
-                                      <DocsTickerRow key={`a-${doc.id}`} doc={doc} />
-                                    ))}
-                                  </div>
-                                  <div aria-hidden="true">
-                                    {feedDocs.map((doc) => (
-                                      <DocsTickerRow key={`b-${doc.id}`} doc={doc} />
-                                    ))}
-                                  </div>
-                                </div>
-                              ) : (
-                                <div>
-                                  {feedDocs.map((doc) => (
-                                    <DocsTickerRow key={doc.id} doc={doc} />
+                                  {currentSlide.imageUrl ? (
+                                    currentSlide.isImageOnly ? (
+                                      <div className="relative h-[226px] w-full overflow-hidden bg-[#F7F9FC] sm:h-[252px]">
+                                        <Image
+                                          src={currentSlide.imageUrl}
+                                          alt={
+                                            currentSlide.caption ||
+                                            currentSlide.doc.title ||
+                                            "EQ14 Update"
+                                          }
+                                          fill
+                                          unoptimized
+                                          className="object-cover transition-transform duration-500 group-hover/mac:scale-[1.03]"
+                                        />
+                                        {currentSlide.caption && (
+                                          <span className="absolute right-3 bottom-2.5 left-3 truncate rounded-lg bg-[#101B33]/80 px-2.5 py-1 text-center text-[11px] font-medium text-white backdrop-blur-xs">
+                                            {currentSlide.caption}
+                                          </span>
+                                        )}
+                                      </div>
+                                    ) : (
+                                      <div className="flex flex-1 flex-col">
+                                        <div className="relative h-[152px] w-full overflow-hidden border-b border-[#101B33]/8 bg-[#F4F6F9] sm:h-[172px]">
+                                          <Image
+                                            src={currentSlide.imageUrl}
+                                            alt={currentSlide.doc.title || "EQ14 Update"}
+                                            fill
+                                            unoptimized
+                                            className="object-cover transition-transform duration-500 group-hover/mac:scale-[1.03]"
+                                          />
+                                          <span
+                                            className={cn(
+                                              "absolute top-2.5 left-3 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-md",
+                                              (
+                                                DOC_BADGE_TONE[currentSlide.doc.category] ??
+                                                DOC_BADGE_TONE.Article
+                                              ),
+                                              "bg-white/92"
+                                            )}
+                                          >
+                                            {currentSlide.doc.category}
+                                          </span>
+                                        </div>
+
+                                        <div className="px-4 py-3 sm:px-5">
+                                          <div className="flex items-center justify-between gap-2 text-[10.5px] text-[#66748A]">
+                                            <span className="inline-flex items-center gap-1">
+                                              <Calendar className="h-3 w-3" aria-hidden="true" />
+                                              <span>
+                                                {formatTickerDate(currentSlide.doc.publishedDate)}
+                                              </span>
+                                            </span>
+                                            {currentSlide.doc.featured && (
+                                              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFCA20]/25 px-1.5 py-0.5 text-[10px] font-semibold text-[#735922]">
+                                                <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                                                <span>Featured</span>
+                                              </span>
+                                            )}
+                                          </div>
+                                          <h3 className="mt-1 line-clamp-1 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#101B33] group-hover/mac:text-[#244F91]">
+                                            {currentSlide.doc.title.trim() || "EQ14 Highlight"}
+                                          </h3>
+                                          {(currentSlide.caption || currentSlide.doc.summary.trim()) && (
+                                            <p className="mt-0.5 line-clamp-1 text-xs text-[#435066]">
+                                              {currentSlide.caption || currentSlide.doc.summary}
+                                            </p>
+                                          )}
+                                        </div>
+                                      </div>
+                                    )
+                                  ) : (
+                                    <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-6">
+                                      <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span
+                                          className={cn(
+                                            "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold",
+                                            DOC_BADGE_TONE[currentSlide.doc.category] ??
+                                              DOC_BADGE_TONE.Article
+                                          )}
+                                        >
+                                          {currentSlide.doc.category}
+                                        </span>
+                                        <span className="inline-flex items-center gap-1 text-[11px] text-[#66748A]">
+                                          <Calendar className="h-3 w-3" aria-hidden="true" />
+                                          <span>
+                                            {formatTickerDate(currentSlide.doc.publishedDate)}
+                                          </span>
+                                        </span>
+                                      </div>
+                                      <h3 className="mt-3 line-clamp-2 font-[family-name:var(--font-sora)] text-base font-semibold leading-snug text-[#101B33] group-hover/mac:text-[#244F91]">
+                                        {currentSlide.doc.title}
+                                      </h3>
+                                      {currentSlide.doc.summary.trim() && (
+                                        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#435066]">
+                                          {currentSlide.doc.summary}
+                                        </p>
+                                      )}
+                                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#244F91]">
+                                        <span>Read Publication</span>
+                                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                      </span>
+                                    </div>
+                                  )}
+                                </m.div>
+                              </AnimatePresence>
+
+                              {/* Clean Minimal Slide Dots (no extra links) */}
+                              {updateSlides.length > 1 && (
+                                <div className="flex items-center justify-center gap-1.5 border-t border-[#101B33]/8 bg-[#F7F9FC]/90 px-4 py-2">
+                                  {updateSlides.slice(0, 10).map((s, sIdx) => (
+                                    <button
+                                      key={s.key}
+                                      type="button"
+                                      aria-label={`Show update ${sIdx + 1}`}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setActiveSlideIdx(sIdx);
+                                      }}
+                                      className={cn(
+                                        "h-1.5 cursor-pointer rounded-full transition-all",
+                                        currentSlideIndex === sIdx
+                                          ? "w-4 bg-[#244F91]"
+                                          : "w-1.5 bg-[#101B33]/20 hover:bg-[#101B33]/40"
+                                      )}
+                                    />
                                   ))}
                                 </div>
                               )}
