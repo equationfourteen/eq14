@@ -31,9 +31,10 @@ export async function GET() {
           ...liveDocs.slice(0, 30).map((doc) => {
             const slugKey = encodeURIComponent(doc.slug || doc.id);
             const url = `${siteConfig.url}/docs/${slugKey}/`;
+            const label = doc.title.trim() || "EQ14 Photo Update";
             const meta = [doc.category, doc.tag, doc.publishedDate].filter(Boolean).join(" | ");
             const summary = doc.summary.trim() ? `: ${doc.summary.trim()}` : "";
-            return `- [${doc.title}](${url}) (${meta})${summary}`;
+            return `- [${label}](${url}) (${meta})${summary}`;
           }),
         ].join("\n")
       : "";

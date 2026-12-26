@@ -84,6 +84,18 @@ export function SeoRuntimeSync() {
               addressLocality: org.addressLocality,
               addressCountry: org.addressCountry,
             },
+            ...(org.areaServed?.trim()
+              ? {
+                  areaServed: org.areaServed
+                    .split(/[,&/]/)
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                    .map((name) => ({
+                      "@type": name.toLowerCase() === "india" ? "Country" : "Place",
+                      name,
+                    })),
+                }
+              : {}),
           },
           ...(pageRule
             ? [

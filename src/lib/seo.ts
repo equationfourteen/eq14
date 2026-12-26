@@ -22,6 +22,19 @@ interface SeoOverridePage {
   keywords?: SeoOverrideKeyword[];
 }
 
+interface SeoFaqItemShape {
+  question: string;
+  answer: string;
+}
+
+export interface SeoFaqCollectionShape {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  path: string;
+  items: SeoFaqItemShape[];
+}
+
 interface SeoOverridesShape {
   pages?: SeoOverridePage[];
   aeo?: {
@@ -35,6 +48,12 @@ interface SeoOverridesShape {
       streetAddress?: string;
       addressLocality?: string;
       addressCountry?: string;
+      areaServed?: string;
+    };
+    faqs?: {
+      home?: SeoFaqCollectionShape;
+      training?: SeoFaqCollectionShape;
+      canvas?: SeoFaqCollectionShape;
     };
   };
   geo?: {
@@ -297,10 +316,23 @@ export function buildRootSchemaGraph(liveOverrides?: SeoOverridesShape | null) {
           addressLocality: orgOverride?.addressLocality?.trim() || "Indore",
           addressCountry: orgOverride?.addressCountry?.trim() || "IN",
         },
-        areaServed: [
-          { "@type": "Country", name: "India" },
-          { "@type": "Place", name: "International" },
-        ],
+        areaServed: (() => {
+          const rawArea = orgOverride?.areaServed?.trim();
+          if (!rawArea) {
+            return [
+              { "@type": "Country", name: "India" },
+              { "@type": "Place", name: "International" },
+            ];
+          }
+          const parts = rawArea
+            .split(/[,&/]/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          return (parts.length > 0 ? parts : [rawArea]).map((name) => ({
+            "@type": name.toLowerCase() === "india" ? "Country" : "Place",
+            name,
+          }));
+        })(),
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -328,6 +360,17 @@ export function buildRootSchemaGraph(liveOverrides?: SeoOverridesShape | null) {
 export async function buildDynamicRootSchemaGraph() {
   const liveSeo = await fetchLiveSeoConfig();
   return buildRootSchemaGraph(liveSeo);
+}
+
+export async function fetchLiveFaqCollection(
+  page: "home" | "training" | "canvas"
+): Promise<SeoFaqCollectionShape | null> {
+  const liveSeo = await fetchLiveSeoConfig();
+  const col = liveSeo?.aeo?.faqs?.[page];
+  if (col && Array.isArray(col.items) && col.items.length > 0) {
+    return col;
+  }
+  return null;
 }
 
 export interface BreadcrumbItem {

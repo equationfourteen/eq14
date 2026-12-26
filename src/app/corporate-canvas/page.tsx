@@ -12,6 +12,7 @@ import {
   buildItemListSchema,
   buildServiceSchema,
   CANVAS_OG_IMAGE,
+  fetchLiveFaqCollection,
   serializeJsonLd,
 } from "@/lib/seo";
 
@@ -41,44 +42,47 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CorporateCanvasPage() {
-  const canvasSchemaGraph = await buildDynamicPageSchemaGraph({
-    path: "/corporate-canvas/",
-    name: "EQ14 Corporate Canvas",
-    description: PAGE_DESCRIPTION,
-    hasBreadcrumb: true,
-    keywords: DEFAULT_CANVAS_KEYWORDS,
-    extraNodes: [
-      buildBreadcrumbSchema("/corporate-canvas/", [
-        { name: "Home", path: "/" },
-        { name: "Corporate Canvas", path: "/corporate-canvas/" },
-      ]),
-      buildServiceSchema({
-        path: "/corporate-canvas/",
-        idFragment: "service",
-        name: corporateCanvasData.divisionName,
-        serviceType: "Corporate Events, Leadership Retreats and Business Strategy Canvases",
-        description: PAGE_DESCRIPTION,
-      }),
-      buildItemListSchema(
-        "/corporate-canvas/",
-        "event-portfolio",
-        "EQ14 Corporate Canvas Event & Experience Portfolio",
-        corporateCanvasEventsData.portfolio.map((cat) => ({
-          name: cat.title,
-          description: cat.items.join(", "),
-        }))
-      ),
-      buildItemListSchema(
-        "/corporate-canvas/",
-        "idea-to-execute",
-        "EQ14 Idea to Execute Pipeline",
-        corporateCanvasData.ideaToExecute.stages.map((stage) => ({
-          name: `${stage.step}. ${stage.title}`,
-          description: stage.summary,
-        }))
-      ),
-    ],
-  });
+  const [canvasSchemaGraph, initialCanvasFaqs] = await Promise.all([
+    buildDynamicPageSchemaGraph({
+      path: "/corporate-canvas/",
+      name: "EQ14 Corporate Canvas",
+      description: PAGE_DESCRIPTION,
+      hasBreadcrumb: true,
+      keywords: DEFAULT_CANVAS_KEYWORDS,
+      extraNodes: [
+        buildBreadcrumbSchema("/corporate-canvas/", [
+          { name: "Home", path: "/" },
+          { name: "Corporate Canvas", path: "/corporate-canvas/" },
+        ]),
+        buildServiceSchema({
+          path: "/corporate-canvas/",
+          idFragment: "service",
+          name: corporateCanvasData.divisionName,
+          serviceType: "Corporate Events, Leadership Retreats and Business Strategy Canvases",
+          description: PAGE_DESCRIPTION,
+        }),
+        buildItemListSchema(
+          "/corporate-canvas/",
+          "event-portfolio",
+          "EQ14 Corporate Canvas Event & Experience Portfolio",
+          corporateCanvasEventsData.portfolio.map((cat) => ({
+            name: cat.title,
+            description: cat.items.join(", "),
+          }))
+        ),
+        buildItemListSchema(
+          "/corporate-canvas/",
+          "idea-to-execute",
+          "EQ14 Idea to Execute Pipeline",
+          corporateCanvasData.ideaToExecute.stages.map((stage) => ({
+            name: `${stage.step}. ${stage.title}`,
+            description: stage.summary,
+          }))
+        ),
+      ],
+    }),
+    fetchLiveFaqCollection("canvas"),
+  ]);
 
   return (
     <>
@@ -89,7 +93,7 @@ export default async function CorporateCanvasPage() {
         }}
       />
       <CanvasExperience />
-      <FaqSection page="canvas" />
+      <FaqSection page="canvas" initialCollection={initialCanvasFaqs} />
     </>
   );
 }

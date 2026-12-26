@@ -10,6 +10,7 @@ import {
   buildDynamicPageMetadata,
   buildDynamicPageSchemaGraph,
   DEFAULT_OG_IMAGE,
+  fetchLiveFaqCollection,
   fetchLivePublicDocs,
   serializeJsonLd,
 } from "@/lib/seo";
@@ -32,13 +33,14 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [homeSchemaGraph, publishedDocs] = await Promise.all([
+  const [homeSchemaGraph, publishedDocs, initialHomeFaqs] = await Promise.all([
     buildDynamicPageSchemaGraph({
       path: "/",
       name: PAGE_TITLE,
       description: PAGE_DESCRIPTION,
     }),
     fetchLivePublicDocs(true),
+    fetchLiveFaqCollection("home"),
   ]);
 
   return (
@@ -52,7 +54,7 @@ export default async function HomePage() {
       <HeroSection />
       <AboutSection initialDocs={publishedDocs} />
       <DivisionsStripSection />
-      <FaqSection page="home" />
+      <FaqSection page="home" initialCollection={initialHomeFaqs} />
       <FinalCTASection />
     </>
   );

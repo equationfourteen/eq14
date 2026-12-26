@@ -11,6 +11,7 @@ import {
   buildDynamicPageSchemaGraph,
   buildItemListSchema,
   buildServiceSchema,
+  fetchLiveFaqCollection,
   serializeJsonLd,
   TRAINING_OG_IMAGE,
 } from "@/lib/seo";
@@ -39,53 +40,56 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CorporateTrainingPage() {
-  const trainingSchemaGraph = await buildDynamicPageSchemaGraph({
-    path: "/corporate-training/",
-    name: "EQ14 Corporate Training",
-    description: PAGE_DESCRIPTION,
-    hasBreadcrumb: true,
-    keywords: DEFAULT_TRAINING_KEYWORDS,
-    extraNodes: [
-      buildBreadcrumbSchema("/corporate-training/", [
-        { name: "Home", path: "/" },
-        { name: "Corporate Training", path: "/corporate-training/" },
-      ]),
-      buildServiceSchema({
-        path: "/corporate-training/",
-        idFragment: "service",
-        name: corporateTrainingData.divisionName,
-        serviceType: "Corporate Training and Leadership Development",
-        description: PAGE_DESCRIPTION,
-      }),
-      buildItemListSchema(
-        "/corporate-training/",
-        "training-domains",
-        "EQ14 Corporate Training Capability Directory",
-        corporateTrainingData.categories.map((cat) => ({
-          name: cat.title,
-          description: cat.focus,
-        }))
-      ),
-      buildItemListSchema(
-        "/corporate-training/",
-        "practice-tracks",
-        "EQ14 Corporate Training Practice Tracks",
-        corporateTrainingExtendedData.tracks.map((track) => ({
-          name: track.title,
-          description: `${track.subtitle}: ${track.description}`,
-        }))
-      ),
-      buildItemListSchema(
-        "/corporate-training/",
-        "delivery-methodology",
-        "EQ14 Engagement Methodology",
-        corporateTrainingData.methodology.map((stage) => ({
-          name: `${stage.step}. ${stage.title}`,
-          description: stage.summary,
-        }))
-      ),
-    ],
-  });
+  const [trainingSchemaGraph, initialTrainingFaqs] = await Promise.all([
+    buildDynamicPageSchemaGraph({
+      path: "/corporate-training/",
+      name: "EQ14 Corporate Training",
+      description: PAGE_DESCRIPTION,
+      hasBreadcrumb: true,
+      keywords: DEFAULT_TRAINING_KEYWORDS,
+      extraNodes: [
+        buildBreadcrumbSchema("/corporate-training/", [
+          { name: "Home", path: "/" },
+          { name: "Corporate Training", path: "/corporate-training/" },
+        ]),
+        buildServiceSchema({
+          path: "/corporate-training/",
+          idFragment: "service",
+          name: corporateTrainingData.divisionName,
+          serviceType: "Corporate Training and Leadership Development",
+          description: PAGE_DESCRIPTION,
+        }),
+        buildItemListSchema(
+          "/corporate-training/",
+          "training-domains",
+          "EQ14 Corporate Training Capability Directory",
+          corporateTrainingData.categories.map((cat) => ({
+            name: cat.title,
+            description: cat.focus,
+          }))
+        ),
+        buildItemListSchema(
+          "/corporate-training/",
+          "practice-tracks",
+          "EQ14 Corporate Training Practice Tracks",
+          corporateTrainingExtendedData.tracks.map((track) => ({
+            name: track.title,
+            description: `${track.subtitle}: ${track.description}`,
+          }))
+        ),
+        buildItemListSchema(
+          "/corporate-training/",
+          "delivery-methodology",
+          "EQ14 Engagement Methodology",
+          corporateTrainingData.methodology.map((stage) => ({
+            name: `${stage.step}. ${stage.title}`,
+            description: stage.summary,
+          }))
+        ),
+      ],
+    }),
+    fetchLiveFaqCollection("training"),
+  ]);
 
   return (
     <>
@@ -96,7 +100,7 @@ export default async function CorporateTrainingPage() {
         }}
       />
       <TrainingExperience />
-      <FaqSection page="training" />
+      <FaqSection page="training" initialCollection={initialTrainingFaqs} />
     </>
   );
 }

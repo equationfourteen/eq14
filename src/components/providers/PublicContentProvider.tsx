@@ -129,6 +129,7 @@ export interface PublicSeoConfig {
       streetAddress: string;
       addressLocality: string;
       addressCountry: string;
+      areaServed?: string;
     };
     faqs?: {
       home?: PublicFaqCollection;

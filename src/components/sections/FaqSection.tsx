@@ -7,7 +7,11 @@ import React from "react";
 import { ChevronDown } from "lucide-react";
 import { usePublicContent } from "@/components/providers/PublicContentProvider";
 import { type FaqPageKey } from "@/data/faq";
-import { buildFaqPageSchema, serializeJsonLd } from "@/lib/seo";
+import {
+  buildFaqPageSchema,
+  serializeJsonLd,
+  type SeoFaqCollectionShape,
+} from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
 
@@ -63,21 +67,17 @@ const TONE_CLASSES: Record<
 interface FaqSectionProps {
   page: FaqPageKey;
   id?: string;
+  initialCollection?: SeoFaqCollectionShape | null;
 }
 
-export function FaqSection({ page, id = "faq" }: FaqSectionProps) {
-  const { seoConfig, siteBuilder, live, isLiveSynced } = usePublicContent();
-  const hasBuilderFaqs = Boolean(
-    siteBuilder &&
-      typeof siteBuilder === "object" &&
-      (siteBuilder as Record<string, unknown>).faqContent
-  );
+export function FaqSection({ page, id = "faq", initialCollection = null }: FaqSectionProps) {
+  const { seoConfig, live, isLiveSynced } = usePublicContent();
   const seoFaqs = isLiveSynced ? seoConfig?.aeo?.faqs?.[page] : undefined;
   const collection =
-    hasBuilderFaqs && live.faqContent[page]?.items?.length > 0
-      ? live.faqContent[page]
-      : seoFaqs && Array.isArray(seoFaqs.items) && seoFaqs.items.length > 0
-        ? seoFaqs
+    seoFaqs && Array.isArray(seoFaqs.items) && seoFaqs.items.length > 0
+      ? seoFaqs
+      : initialCollection && Array.isArray(initialCollection.items) && initialCollection.items.length > 0
+        ? initialCollection
         : live.faqContent[page];
   const styles = TONE_CLASSES[page];
   const faqSchema = buildFaqPageSchema(collection.path, collection.items);
