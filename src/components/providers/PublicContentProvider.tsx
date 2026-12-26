@@ -360,9 +360,11 @@ export function PublicContentProvider({ children }: { children: React.ReactNode 
     loadLatest(true);
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onVisibility);
+    const keepAliveTimer = window.setInterval(() => loadLatest(false), 10 * 60 * 1000);
 
     return () => {
       window.clearTimeout(retryTimer);
+      window.clearInterval(keepAliveTimer);
       activeController?.abort();
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVisibility);
