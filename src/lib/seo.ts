@@ -1,7 +1,26 @@
+import http from "node:http";
+import https from "node:https";
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/siteConfig";
 import seoOverridesJson from "@/data/seo-overrides.json";
 import type { PublicDocsItem } from "@/components/providers/PublicContentProvider";
+import {
+  absoluteUrl,
+  buildFaqPageSchema,
+  normalizeTrailingSlashPath,
+  serializeJsonLd,
+  type FaqSchemaItem,
+  type SeoFaqCollectionShape,
+} from "@/lib/seo-client";
+
+export {
+  absoluteUrl,
+  buildFaqPageSchema,
+  normalizeTrailingSlashPath,
+  serializeJsonLd,
+  type FaqSchemaItem,
+  type SeoFaqCollectionShape,
+};
 
 interface SeoOverrideKeyword {
   keyword: string;
@@ -20,19 +39,6 @@ interface SeoOverridePage {
   priority?: number;
   changeFrequency?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   keywords?: SeoOverrideKeyword[];
-}
-
-interface SeoFaqItemShape {
-  question: string;
-  answer: string;
-}
-
-export interface SeoFaqCollectionShape {
-  eyebrow: string;
-  heading: string;
-  subheading: string;
-  path: string;
-  items: SeoFaqItemShape[];
 }
 
 interface SeoOverridesShape {
@@ -64,6 +70,68 @@ interface SeoOverridesShape {
 
 const seoOverrides = seoOverridesJson as SeoOverridesShape;
 const PRODUCTION_API_ORIGIN = "https://eq14-backend.onrender.com";
+const SEO_CACHE_TTL_MS = 60_000;
+
+let cachedSeoConfig: { value: SeoOverridesShape | null; fetchedAt: number } | null = null;
+let cachedPublicDocs: { value: PublicDocsItem[]; fetchedAt: number } | null = null;
+
+function requestJsonNative<T>(urlStr: string, timeoutMs = 4000): Promise<T | null> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (val: T | null) => {
+      if (!settled) {
+        settled = true;
+        resolve(val);
+      }
+    };
+
+    try {
+      const parsed = new URL(urlStr);
+      // Prefer IPv4 loopback when localhost is used on Windows Node dev environments
+      if (parsed.hostname === "localhost") {
+        parsed.hostname = "127.0.0.1";
+      }
+      const client = parsed.protocol === "https:" ? https : http;
+      const req = client.request(
+        parsed,
+        {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          timeout: timeoutMs,
+        },
+        (res) => {
+          if (!res.statusCode || res.statusCode < 200 || res.statusCode >= 300) {
+            res.resume();
+            finish(null);
+            return;
+          }
+          const chunks: Buffer[] = [];
+          res.on("data", (chunk: Buffer | string) => {
+            chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+          });
+          res.on("end", () => {
+            try {
+              const raw = Buffer.concat(chunks).toString("utf8");
+              finish(JSON.parse(raw) as T);
+            } catch {
+              finish(null);
+            }
+          });
+          res.on("error", () => finish(null));
+        }
+      );
+
+      req.on("timeout", () => {
+        req.destroy();
+        finish(null);
+      });
+      req.on("error", () => finish(null));
+      req.end();
+    } catch {
+      finish(null);
+    }
+  });
+}
 
 export function resolveServerApiOrigin(): string | null {
   const explicit = process.env.NEXT_PUBLIC_PUBLIC_API_URL?.trim();
@@ -87,25 +155,21 @@ export function resolveServerApiOrigin(): string | null {
 export async function fetchLiveSeoConfig(noStore = false): Promise<SeoOverridesShape | null> {
   const origin = resolveServerApiOrigin();
   if (!origin) return null;
-  try {
-    const fetchUrl = noStore
-      ? `${origin}/api/public/seo-export?ts=${Date.now()}`
-      : `${origin}/api/public/seo-export`;
-    const res = await fetch(fetchUrl, {
-      ...(noStore ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return null;
-    const payload = (await res.json().catch(() => null)) as {
-      ok?: boolean;
-      seoConfig?: SeoOverridesShape;
-    } | null;
-    if (!payload?.ok || !payload.seoConfig) return null;
-    return payload.seoConfig;
-  } catch {
-    return null;
+  if (!noStore && cachedSeoConfig && Date.now() - cachedSeoConfig.fetchedAt < SEO_CACHE_TTL_MS) {
+    return cachedSeoConfig.value;
   }
+
+  const fetchUrl = noStore
+    ? `${origin}/api/public/seo-export?ts=${Date.now()}`
+    : `${origin}/api/public/seo-export`;
+  const payload = await requestJsonNative<{
+    ok?: boolean;
+    seoConfig?: SeoOverridesShape;
+  }>(fetchUrl, 4000);
+
+  if (!payload?.ok || !payload.seoConfig) return null;
+  cachedSeoConfig = { value: payload.seoConfig, fetchedAt: Date.now() };
+  return payload.seoConfig;
 }
 
 export function resolveSeoImageUrl(rawUrl: string): string {
@@ -121,25 +185,22 @@ export function resolveSeoImageUrl(rawUrl: string): string {
 export async function fetchLivePublicDocs(noStore = false): Promise<PublicDocsItem[]> {
   const origin = resolveServerApiOrigin();
   if (!origin) return [];
-  try {
-    const fetchUrl = noStore
-      ? `${origin}/api/public/docs?ts=${Date.now()}`
-      : `${origin}/api/public/docs`;
-    const res = await fetch(fetchUrl, {
-      ...(noStore ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return [];
-    const payload = (await res.json().catch(() => null)) as {
-      ok?: boolean;
-      docs?: PublicDocsItem[];
-    } | null;
-    if (!payload?.ok || !Array.isArray(payload.docs)) return [];
-    return payload.docs.filter((doc) => doc.status === "Published");
-  } catch {
-    return [];
+  if (!noStore && cachedPublicDocs && Date.now() - cachedPublicDocs.fetchedAt < SEO_CACHE_TTL_MS) {
+    return cachedPublicDocs.value;
   }
+
+  const fetchUrl = noStore
+    ? `${origin}/api/public/docs?ts=${Date.now()}`
+    : `${origin}/api/public/docs`;
+  const payload = await requestJsonNative<{
+    ok?: boolean;
+    docs?: PublicDocsItem[];
+  }>(fetchUrl, 4000);
+
+  if (!payload?.ok || !Array.isArray(payload.docs)) return [];
+  const published = payload.docs.filter((doc) => doc.status === "Published");
+  cachedPublicDocs = { value: published, fetchedAt: Date.now() };
+  return published;
 }
 
 export function plainTextFromDocContent(raw: string): string {
@@ -175,16 +236,6 @@ export const CANVAS_OG_IMAGE = {
   height: 675,
   alt: "EQ14 Corporate Canvas — Corporate Events, Retreats & Strategic Frameworks",
 } as const;
-
-export function normalizeTrailingSlashPath(path: string): string {
-  if (!path || path === "/") return "/";
-  const trimmed = path.startsWith("/") ? path : `/${path}`;
-  return trimmed.endsWith("/") ? trimmed : `${trimmed}/`;
-}
-
-export function absoluteUrl(path: string): string {
-  return `${siteConfig.url}${normalizeTrailingSlashPath(path)}`;
-}
 
 export interface PageMetadataInput {
   title: string;
@@ -274,10 +325,6 @@ export async function buildDynamicPageMetadata(
 ): Promise<Metadata> {
   const liveSeo = await fetchLiveSeoConfig();
   return buildPageMetadata(input, liveSeo);
-}
-
-export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export function buildRootSchemaGraph(liveOverrides?: SeoOverridesShape | null) {
@@ -521,29 +568,6 @@ export function buildItemListSchema(
       position: index + 1,
       name: item.name,
       ...(item.description ? { description: item.description } : {}),
-    })),
-  };
-}
-
-export interface FaqSchemaItem {
-  question: string;
-  answer: string;
-}
-
-export function buildFaqPageSchema(path: string, items: readonly FaqSchemaItem[]) {
-  const url = absoluteUrl(path);
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${url}#faq`,
-    url,
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
     })),
   };
 }

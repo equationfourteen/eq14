@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { usePublicContent } from "@/components/providers/PublicContentProvider";
-import { serializeJsonLd } from "@/lib/seo";
+import { serializeJsonLd } from "@/lib/seo-client";
 
 function normalizeRoutePath(raw: string): string {
   const clean = (raw || "/").split("?")[0].split("#")[0];

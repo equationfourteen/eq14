@@ -11,7 +11,7 @@ import {
   buildFaqPageSchema,
   serializeJsonLd,
   type SeoFaqCollectionShape,
-} from "@/lib/seo";
+} from "@/lib/seo-client";
 import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./SectionBackdrop";
 
