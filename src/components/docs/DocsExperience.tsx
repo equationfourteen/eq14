@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import DOMPurify from "dompurify";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -210,21 +211,87 @@ function removeForbiddenTagBlocks(html: string): string {
   return out;
 }
 
-function preparePublicWordHtml(rawHtml: string): string {
-  let clean = removeForbiddenTagBlocks(String(rawHtml || ""));
-  clean = clean
-    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
-    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
-    .replace(/\scontenteditable\s*=\s*"[^"]*"/gi, "")
-    .replace(/\scontenteditable\s*=\s*'[^']*'/gi, "")
-    .replace(/\sdraggable\s*=\s*"[^"]*"/gi, "")
-    .replace(/\sdraggable\s*=\s*'[^']*'/gi, "")
+function stripAllEventHandlers(html: string): string {
+  // Strip quoted, backticked, and unquoted inline event attributes (e.g. onerror=alert(1), ontoggle=...)
+  return html
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|`[^`]*`|[^\s>]+)/gi, "")
+    .replace(/\scontenteditable\s*=\s*(?:"[^"]*"|'[^']*'|`[^`]*`|[^\s>]+)/gi, "")
+    .replace(/\sdraggable\s*=\s*(?:"[^"]*"|'[^']*'|`[^`]*`|[^\s>]+)/gi, "")
     .replace(/\seq-img-selected\b/g, "");
+}
 
-  clean = clean.replace(
-    /\b(href|src)\s*=\s*(['"])\s*(?:javascript|vbscript|data:text\/html):[^'"]*\2/gi,
-    "$1=$2#$2"
-  );
+function removeNonAllowlistedTagsForSsr(html: string): string {
+  const allowedTags = new Set([
+    "p",
+    "br",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "strong",
+    "b",
+    "em",
+    "i",
+    "u",
+    "s",
+    "del",
+    "ul",
+    "ol",
+    "li",
+    "blockquote",
+    "figure",
+    "figcaption",
+    "a",
+    "img",
+    "hr",
+    "code",
+    "pre",
+    "span",
+    "div",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "th",
+    "td",
+  ]);
+  return html.replace(/<\/?([a-z0-9-]+)([^>]*)>/gi, (full, tagName: string, attrs: string) => {
+    const tag = tagName.toLowerCase();
+    if (!allowedTags.has(tag)) return "";
+    if (full.startsWith("</")) return `</${tag}>`;
+    const cleanAttrs = stripAllEventHandlers(attrs).replace(
+      /\b(href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
+      (_m, attr: string, q1?: string, q2?: string, q3?: string) => {
+        const raw = (q1 ?? q2 ?? q3 ?? "").trim();
+        const decoded = raw
+          .replace(/&#x([0-9a-f]+);?/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
+          .replace(/&#(\d+);?/g, (_, dec: string) => String.fromCharCode(Number(dec)))
+          .replace(/[\u0000-\u0020]+/g, "");
+        if (/^(?:https?:|mailto:|\/(?!\/)|#)/i.test(decoded)) {
+          const escaped = raw.replace(/"/g, "&quot;");
+          return `${attr}="${escaped}"`;
+        }
+        return `${attr}="#"`;
+      }
+    );
+    return `<${tag}${cleanAttrs}>`;
+  });
+}
+
+function preparePublicWordHtml(rawHtml: string): string {
+  const withoutDangerousBlocks = removeForbiddenTagBlocks(String(rawHtml || ""));
+  let clean =
+    typeof window !== "undefined"
+      ? DOMPurify.sanitize(withoutDangerousBlocks, {
+          FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "svg", "math", "form", "details"],
+          FORBID_ATTR: ["contenteditable", "draggable"],
+          ALLOW_DATA_ATTR: false,
+        })
+      : removeNonAllowlistedTagsForSsr(withoutDangerousBlocks);
+
+  clean = stripAllEventHandlers(clean);
 
   clean = clean.replace(
     /(<img\b[^>]*?\bsrc\s*=\s*)(['"])([^'"]+)\2/gi,
