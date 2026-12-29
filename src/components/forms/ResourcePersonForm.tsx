@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send, Upload } from "lucide-react";
@@ -10,10 +10,12 @@ import { usePublicContent } from "../providers/PublicContentProvider";
 import {
   buildMailtoBody,
   fieldClass,
+  focusFirstFormError,
   formCardClass,
   primaryButtonClass,
   selectFieldClass,
   sendInquiry,
+  warmUpInquiryBackend,
 } from "./form-utils";
 import {
   Field,
@@ -77,34 +79,60 @@ export function ResourcePersonForm() {
     const file = resumeFile;
 
     if (!file) {
-      setResumeError("Please upload your resume or CV");
+      const msg = "Please upload your resume or CV (PDF or Word document).";
+      setResumeError(msg);
+      setSubmitError(msg);
+      document.getElementById("resource-resume")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
     const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
     if (!RESUME_EXTENSIONS.includes(extension)) {
-      setResumeError("Please upload a PDF or Word document");
+      const msg = "Please upload a PDF or Word document";
+      setResumeError(msg);
+      setSubmitError(msg);
+      document.getElementById("resource-resume")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (file.size > MAX_RESUME_BYTES) {
-      setResumeError("File must be 5 MB or smaller");
+      const msg = "File must be 5 MB or smaller";
+      setResumeError(msg);
+      setSubmitError(msg);
+      document.getElementById("resource-resume")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
     setResumeError("");
     setSubmitError("");
+    const rawLinkedin = String(data.linkedin || "").trim();
+    const normalizedLinkedin =
+      rawLinkedin && !/^https?:\/\//i.test(rawLinkedin)
+        ? `https://${rawLinkedin}`
+        : rawLinkedin;
     try {
       await sendInquiry({
         type: "resource-person-application",
         ...data,
+        linkedin: normalizedLinkedin,
         resumeFileName: file.name,
       });
-      setSubmitted(data);
+      setSubmitted({ ...data, linkedin: normalizedLinkedin });
     } catch (error) {
       setSubmitError(
         error instanceof Error ? error.message : "Unable to submit application. Please try again."
       );
     }
+  };
+
+  useEffect(() => {
+    warmUpInquiryBackend();
+  }, []);
+
+  const onInvalid = (invalidErrors: Record<string, unknown>) => {
+    if (!resumeFile) {
+      setResumeError("Please upload your resume or CV");
+    }
+    setSubmitError(focusFirstFormError(invalidErrors));
   };
 
   if (submitted) {
@@ -135,7 +163,7 @@ export function ResourcePersonForm() {
 
     return (
       <FormSuccessCard
-        title="Resource person application prepared"
+        title="Application submitted!"
         mailtoHref={`mailto:${publicSettings.contactEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}
         resetLabel="Submit another application"
         onReset={() => {
@@ -148,14 +176,13 @@ export function ResourcePersonForm() {
       >
         Thank you,{" "}
         <strong className="text-[#101B33]">{submitted.fullName}</strong>. Your
-        expert profile has been captured. Email it to the EQ14 desk along with
-        your resume to complete the application.
+        expert profile has been submitted and queued for review by the EQ14 desk.
       </FormSuccessCard>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className={formCardClass}>
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className={formCardClass}>
       <FormHoneypot
         id="resource-company-website"
         value={honeypot}

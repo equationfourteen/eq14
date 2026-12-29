@@ -188,10 +188,10 @@ export function FormHoneypot({
       <label htmlFor={id}>Leave this field empty</label>
       <input
         id={id}
-        name="companyWebsite"
+        name="eq_hp_trap"
         type="text"
         tabIndex={-1}
-        autoComplete="off"
+        autoComplete="new-password"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -225,9 +225,15 @@ export function FormSuccessCard({
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FFCA20] via-[#FFCA20]/45 to-transparent"
         />
-        <span className="relative inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFCA20]/18 text-[#8A6D2F]">
-          <CheckCircle2 strokeWidth={1.5} className="h-7 w-7" />
-        </span>
+        <div className="relative flex flex-wrap items-center gap-3">
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFCA20]/18 text-[#8A6D2F]">
+            <CheckCircle2 strokeWidth={1.5} className="h-7 w-7" />
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span>Submitted &amp; Processing in Queue</span>
+          </span>
+        </div>
         <h2 className="relative mt-5 font-[family-name:var(--font-sora)] text-xl leading-snug font-semibold text-[#101B33] sm:text-2xl">
           {title}
         </h2>

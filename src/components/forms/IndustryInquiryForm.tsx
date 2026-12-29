@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
@@ -10,10 +10,12 @@ import { usePublicContent } from "../providers/PublicContentProvider";
 import {
   buildMailtoBody,
   fieldClass,
+  focusFirstFormError,
   formCardClass,
   primaryButtonClass,
   selectFieldClass,
   sendInquiry,
+  warmUpInquiryBackend,
 } from "./form-utils";
 import {
   Field,
@@ -78,6 +80,14 @@ export function IndustryInquiryForm() {
     }
   };
 
+  useEffect(() => {
+    warmUpInquiryBackend();
+  }, []);
+
+  const onInvalid = (invalidErrors: Record<string, unknown>) => {
+    setSubmitError(focusFirstFormError(invalidErrors));
+  };
+
   if (submitted) {
     const mailtoSubject = encodeURIComponent(
       `[EQ14 Industry Inquiry] ${submitted.company}`
@@ -103,7 +113,7 @@ export function IndustryInquiryForm() {
 
     return (
       <FormSuccessCard
-        title="Industry inquiry prepared"
+        title="Inquiry submitted!"
         mailtoHref={`mailto:${publicSettings.contactEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}
         resetLabel="Submit another inquiry"
         onReset={() => {
@@ -115,14 +125,14 @@ export function IndustryInquiryForm() {
         <strong className="text-[#101B33]">{submitted.fullName}</strong>. Your
         training requirement for{" "}
         <strong className="text-[#101B33]">{submitted.company}</strong> has been
-        captured. Send it to the EQ14 desk to start the conversation.
+        submitted and queued for our training desk.
       </FormSuccessCard>
     );
   }
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
       noValidate
       className={cn(formCardClass, "h-auto lg:h-full")}
     >

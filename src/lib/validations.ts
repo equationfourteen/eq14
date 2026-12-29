@@ -86,15 +86,20 @@ export const resourcePersonSchema = z.object({
     .optional()
     .refine(
       (value) => {
-        if (!value) return true;
+        const raw = String(value || "").trim();
+        if (!raw) return true;
+        const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
         try {
-          const parsed = new URL(value);
-          return parsed.protocol === "https:" || parsed.protocol === "http:";
+          const parsed = new URL(candidate);
+          return (
+            (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+            parsed.hostname.includes(".")
+          );
         } catch {
           return false;
         }
       },
-      "Please enter a valid http(s) LinkedIn profile URL"
+      "Please enter a valid LinkedIn profile URL (e.g. https://linkedin.com/in/yourname)"
     ),
   bio: longText(20, "Please share a short professional bio (at least 20 characters)"),
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
@@ -10,9 +10,11 @@ import { usePublicContent } from "../providers/PublicContentProvider";
 import {
   buildMailtoBody,
   fieldClass,
+  focusFirstFormError,
   formCardClass,
   primaryButtonClass,
   sendInquiry,
+  warmUpInquiryBackend,
 } from "./form-utils";
 import {
   Field,
@@ -56,6 +58,14 @@ export function SimpleContactForm() {
     }
   };
 
+  useEffect(() => {
+    warmUpInquiryBackend();
+  }, []);
+
+  const onInvalid = (invalidErrors: Record<string, unknown>) => {
+    setSubmitError(focusFirstFormError(invalidErrors));
+  };
+
   if (submitted) {
     const mailtoSubject = encodeURIComponent(`[EQ14 Contact] ${submitted.fullName}`);
     const mailtoBody = encodeURIComponent(
@@ -69,7 +79,7 @@ export function SimpleContactForm() {
 
     return (
       <FormSuccessCard
-        title="Message received by EQ14"
+        title="Message submitted & queued!"
         mailtoHref={`mailto:${siteContent.contact.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
         resetLabel="Send another message"
         onReset={() => {
@@ -78,14 +88,14 @@ export function SimpleContactForm() {
         }}
       >
         Thank you, <strong className="font-semibold text-[#101B33]">{submitted.fullName}</strong>.
-        Our team will review your message and get back to you shortly at{" "}
+        Your message is submitted and queued for review. Our team will reach out shortly at{" "}
         <strong className="font-semibold text-[#101B33]">{submitted.email}</strong>.
       </FormSuccessCard>
     );
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)} className={formCardClass}>
+    <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)} className={formCardClass}>
       <FormHeader
         eyebrow="Direct inquiry"
         title="Send us a message"

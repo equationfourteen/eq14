@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarDays, Send } from "lucide-react";
@@ -10,10 +10,12 @@ import { usePublicContent } from "../providers/PublicContentProvider";
 import {
   buildMailtoBody,
   fieldClass,
+  focusFirstFormError,
   formCardClass,
   primaryButtonClass,
   selectFieldClass,
   sendInquiry,
+  warmUpInquiryBackend,
 } from "./form-utils";
 import {
   Field,
@@ -93,6 +95,14 @@ export function EventPlanningForm() {
     }
   };
 
+  useEffect(() => {
+    warmUpInquiryBackend();
+  }, []);
+
+  const onInvalid = (invalidErrors: Record<string, unknown>) => {
+    setSubmitError(focusFirstFormError(invalidErrors));
+  };
+
   if (submitted) {
     const mailtoSubject = encodeURIComponent(
       `[EQ14 Event Planning] ${submitted.company} - ${submitted.eventType}`
@@ -116,7 +126,7 @@ export function EventPlanningForm() {
 
     return (
       <FormSuccessCard
-        title="Event inquiry received"
+        title="Event inquiry submitted!"
         mailtoHref={`mailto:${publicSettings.contactEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}
         resetLabel="Submit another inquiry"
         onReset={() => {
@@ -128,15 +138,14 @@ export function EventPlanningForm() {
         <strong className="text-[#101B33]">{submitted.fullName}</strong>. Your
         event planning request for{" "}
         <strong className="text-[#101B33]">{submitted.company}</strong> has been
-        captured. Send it to the EQ14 desk and our team will get back with a
-        tailored plan.
+        submitted and queued for the EQ14 Corporate Canvas team.
       </FormSuccessCard>
     );
   }
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
       noValidate
       className={cn(formCardClass, "h-auto lg:h-full")}
     >
