@@ -89,7 +89,6 @@ export function IdeaToExecuteSection({
 
         <ParallaxLayer speed={8}>
         <div
-          role="tablist"
           aria-label="Idea to Execute stages"
           className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
         >
@@ -101,9 +100,7 @@ export function IdeaToExecuteSection({
                 key={stage.step}
                 id={`${id}-tab-${stage.step}`}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                aria-controls={`${id}-panel-${stage.step}`}
+                aria-pressed={active}
                 onClick={() => setActiveStageIdx(idx)}
                 className={cn(
                   "relative flex flex-col items-start rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
@@ -129,82 +126,6 @@ export function IdeaToExecuteSection({
             );
           })}
         </div>
-        </ParallaxLayer>
-
-        <ParallaxLayer speed={18} scaleRange={[0.985, 1.01]}>
-        {corporateCanvasData.ideaToExecute.stages.map((stage, idx) => {
-          const isActive = idx === activeStageIdx;
-          return (
-            <div
-              key={stage.step}
-              role="tabpanel"
-              id={`${id}-panel-${stage.step}`}
-              aria-labelledby={`${id}-tab-${stage.step}`}
-              hidden={!isActive}
-              className={
-                isActive
-                  ? cn(
-                      "mt-6 grid grid-cols-1 gap-6 rounded-2xl border p-6 transition-opacity duration-200 sm:p-8 lg:grid-cols-12",
-                      styles.detail
-                    )
-                  : "hidden"
-              }
-            >
-              <div className="lg:col-span-5">
-                <div className={cn("text-xs font-medium", styles.stageLabel)}>
-                  Stage {stage.step} · {stage.title}
-                </div>
-                <p className="mt-3 text-lg leading-relaxed text-white">
-                  {stage.summary}
-                </p>
-              </div>
-              <div className="lg:col-span-3">
-                <div
-                  className={cn("text-xs font-medium", styles.activitiesLabel)}
-                >
-                  Key activities
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {stage.activities.map((a) => (
-                    <li key={a} className="flex items-center gap-2">
-                      <span
-                        className={cn("h-1.5 w-1.5 rounded-full", styles.bullet)}
-                      />
-                      <span>{a}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                <div
-                  className={cn("text-xs font-medium", styles.activitiesLabel)}
-                >
-                  Strategic tools
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-white/90">
-                  {stage.tools.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                <div
-                  className={cn(
-                    "text-xs font-medium",
-                    styles.deliverablesLabel
-                  )}
-                >
-                  Deliverables
-                </div>
-                <ul className="mt-3 space-y-2 text-sm font-medium text-white">
-                  {stage.deliverables.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          );
-        })}
         </ParallaxLayer>
       </div>
     </section>
